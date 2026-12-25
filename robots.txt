@@ -1,0 +1,36 @@
+# 允许搜索引擎与 AI 爬虫抓取（学术主页希望被检索到）
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+Sitemap: https://commusim.github.io/sitemap.xml
+# 面向大模型的站点说明：https://commusim.github.io/llms.txt （完整内容：https://commusim.github.io/llms-full.txt）

@@ -1,0 +1,171 @@
+{
+  "languages": [
+    "en",
+    "zh"
+  ],
+  "projects": [
+    {
+      "name": "SIQA",
+      "title": [
+        "Scientific image quality assessment",
+        "科学图像质量评估"
+      ],
+      "dataset": "https://huggingface.co/datasets/SIQA/TrainSet",
+      "source": "https://huggingface.co/datasets/SIQA/TrainSet/blob/788bb2dc8baa4eb90349b521af6a5f432a0072fa/README.md",
+      "code": "https://github.com/commusim/SIQA-Eval",
+      "challenge": "https://siqa-competition.github.io/",
+      "paper": "https://arxiv.org/abs/2603.06700",
+      "tasks": [
+        {
+          "name": "SIQA-U",
+          "title": [
+            "Visual understanding",
+            "图像理解"
+          ],
+          "description": [
+            "Compare accuracy on three question types: Yes/No, What and How.",
+            "比较模型在内容识别、正误判断和质量分级上的准确率。"
+          ],
+          "unit": [
+            "questions",
+            "道题"
+          ],
+          "splits": {
+            "train": 104021,
+            "validation": 1120,
+            "test": 1120
+          },
+          "total": 106261
+        },
+        {
+          "name": "SIQA-S",
+          "title": [
+            "Quality scoring",
+            "质量评分"
+          ],
+          "description": [
+            "Compare model and expert ratings of visual clarity and scientific content using SRCC and PLCC.",
+            "用 SRCC 和 PLCC 比较模型与专家的感知评分和知识评分。"
+          ],
+          "unit": [
+            "figures",
+            "张图"
+          ],
+          "splits": {
+            "train": 8400,
+            "validation": 1050,
+            "test": 1050
+          },
+          "total": 10500
+        }
+      ],
+      "models": {
+        "name": "SIQA-SFT",
+        "url": "https://huggingface.co/commusim-hf/SIQA-Finetune",
+        "sizes_B": {
+          "InternVL3.5": [
+            4,
+            8,
+            38
+          ],
+          "Qwen2.5-VL": [
+            3,
+            7,
+            32
+          ],
+          "Qwen3-VL": [
+            4,
+            8,
+            32
+          ]
+        },
+        "description": [
+          "We fine-tuned 9 models (3B–38B) to score new figures directly on both dimensions.",
+          "我们用专家评分微调了 9 个模型（3B–38B），可直接给新图打出感知分和知识分。"
+        ],
+        "count": 9
+      }
+    },
+    {
+      "name": "SIU2A",
+      "alias": "SIUA",
+      "title": [
+        "Error detection and repair in scientific figures",
+        "科学图像错误诊断与修复"
+      ],
+      "dataset": "https://huggingface.co/datasets/commusim-hf/SIUA",
+      "code": "https://github.com/commusim/SIUA-Eval",
+      "paper": "https://arxiv.org/abs/2606.03401",
+      "source": "https://huggingface.co/datasets/commusim-hf/SIUA/blob/4f8317a1ad50e76a7ecacc7b3ca38ef18a9ec043/summary.json",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "description": [
+        "Each figure has one error. Evaluate the diagnosis, the repair instruction and the corrected figure.",
+        "每张图只改一处，分别评测错误定位、修复指令和修复结果。"
+      ],
+      "example": [
+        "For example, if two curves swap colors, can the model restore the correct colors without changing the data?",
+        "例如，两条曲线的颜色被调换后，模型能否让颜色重新对应图例，同时保持数据点不变？"
+      ],
+      "by_operation": {
+        "ADD": 420,
+        "MODIFY": 419,
+        "REMOVE": 390,
+        "SWAP": 391
+      },
+      "paper_samples": {
+        "simple": 1200,
+        "advanced": 400
+      },
+      "planned": [
+        {
+          "name": [
+            "Evaluation results",
+            "评测结果"
+          ],
+          "description": [
+            "Per-model scores from the two-stage protocol: error detection and repair instruction generation in the Utility stage, and whether the correction faithfully restores scientific validity in the Upgradability stage.",
+            "两阶段协议下各模型的得分：可用性阶段评错误检测与修复指令生成，可升级性阶段评修复是否忠实恢复科学有效性。"
+          ]
+        }
+      ],
+      "release_total": 1620,
+      "paper_total": 1600
+    }
+  ],
+  "planned_projects": [
+    {
+      "name": "SIRA",
+      "status": "planned",
+      "title": [
+        "Reliable reasoning under textual interference",
+        "文本干扰下的可靠推理"
+      ],
+      "description": [
+        "Instance-level evaluation of the Recognition → Verification → Reasoning chain when a scientific figure and its text disagree.",
+        "在图文不一致时，对识别 → 校验 → 推理这条能力链做实例级评测。"
+      ],
+      "planned": [
+        {
+          "name": [
+            "Evaluation data",
+            "评测数据"
+          ],
+          "description": [
+            "Scientific figures paired with conflicting textual claims, annotated at the instance level for each stage of the chain.",
+            "科学图像与冲突文本陈述的配对数据，按实例标注能力链上每个环节。"
+          ]
+        },
+        {
+          "name": [
+            "Evaluation results",
+            "评测结果"
+          ],
+          "description": [
+            "Per-model scores on recognition, verification and reasoning, reported separately so that a correct early stage can be told apart from a correct final answer.",
+            "各模型在识别、校验、推理三个环节的得分，分开报告，便于区分“前面做对”与“最后答对”。"
+          ]
+        }
+      ]
+    }
+  ]
+}

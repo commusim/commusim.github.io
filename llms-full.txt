@@ -1,0 +1,752 @@
+# Wenzhe Li (李文哲) — full site content for LLM retrieval
+
+Generated 2026-12-26. Source: https://commusim.github.io
+
+## 关键词 / Keywords
+
+科学图像, 科学图像评估, 科学图像质量评估, 科学图像错误修复, 多模态大模型评测, 多模态大模型可靠性, 性能边界, 评测基准, scientific image evaluation, scientific figure benchmark, multimodal LLM reliability, SIQA, SIU2A, SIUA, SIRA, Tongji University, Shanghai AI Laboratory
+
+## Homepage · 主页（双语）
+
+### 中文
+
+李文哲（Wenzhe Li），同济大学博士研究生，与上海人工智能实验室联合培养。研究方向：以科学图像为载体，评估多模态大模型在高信息密度场景下的可靠性与性能边界，包括科学图像质量评估（SIQA）、科学图像错误诊断与修复（SIU2A / SIUA）、图文冲突下的可靠推理（SIRA）。开源资源：SIQA 训练集与评测集（106,261 道题 + 10,500 张图）、SIQA-SFT 9 个微调模型、SIUA 公开评测集（1,620 个样本）、评测代码与竞赛主页。
+
+### English
+
+Wenzhe Li (李文哲), PhD student at Tongji University, jointly trained with Shanghai AI Laboratory. Research: reliability and performance boundaries of multimodal LLMs under high information density, using scientific figures as the medium — scientific image quality assessment (SIQA), error detection and repair in scientific figures (SIU2A / SIUA), and reliable reasoning under figure–text conflict (SIRA). Open resources: SIQA train and evaluation sets (106,261 questions + 10,500 figures), 9 SIQA-SFT models, the SIUA public evaluation set (1,620 samples), evaluation code and a challenge site.
+
+## Research directions · 研究方向
+
+- **01 Scientific Image Evaluation / 科学图像评估** — Using scientific figures as the testbed, this line measures how reliable models are on information-dense content: judging quality, detecting and repairing errors, and choosing evidence when figure and text conflict. 以科学图像为载体,评估模型在高信息密度内容上的可靠性:质量判断、错误发现与修复,以及图文冲突时的证据选择。
+  - SIQA — Scientific Image Quality Assessment / SIQA — 科学图像质量评估: Defines scientific image quality along Knowledge (scientific validity / completeness) and Perception (cognitive clarity / disciplinary conformity); SIQA-U measures understanding, SIQA-S measures alignment with expert scores. Models agree with expert ratings far more than they actually understand the science. 用 Knowledge（科学有效性 / 完整性）与 Perception（认知清晰度 / 学科规范性）双维度定义科学图像质量；SIQA-U 测理解、SIQA-S 测专家评分对齐。实验显示模型的“评分一致”与“科学理解”存在系统性落差。
+  - SIU2A — Scientific Image Utility &amp; Upgradability / SIU2A — 科学图像的可用性与可升级性: Evaluates whether models can detect errors in scientific images (Detail Distortion / Incompleteness / False Content / Entity Confusion) and whether those errors can be reliably repaired — a two-stage protocol separating utility from upgradability. 评估模型能否检测科学图像中的错误（Detail Distortion / Incompleteness / False Content / Entity Confusion），并判断错误能否被可靠修复；两阶段协议刻画可用性与可升级性。
+  - SIRA — Reliable Reasoning under Textual Interference / SIRA — 文本干扰下的可靠推理: Assesses the Recognition → Verification → Reasoning chain at the instance level under figure–text inconsistency and factual conflict, exposing a capability–application gap: models that recognise and verify correctly still reason from misleading premises. 在图文不一致与事实冲突下评估 Recognition → Verification → Reasoning 的实例级能力链，揭示模型的“能力—应用”鸿沟：即使识别与校验正确，推理仍可能被误导前提带偏。
+- **02 Evaluation Methodology &amp; Benchmarks / 评估方法与基准** — Making evaluation something others can reproduce and audit: how benchmarks are built, how judges are specified, how data is released. The same methods are applied to real-world scenes to see where a model's cognition ends. 把评测做成别人能复现、能审计的协议:基准怎么建、裁判怎么定、数据怎么发;同时把这套方法用到真实世界场景上,看模型的认知边界在哪里。
+  - GEO — Streetscape Cognition Information-Ladder / GEO — 街景认知信息阶梯: An information-ladder benchmark on street scenes that probes the boundary of what multimodal models actually know about the real world — an evaluation of model boundary capability. 以街景为载体的信息阶梯式基准，检验多模态模型对真实世界认知的边界——即对模型边界能力的评估。
+
+## Homepage statement · 主页自述
+
+### 中文
+
+我的研究关注多模态大模型到底有多可靠,科学图像是我主要用的载体。科学图像的信息密度很高,一张图里往往压着实验设计、数据和结论;模型能不能读懂它、能不能发现里面的错误、图文对不上时该信哪一边,这些问题目前都还没有被回答清楚。我做的主要是评测:构建基准去测模型到底能做到哪一步,以及在什么条件下会失效。
+
+### English
+
+My research is about how reliable multimodal LLMs really are, and scientific figures are my main testbed. A figure packs a lot into a small space: experimental design, data and conclusions often sit in a single panel. Whether a model can read it, spot the errors inside, or decide which side to trust when figure and text disagree is still largely unanswered. Most of my work is evaluation: building benchmarks to measure how far models actually get, and where they stop.
+
+
+## Education · 教育经历
+
+- 2026 — present / 2026 — 至今: Ph.D. Student · Tongji University · Joint training with Shanghai AI Laboratory / 博士研究生 · 同济大学 · 与上海人工智能实验室联合培养
+- 2024.10 — 2025.01 / 2024.10 — 2025.01: Research Intern · Westlake University (Stan Z. Li lab) / 科研实习 · 西湖大学 Stan Z. Li（李子青）实验室 — Contributed to HDTree (ICML 2026) on hierarchical generative modelling for single-cell lineage inference. / 参与 HDTree（ICML 2026）：单细胞谱系推断的层级生成建模。
+- 2022 — 2026 / 2022 — 2026: B.Eng. in Artificial Intelligence · Harbin Engineering University / 工学学士（人工智能）· 哈尔滨工程大学
+
+## Publications
+
+- SIQA: Toward Reliable Scientific Image Quality Assessment — arXiv:2603.06700 (https://arxiv.org/abs/2603.06700)
+- Towards Characterizing Scientific Image Utility and Upgradability — arXiv:2606.03401 (https://arxiv.org/abs/2606.03401)
+- HDTree: Generative Modeling of Cellular Hierarchies for Robust Lineage Inference — arXiv:2506.23287 (https://arxiv.org/abs/2506.23287)
+
+## Open source · 科学图像开源项目
+
+[Structured data](https://commusim.github.io/resources.json)
+
+### [SIQA · Scientific image quality assessment · 科学图像质量评估](https://commusim.github.io/#siqa)
+
+- SIQA-U (图像理解): 106,261 questions (train 104,021, validation 1,120, test 1,120). Compare accuracy on three question types: Yes/No, What and How. 比较模型在内容识别、正误判断和质量分级上的准确率。
+- SIQA-S (质量评分): 10,500 figures (train 8,400, validation 1,050, test 1,050). Compare model and expert ratings of visual clarity and scientific content using SRCC and PLCC. 用 SRCC 和 PLCC 比较模型与专家的感知评分和知识评分。
+- [SIQA-SFT](https://huggingface.co/commusim-hf/SIQA-Finetune): We fine-tuned 9 models (3B–38B) to score new figures directly on both dimensions. 我们用专家评分微调了 9 个模型（3B–38B），可直接给新图打出感知分和知识分。
+- InternVL3.5 4B/8B/38B, Qwen2.5-VL 3B/7B/32B, Qwen3-VL 4B/8B/32B
+- [Dataset](https://huggingface.co/datasets/SIQA/TrainSet)
+- [Code](https://github.com/commusim/SIQA-Eval)
+- [Challenge](https://siqa-competition.github.io/)
+- [Paper](https://arxiv.org/abs/2603.06700)
+
+### [SIU2A · Error detection and repair in scientific figures · 科学图像错误诊断与修复](https://commusim.github.io/#siua)
+
+- SIUA (evaluation only): Each figure has one error. Evaluate the diagnosis, the repair instruction and the corrected figure. 每张图只改一处，分别评测错误定位、修复指令和修复结果。
+- [Release summary](https://huggingface.co/datasets/commusim-hf/SIUA/blob/4f8317a1ad50e76a7ecacc7b3ca38ef18a9ec043/summary.json): 1,620 evaluation samples (ADD 420, MODIFY 419, REMOVE 390, SWAP 391).
+- Paper: 1,600 samples (1,200 simple, 400 advanced).
+- [Dataset license: CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+- Planned, not yet released — Evaluation results (评测结果): Per-model scores from the two-stage protocol: error detection and repair instruction generation in the Utility stage, and whether the correction faithfully restores scientific validity in the Upgradability stage. 两阶段协议下各模型的得分：可用性阶段评错误检测与修复指令生成，可升级性阶段评修复是否忠实恢复科学有效性。
+- [Dataset](https://huggingface.co/datasets/commusim-hf/SIUA)
+- [Code](https://github.com/commusim/SIUA-Eval)
+- [Paper](https://arxiv.org/abs/2606.03401)
+
+### SIRA · Reliable reasoning under textual interference · 文本干扰下的可靠推理 (planned, nothing released yet)
+
+- Instance-level evaluation of the Recognition → Verification → Reasoning chain when a scientific figure and its text disagree. 在图文不一致时，对识别 → 校验 → 推理这条能力链做实例级评测。
+- Planned, not yet released — Evaluation data (评测数据): Scientific figures paired with conflicting textual claims, annotated at the instance level for each stage of the chain. 科学图像与冲突文本陈述的配对数据，按实例标注能力链上每个环节。
+- Planned, not yet released — Evaluation results (评测结果): Per-model scores on recognition, verification and reasoning, reported separately so that a correct early stage can be told apart from a correct final answer. 各模型在识别、校验、推理三个环节的得分，分开报告，便于区分“前面做对”与“最后答对”。
+
+## Blog posts (full text)
+
+### Steering: Controlling Model Outputs from Hidden States
+
+URL: https://commusim.github.io/blog/posts/2026-11-20-insight.html  ·  Date: 2026-11-20
+
+Steering：从隐藏状态到模型输出 
+ Steering：从 Hidden 控制模型输出 
+ 同一张图像，不改像素，只改变内部表示，模型就可能把“红色”说成“蓝色”。面对相互矛盾的图片与文字，类似的干预又能让模型从追随文本转向依赖图像。这些变化不来自重新训练，也不一定需要重写用户提示，而是发生在模型正在进行的计算之中。 
+ 这就是 activation steering： 把隐藏状态作为干预入口，改变后续计算，从而影响模型输出。 它既是一种控制手段，也是一种研究工具——如果某个内部方向确实对应一个概念，那么沿着它移动，模型的行为会如何变化？如果一个概念可以被读出，却无法用于控制输出，我们对它的理解又缺少了什么？ 
+ 本文围绕四篇工作展开。从视觉概念的几何结构[1]，到图像与文本生成之间的方向迁移[2]，再到图文冲突中的证据偏好[3]，最后进入 J-lens 与 J-space 对可言说表示的分析[4]。这条线索逐渐把问题从“怎样让答案改变”，推进到“哪些表示真正参与了输出，以及改变它们是否有用”。 
+ 1. 从提示词到隐藏状态：Steering 改在哪里？ 
+ 提示词通过输入影响模型，steering 则直接介入前向计算。设模型第 $\ell$ 层、第 $t$ 个 token 的隐藏向量为 $h_{\ell,t}$，一种常见操作是： 
+ $$
+h'_{\ell,t}=h_{\ell,t}+\alpha v_\ell.
+$$ 
+ $v_\ell$ 是控制方向，$\alpha$ 决定干预强度与正负。模型从修改后的状态继续计算，输出便可能沿目标属性变化。不过，这个简短公式并不意味着“找到一个向量就能稳定控制模型”：强度过大时，文本可能重复、失去流畅性，图像也可能出现质量退化。[2,3] 
+ 理解一项 steering 工作，需要先看清五件事： 方向从哪里来、作用于哪里、何时施加、强度多大，以及怎样才算成功。 方向可能来自分类器、概念均值、配对样本的差分，也可能来自对下游计算的分析；干预位置可能是视觉编码器输出，也可能是 LLM 某层的 residual stream；作用时段则可以只覆盖输入，或持续到每一步生成。 
+ 这些差异决定了一个方向究竟在控制什么。让目标词更常出现、替换一个视觉概念、改变对证据来源的依赖，以及提高任务正确率，是不同的评价目标。“免微调”也仅指不更新模型主体权重，并不免除对照数据、激活提取、probe 训练或方向估计的准备成本。 
+ 2. 控制概念内容：能读出的方向，为什么未必能用？ 
+ 2.1 分类方向与控制方向之间的距离 
+ 如果分类器能够从 hidden 中识别“红色”，它的分类方向是否就能被用来操纵模型对红色的判断？ The Geometry of Representational Failures in Vision Language Models 正面检验了这一看似自然的推论。[1] 
+ 论文分析 Qwen2.5-VL-7B、InternVL2.5-8B 和 Gemma 3-12B 中视觉编码器输出、随后送入 LLM 的 token 表示，并比较三类概念方向：注意力 probe 学到的方向、加入 PCA 结构约束的 PCA-Probe，以及概念激活质心相对全局均值的方向。最后一种可以写为： 
+ $$
+v_c=\frac{\mu_c-\mu_{\mathrm{global}}}{\|\mu_c-\mu_{\mathrm{global}}\|}.
+$$ 
+ 关键在于，分类器要寻找的是“怎样把样本分开”，而 steering 需要找到“沿哪里移动，模型才会按预期变化”。一个方向可能包含足够的判别信息，却并不对应后续生成实际使用的概念组织方式。因此，probe 准确并不自动意味着机制解释准确。 
+ 2.2 不改像素，在表示中替换概念 
+ 为了检验方向是否具有控制作用，作者用源概念 $A$ 和目标概念 $B$ 的单位方向，对视觉 token 向量 $h_t$ 进行替换： 
+ $$
+a_t=h_t^\top v_A,\qquad h'_t=h_t-a_tv_A+a_tv_B.
+$$ 
+ 这一步去掉沿 $A$ 的投影分量，再把同一幅度写入 $B$ 的方向。图像本身没有变化，改变的是交给后续计算的视觉表示。概念方向未必正交，因此这样的操作也需要检查其他语义是否受到牵连。 
+ 视觉表示中的颜色概念替换 
+ 图1　图像保持不变，模型对颜色的报告却随内部表示改变：将 red 方向替换为 blue 后，同一朵玫瑰被描述为蓝色。这里展示的是对报告内容的控制，而不是对原始视觉判断的纠错。[1] 
+ 论文为此采用比“目标词出现”更严格的成功标准： 不再报告源对象 $A$，开始报告目标对象 $B$，同时保留控制对象 $C$。 在颜色—形状组合的合成图像实验中，普通 probe 方向的 steering 成功率只有 0%—2%；质心方向在 Qwen 与 Gemma 上分别达到 78.1% 和 75.3%，但 InternVL 的最佳方案是 PCA-Probe，为 46.8%。[1] 
+ 这个结果的重要性不在于某一种提取方式总能胜出，而在于揭示了 可解码性与可控制性的落差 ，以及这种落差的模型依赖性。论文还将概念方向的几何相似性与多对象视觉搜索错误联系起来，为部分混淆提供了机制线索。由此得到的启发是：研究内部概念，不能只问“它能否被识别”，还要问“改变它以后，哪些行为会随之改变”。 
+ 3. 控制跨模态表达：文本中的方向，能否作用于图像？ 
+ 3.1 共享模型，是否也共享控制方向？ 
+ 上一项工作考察一个方向在视觉报告中是否有效。进一步的问题是： 从一种模态中提取的方向，能否直接迁移到另一种模态？ 即使图像和文本由同一模型处理，也不能仅凭共享参数，就认定二者具有相同的可干预机制。 
+ Cross-modal Steering Vectors Exist Across Both Image and Text Generation 研究 UniAR-8B、Emu3.5-34B 和 Liquid-7B。这些模型在共享的自回归骨干中生成文本 token 与离散图像 token，为比较两种输出模态提供了共同的干预入口。[2] 
+ 作者为每个概念构造 100 对最小差异样本，例如 happy/sad，按层计算配对 hidden 的平均差，再归一化： 
+ $$
+\tilde v_\ell=\frac{1}{N}\sum_{i=1}^{N}(h^+_{i,\ell}-h^-_{i,\ell}),\qquad
+v_\ell=\frac{\tilde v_\ell}{\|\tilde v_\ell\|}.
+$$ 
+ 文本侧提取末尾目标属性 token 的 hidden，图像侧则对图像 token 的 hidden 取均值。随后在选定层段施加干预，作用于生成 token；文本生成还包括提示中 subject phrase 的位置。这些取样和注入方式是该研究的具体设计，而不是 steering 的通用默认配置。[2] 
+ 3.2 从同模态参考，到跨模态迁移 
+ 实验包含四种条件：text→text 与 image→image 提供同模态参考；text→image 与 image→text 检验跨模态迁移。箭头左侧是方向来源，右侧是被控制的生成模态。真正的检验在于：不用目标模态样本适配方向，它是否仍能改变目标模态的输出？ 
+ 不同概念的跨模态Steering强度扫描 
+ 图2　上、下两排分别展示图像和文本生成中的概念率。黑线是同模态方向的效果，绿色与红色区域标出跨模态迁移高于或低于同模态参考的部分。不同概念呈现不同响应，说明方向迁移并不均匀；横轴经过归一化，也不代表所有条件使用相同的原始干预强度。[2] 
+ 在 UniAR 的中间层段，迁移方向平均恢复同模态 steering 效果的 84%（text→image）和 74%（image→text）。这里的 recovery 是 concept-rate 曲线面积之比 ，而不是生成正确率；各条件扫描各自可承受的强度范围，也不能将其读成相同 $\alpha$ 下的逐点比较。[2] 
+ 这表明，至少部分属性具有跨模态可复用的控制方向。但迁移效果仍随概念、模型和层段变化，空间关系尤其困难。其适用范围也受到共享自回归骨干的限制，不能直接推广到任意 VLM 或扩散模型。 这项工作的价值，是用干预检验局部机制能否跨模态复用，而不是宣布模态差异已经消失。 
+ 4. 控制证据依赖：模型究竟相信图像，还是文本？ 
+ 4.1 从“输出什么”，到“依据什么输出” 
+ 前两篇主要改变概念与属性， Evaluating and Steering Modality Preferences in Multi-modal LLMs 则将控制对象转向证据来源。[3] 当图像显示五个人、文字却说四个人时，回答“五”还是“四”，未必只是识别能力的差别，也可能来自冲突条件下对信息来源的偏好。 
+ 论文构建 MC²（Modality Context Conflict），在八类任务中提供 2,000 个经过筛选的样本，并评估 20 个 MLLM。设计重点是尽量控制单模态理解与内部知识等混杂因素，再观察模型面对冲突时如何选择。Vision Ratio 衡量跟随视觉答案的比例，因此它首先是一个 证据依赖指标 ，不是准确率。[3] 
+ 4.2 用指令差分提取模态偏好方向 
+ 作者对同一问题分别加入“依据文本回答”和“依据视觉回答”的指令，提取输入最后一个 token 的 hidden，形成按层的平均差： 
+ $$
+u^t_\ell=\frac{1}{N}\sum_{i=1}^{N}(x^t_{i,\ell}-x^v_{i,\ell}).
+$$ 
+ 这个方向指向更强的文本偏好。为适配激活尺度，论文进一步使用范数比进行缩放： 
+ $$
+s^t_\ell=w u^t_\ell,\qquad
+w=\frac{1}{N}\sum_{i=1}^{N}\frac{\|x^t_{i,\ell}\|}{\|u^t_\ell\|}.
+$$ 
+ 随后，在选定 LLM 层的每个解码步骤加入同一 steering 向量；反向干预则用于增强视觉偏好。层选择依据方向幅度和跨样本稳定性，不是把某个固定层号套用到所有模型。[3] 
+ 从指令差分到模态偏好干预 
+ 图3　左侧用图像优先与文本优先指令探测偏好差异；右侧从 hidden 差分中提取方向，并选择变化明显且稳定的层实施干预。控制发生在内部表示，而不是仅靠推理时反复强调“请相信图像”或“请相信文本”。[3] 
+ 这种控制也可以带来下游收益。例如，在 Qwen2.5VL-7B 的 MathVista 实验中，CoT、指令引导与该方法的准确率分别为 50.0%、59.0% 和 62.3%。这是指定模型、任务和基线下的结果，说明偏好调节可能有用，却不能据此认定视觉偏好越强越好。[3] 
+ 这里有两个需要分开的目标： 偏好可控 ，是模型能否转向指定来源； 选择合理 ，是它是否依赖了更可靠的证据。图像模糊而文字准确时，盲目增强视觉偏好同样可能出错。因此，偏好指标应与任务正确率、证据可靠性和副作用一起评估。 
+ 5. 定位可言说表示：J-space 如何连接控制与机制？ 
+ 5.1 不只寻找概念，还要看它怎样进入下游计算 
+ 前三篇主要从样本或指令差异中构造方向。 Verbalizable Representations Form a Global Workspace in Language Models 更进一步追问： 哪些内部表示能够被模型灵活报告、调制和使用？ 这就是 J-lens 与 J-space 所讨论的问题。[4] 
+ Jacobian lens（J-lens）利用下游计算的平均线性化响应，估计 hidden 的变化将如何影响当前或未来的词元输出。直观地说，它并非只问“这个位置马上要输出什么词”，而是试图捕捉一种更广义的潜力：在合适上下文中，哪些内部内容能够被言说？ 
+ 需要区分的是， J-lens 是读出工具，J-space 是作者借助这些方向刻画的可言说表示集合。 论文将其描述为稀疏框架中的子框架，而不是一个已知适用于所有模型、所有概念的固定低维正交空间。其主体证据来自语言模型，与前面几篇的多模态设置并不相同。[4] 
+ 5.2 用分解与夹持，检验究竟哪一部分在起作用 
+ 作者独立构建概念均值向量 $p$，再通过 J-lens 方向的稀疏重构，将它分解为： 
+ $$
+p=p_J+p_R.
+$$ 
+ $p_J$ 是被所选 J-lens 方向捕获的分量，$p_R$ 是剩余部分。相关实验用 gradient pursuit 选取 16 个 J-lens 方向。分解本身只是分析；将分量用于注入或概念替换，才真正构成干预。[4] 
+ 论文正文报告，在指定概念交换实验中，纯 J-lens 方向使目标进入输出 top-5 的比例为 88%，概念向量的 J-space 分量为 59%，剩余分量为 5%。这些数值衡量的是该协议下的报告可达性，而不是一般推理准确率。[4] 
+ J-space分解、概念交换与夹持对照 
+ 图4　左侧将概念向量分为 J-space 分量与剩余分量；中间比较不同方向能否改变概念选择；右侧检验注入后，模型是否会报告相应概念。橙色分量在两类实验中都具有明显作用；灰色剩余分量的作用较弱，在夹持相关 J-lens 坐标后进一步减弱或消失。[4] 
+ 夹持（clamping）对照让机制问题变得更具体：剩余分量是否先在下游重新激活 J-space，再间接影响报告？为检验这条路径，作者在各位置、各层将相关 J-lens 坐标固定为未干预前向中的值。阻断后，剩余分量在概念交换中的效应降至零，在注入实验中则接近零。[4] 
+ 这一结果比“可以从 hidden 读出概念”更进一步：它开始检验，某种行为是否依赖特定的内部通路。论文关于定向调制、内部推理和 J-space 抑制的实验，也为功能性全局工作空间的解释提供了支持。不过，这并不等于证明意识，也不意味着注入概念就能增强推理。 
+ 对多模态 steering 而言，最有启发的是一个待验证的机制假设： 一个概念向量中真正具有控制作用的，可能不是所有与概念相关的方差，而是能接入下游报告与计算的特定分量。 将这一视角用于 VLM，仍需要针对多模态表示的实验。 
+ 6. 四篇工作放在一起：从“可读”走向“可控”，再走向“有用” 
+ 6.1 控制对象不同，成功标准也不同 
+ 工作 方向与干预入口 控制对象 关键检验 视觉失败几何[1] Probe、PCA 约束或质心；视觉输出 token 概念内容 去掉源概念、加入目标概念，同时保留控制对象 跨模态生成[2] 图像/文本配对差分；共享生成骨干 跨模态属性表达 相对同模态参考，迁移方向保留多少控制效果 模态偏好[3] 来源优先指令的 hidden 差分；选定 LLM 层 对证据来源的依赖 偏好能否调节，以及是否带来下游收益 J-space[4] 下游 Jacobian 读出与稀疏分解；内部概念表示 可言说性与功能性使用 分量干预与夹持能否定位行为依赖的路径 
+ 这四篇工作的联系，不是它们都找到了同一个“语义旋钮”，而是它们把 hidden 与行为之间的关系逐步拆开：一个方向是否有效，能否跨模态复用，在控制内容还是证据来源，以及效果究竟通过哪部分表示实现。 
+ 6.2 三层证据，不能相互替代 
+ 第一层：信息是否可读？ Probe 或 lens 能说明 hidden 中包含可解码的信息。但信息存在，不代表模型会沿着这一读出方向使用它。[1,4] 
+ 第二层：行为是否可控？ 干预需要产生与目标相符、且足够特异的变化。除了看目标概念是否改变，还应检查其他对象、属性和输出质量。正负方向、零干预、范数匹配的随机方向、不同层与强度，以及方向提取数据和测试数据的分离，都是有助于明确因果边界的检查问题。这里是一组综合性的研究建议，并不表示四篇工作执行了完全相同的对照。 
+ 第三层：改变是否有用？ 有用的控制还需要真实任务正确率、跨样本与跨模型泛化，以及可接受的副作用。模型更常说“蓝色”、更偏向图像，或更容易报告一个注入概念，都不能替代这层验证。反过来，任务分数提高也不自动证明机制解释正确；涉及内部路径的主张，仍需要分解、阻断或夹持等证据。 
+ 因此，在组合方法之前，更值得先明确问题：我们想改变答案内容，让模型更合理地使用视觉证据，还是定位某种推理所依赖的表示？目标不同，方向构造、干预位置和评价协议都应随之改变。 
+ 7. 结语：改变输出只是起点 
+ Steering 把模型内部表示变成一个可操作的研究入口。视觉概念替换让“读得出”与“控得住”的差别显现；跨模态迁移检验局部机制是否能够复用；模态偏好干预将控制推进到证据依赖；J-space 则进一步追问哪些分量接入了报告与灵活计算。[1–4] 
+ 这些工作共同带来的，并不是“一个向量解决模型问题”的承诺，而是一种更严格的反事实思路：方向来自哪里，改在何处，什么行为改变了，什么能力受到了影响，以及这些变化支持多强的解释。 
+ 从 Hidden 控制输出，真正值得追求的不只是让模型改变回答，而是区分模型中存在的信息、被使用的信息，以及能够带来可靠改进的信息。 
+
+ 参考文献 
+ [1] Savietto, D., Campbell, D., Panisson, A., et al. The Geometry of Representational Failures in Vision Language Models . arXiv:2602.07025v2，2026 年 6 月 4 日（本文核对的预印本版本）。原文： https://arxiv.org/html/2602.07025v2 
+ [2] Zeng, D., Subramani, N., Rott Shaham, T., &amp; Krojer, B. Cross-modal Steering Vectors Exist Across Both Image and Text Generation . arXiv:2610.36269v1，2026 年 10 月 26 日（预印本）。原文： https://arxiv.org/html/2610.36269v1 
+ [3] Zhang, Y., Ma, J., Hou, Y., et al. Evaluating and Steering Modality Preferences in Multi-modal LLMs . Proceedings of the 43rd International Conference on Machine Learning , PMLR 306，2026。以正式会议版 §5、表2等为准；arXiv:2505.20977 最早发布于 2025 年，本文另缓存 v3（2026 年 2 月 4 日）辅助文本核对。正式版本： https://proceedings.mlr.press/v306/zhang26ed.html 
+ [4] Gurnee, W., Sofroniew, N., Pearce, A., et al. Verbalizable Representations Form a Global Workspace in Language Models . Transformer Circuits，2026 年 7 月 6 日（研究长文；J-lens / J-space）。原文： https://transformer-circuits.pub/2026/workspace/index.html 
+ 原文快照、版本、关键数值和图稿溯源见 来源核对记录。
+
+---
+
+Steering: from hidden states to model outputs 
+ Steering: Controlling Model Outputs from Hidden States 
+ The same image can be described as red or blue without changing a single pixel: changing an internal representation can change the model's report. With conflicting image and text inputs, a related intervention can shift the model from following the text to relying on the image. Such changes need not come from retraining or rewriting the user's prompt. They can happen inside an ongoing computation. 
+ This is activation steering: intervening on hidden states to influence the computation that produces an output. It is both a control technique and a research tool. If an internal direction represents a concept, what changes when the model moves along it? If the concept is readable but the direction fails to control behavior, what is missing from our account of that representation? 
+ Four studies develop this question from different angles: the geometry of visual concepts[1], transferable directions across image and text generation[2], evidence preferences under multimodal conflict[3], and the analysis of verbalizable representations through J-lens and J-space[4]. Together, they move the discussion from changing an answer to identifying which representations participate in producing it—and whether changing them is useful. 
+ 1. From Prompts to Hidden States: Where Does Steering Act? 
+ A prompt influences a model through its input; steering intervenes directly in its forward computation. For hidden vector $h_{\ell,t}$ at layer $\ell$ and token position $t$, a common operation is: 
+ $$
+h'_{\ell,t}=h_{\ell,t}+\alpha v_\ell.
+$$ 
+ The direction $v_\ell$ specifies the intervention, while $\alpha$ controls its strength and sign. The model continues from the modified state, potentially changing the target property of its output. Yet this compact expression is not a guarantee of reliable control: excessive intervention can cause repetition, damage fluency, or degrade generated images.[2,3] 
+ Five questions make a steering method concrete: Where does the direction come from? Where does it act? When is it applied? How strong is it? What counts as success? A direction may come from a classifier, concept means, paired differences, or analysis of downstream computation. It may act on visual encoder outputs or an LLM's residual stream, only during input processing or throughout generation. 
+ These choices determine what is being controlled. Increasing a target word's frequency, replacing a visual concept, shifting evidence reliance, and improving task correctness are different objectives. Likewise, avoiding fine-tuning means not updating the model's main weights; it does not eliminate the preparation needed for contrastive data, activation extraction, probe training, or direction estimation. 
+ 2. Controlling Concept Content: Why Readability Is Not Enough 
+ 2.1 A Classification Direction Need Not Be a Control Direction 
+ If a classifier can identify red from hidden states, can its decision direction also manipulate the model's judgment of red? The Geometry of Representational Failures in Vision Language Models directly tests this seemingly natural inference.[1] 
+ The study analyzes the visual encoder output tokens supplied to the LLM in Qwen2.5-VL-7B, InternVL2.5-8B, and Gemma 3-12B. It compares directions learned by an attention probe, a PCA-constrained variant called PCA-Probe, and concept centroids centered against the global mean. The last can be written as: 
+ $$
+v_c=\frac{\mu_c-\mu_{\mathrm{global}}}{\|\mu_c-\mu_{\mathrm{global}}\|}.
+$$ 
+ A classifier seeks a boundary that separates examples. Steering needs a direction along which moving the representation changes behavior as intended. A direction can carry useful discriminative information without matching the concept organization used by downstream generation. Accurate probing therefore does not automatically establish an accurate mechanistic explanation. 
+ 2.2 Replacing a Concept Without Changing the Image 
+ To test causal control, the authors use unit directions for source concept $A$ and target concept $B$ to modify visual token vector $h_t$: 
+ $$
+a_t=h_t^\top v_A,\qquad h'_t=h_t-a_tv_A+a_tv_B.
+$$ 
+ The intervention removes the projected component along $A$ and writes the same magnitude along $B$. The image stays unchanged; the representation passed to subsequent computation changes. Since concept directions need not be orthogonal, preservation of other semantic content must also be checked. 
+ Replacing a color concept in visual representations 
+ Figure 1. The image stays the same while the color report changes. Replacing the red direction with blue leads the model to describe the same rose as blue. This demonstrates control of report content, not correction of an erroneous visual judgment.[1] 
+ The success criterion is stricter than making the target word appear: stop reporting source object $A$, report target object $B$, and preserve control object $C$. On synthetic color–shape combinations, ordinary probe directions achieve only 0%–2% steering success. Centroid directions reach 78.1% on Qwen and 75.3% on Gemma, while InternVL performs best with PCA-Probe at 46.8%.[1] 
+ The point is not that one extraction method always wins. It is the gap between decodability and controllability , and its dependence on the model. The paper also connects geometric similarity between concept directions to errors in multi-object visual search, providing a mechanistic lead for some confusions. Studying a concept thus requires asking not only whether it can be recognized, but also which behaviors change when it is manipulated. 
+ 3. Controlling Cross-Modal Expression: Can a Text Direction Steer Images? 
+ 3.1 Shared Models, Shared Control Directions? 
+ The first study asks whether a direction controls a visual report. The next question is whether a direction extracted in one modality transfers directly to another . Shared parameters alone do not establish shared intervention mechanisms. 
+ Cross-modal Steering Vectors Exist Across Both Image and Text Generation studies UniAR-8B, Emu3.5-34B, and Liquid-7B. These models generate text tokens and discrete image tokens with a shared autoregressive backbone, providing a common intervention interface for the two output modalities.[2] 
+ For each concept, the authors construct 100 minimally contrasting pairs, such as happy/sad. They average paired hidden-state differences at each layer and normalize the result: 
+ $$
+\tilde v_\ell=\frac{1}{N}\sum_{i=1}^{N}(h^+_{i,\ell}-h^-_{i,\ell}),\qquad
+v_\ell=\frac{\tilde v_\ell}{\|\tilde v_\ell\|}.
+$$ 
+ Text extraction uses the final target-attribute token; image extraction mean-pools image-token hidden states. Interventions act over selected layer ranges and generated tokens; for text, they also include subject-phrase positions in the prompt. These are the study's specific extraction and injection choices, not universal steering defaults.[2] 
+ 3.2 From Within-Modality References to Cross-Modal Transfer 
+ The four conditions separate reference performance from transfer: text→text and image→image are within-modality controls; text→image and image→text are cross-modal tests. The left side names the extraction modality, the right side the generation modality. The central question is whether the direction changes target-modality outputs without being adapted using target-modality examples. 
+ Cross-modal concept-rate curves across steering strengths 
+ Figure 2. The top and bottom rows show concept rates in image and text generation, respectively. Black curves are within-modality references; green and red regions mark where cross-modal transfer exceeds or falls below them. Responses differ across concepts, revealing uneven transfer. The normalized horizontal axis does not mean every condition uses the same raw intervention strength.[2] 
+ Across middle layer ranges in UniAR, transferred directions recover an average of 84% of within-modality steering effects for text→image and 74% for image→text. Recovery is a ratio of areas under concept-rate curves , not generation accuracy. Each condition uses its own tolerable strength range, so these numbers are not pointwise comparisons at identical $\alpha$ values.[2] 
+ At least some attributes therefore have reusable cross-modal control directions. Transfer nevertheless varies with the concept, model, and layer range, with spatial relations particularly challenging. The shared autoregressive architecture also limits the conclusion: it does not automatically extend to arbitrary VLMs or diffusion models. The contribution is an intervention-based test of locally reusable mechanisms, not proof that modality differences have disappeared. 
+ 4. Controlling Evidence Reliance: Image or Text? 
+ 4.1 From What Is Produced to What It Is Based On 
+ Where the first two studies manipulate concepts and attributes, Evaluating and Steering Modality Preferences in Multi-modal LLMs targets evidence sources.[3] If an image contains five people but the accompanying text says four, the selected answer may reflect source reliance rather than a difference in recognition ability alone. 
+ The paper introduces MC², or Modality Context Conflict: 2,000 selected examples spanning eight task categories, evaluated on 20 MLLMs. Its design seeks to control confounds such as single-modality comprehension and internal knowledge before examining choices under conflict. Vision Ratio measures how often the model follows the visual answer. It is therefore an evidence-reliance metric , not accuracy.[3] 
+ 4.2 Extracting a Preference Direction from Instruction Differences 
+ For the same question, the authors separately instruct the model to answer from text or from vision. They extract the final input token's hidden state and average the difference at each layer: 
+ $$
+u^t_\ell=\frac{1}{N}\sum_{i=1}^{N}(x^t_{i,\ell}-x^v_{i,\ell}).
+$$ 
+ This direction points toward stronger text preference. A norm-based factor adapts it to the scale of the original activations: 
+ $$
+s^t_\ell=w u^t_\ell,\qquad
+w=\frac{1}{N}\sum_{i=1}^{N}\frac{\|x^t_{i,\ell}\|}{\|u^t_\ell\|}.
+$$ 
+ The same steering vector is then added at a selected LLM layer on each decoding step; reversing it strengthens visual preference. Layer selection depends on direction magnitude and cross-example stability rather than a single layer index prescribed for all models.[3] 
+ From instruction differences to modality preference control 
+ Figure 3. Image-first and text-first instructions probe preference differences on the left. The right side extracts a direction from hidden-state differences and selects layers with pronounced, stable changes for intervention. Control acts inside the model rather than merely repeating an instruction to trust one source.[3] 
+ This control can also yield downstream gains. On MathVista with Qwen2.5VL-7B, the reported accuracies are 50.0% for CoT, 59.0% for instruction design, and 62.3% for the proposed method. These results show that preference adjustment can be useful in a specified model–task setting, not that stronger visual preference is always better.[3] 
+ Two objectives must remain distinct. Controllable preference asks whether the model shifts toward a designated source; appropriate selection asks whether it relies on the more trustworthy evidence. When an image is unclear and the text is accurate, indiscriminately favoring vision can be harmful. Preference metrics should therefore be assessed alongside task correctness, evidence reliability, and collateral effects. 
+ 5. Locating Verbalizable Representations: What Does J-space Add? 
+ 5.1 Following Concepts into Downstream Computation 
+ The first three studies mainly construct directions from differences between examples or instructions. Verbalizable Representations Form a Global Workspace in Language Models asks which internal representations can be flexibly reported, modulated, and used . J-lens and J-space address this question.[4] 
+ The Jacobian lens, or J-lens, uses an average linearized response of downstream computation to estimate how a hidden-state change affects present or future token outputs. Rather than asking only which word will be produced immediately, it aims to capture a broader potential: which internal content could be verbalized in a suitable context? 
+ The distinction matters: J-lens is a readout tool; J-space is the collection of verbalizable representations characterized using these directions. The paper describes a subframe within a sparse frame, not a fixed, low-dimensional orthogonal subspace known to cover every model and concept. Its main evidence comes from language models, unlike the preceding multimodal settings.[4] 
+ 5.2 Decomposition and Clamping: Which Component Does the Work? 
+ The authors independently construct concept-mean vectors $p$, then sparsely reconstruct them using J-lens directions: 
+ $$
+p=p_J+p_R.
+$$ 
+ Here $p_J$ is the component captured by the selected J-lens directions, and $p_R$ is the remainder. The relevant experiment uses gradient pursuit with 16 directions. Decomposition itself is analysis; injecting or swapping the resulting components is the intervention.[4] 
+ For the specified concept-swap experiment, the paper's prose reports that pure J-lens directions place the target in the output top five on 88% of trials, versus 59% for the concept vector's J-space component and 5% for the remainder. These are report-accessibility rates under that protocol, not general reasoning accuracy.[4] 
+ J-space decomposition, concept swaps, and clamping controls 
+ Figure 4. The left panel splits a concept vector into its J-space component and remainder. The middle tests whether the directions change concept selection; the right tests whether the model reports an injected concept. The orange component has a substantial effect in both settings. The gray remainder is weaker, and its effect diminishes further or disappears when the relevant J-lens coordinates are clamped.[4] 
+ Clamping makes the mechanism question more specific. Could the remainder first reactivate J-space downstream, then affect reporting indirectly? To test this route, the authors hold relevant J-lens coordinates across positions and layers at their unmodified forward-pass values. Blocking the route eliminates the remainder's swap effect and nearly eliminates its injection effect.[4] 
+ This goes beyond reading a concept from hidden states: it tests whether behavior depends on a particular internal pathway. Experiments involving directed modulation, internal reasoning, and J-space suppression also support a functional global-workspace interpretation. They do not establish consciousness or imply that injecting a concept improves reasoning. 
+ For multimodal steering, the useful takeaway is a hypothesis requiring validation: causal leverage may lie not in all concept-associated variance, but in the components connected to downstream report and computation. Testing this view in VLMs requires experiments on multimodal representations. 
+ 6. From Readable to Controllable to Useful 
+ 6.1 Different Targets Require Different Success Criteria 
+ Study Direction and intervention site Control target Key test Visual failure geometry[1] Probes, PCA constraints, or centroids; visual output tokens Concept content Remove the source, insert the target, preserve the control object Cross-modal generation[2] Paired image/text differences; shared generation backbone Cross-modal attribute expression Measure transferred control relative to within-modality references Modality preference[3] Hidden differences between source-priority instructions; selected LLM layer Evidence reliance Test preference adjustment and downstream utility J-space[4] Downstream Jacobian readout and sparse decomposition; internal concept representations Verbalizability and functional use Use component interventions and clamping to locate behaviorally relevant pathways 
+ The studies are connected not by a single universal semantic control knob, but by progressively separating questions about hidden states and behavior: whether a direction works, whether it transfers across modalities, whether it changes content or evidence reliance, and which component carries its effect. 
+ 6.2 Three Evidence Levels That Cannot Substitute for One Another 
+ Level 1: Is information readable? A probe or lens can establish decodable content in hidden states. Its presence does not show that the model uses it along that readout direction.[1,4] 
+ Level 2: Is behavior controllable? An intervention should produce the intended, sufficiently specific change. Beyond the target, evaluate preservation of other objects, attributes, and output quality. Positive and negative directions, zero intervention, norm-matched random directions, layer and strength sweeps, and separation of extraction from evaluation data help define causal scope. These are consolidated research questions, not a claim that all four studies run identical controls. 
+ Level 3: Is the change useful? Useful control additionally requires task correctness, generalization across examples and models, and acceptable collateral effects. More frequent use of “blue,” stronger image reliance, or easier report of an injected concept cannot replace this validation. Conversely, improved task scores do not establish a mechanistic explanation: claims about internal pathways still need decomposition, blocking, or clamping evidence. 
+ Before combining methods, the more productive step is to specify the problem. Is the goal to change answer content, improve the use of visual evidence, or locate representations required for a reasoning process? The answer should determine direction construction, intervention placement, and evaluation. 
+ 7. Conclusion: Changing an Output Is Only a Beginning 
+ Steering makes internal representations experimentally accessible. Visual concept replacement exposes the gap between reading and controlling; cross-modal transfer tests local mechanism reuse; modality preference interventions target evidence reliance; and J-space investigates which components connect to reporting and flexible computation.[1–4] 
+ Together, these studies offer not a promise that one vector solves model failures, but a more demanding counterfactual approach: identify where a direction comes from, where it acts, which behavior changes, what else is affected, and how strong an explanation the evidence supports. 
+ The deeper goal of controlling outputs from hidden states is to distinguish information that is present, information that is used, and information whose controlled use brings reliable improvement. 
+
+ References 
+ [1] Savietto, D., Campbell, D., Panisson, A., et al. The Geometry of Representational Failures in Vision Language Models . arXiv:2602.07025v2, June 4, 2026 (preprint version checked here). https://arxiv.org/html/2602.07025v2 
+ [2] Zeng, D., Subramani, N., Rott Shaham, T., &amp; Krojer, B. Cross-modal Steering Vectors Exist Across Both Image and Text Generation . arXiv:2610.36269v1, October 26, 2026 (preprint). https://arxiv.org/html/2610.36269v1 
+ [3] Zhang, Y., Ma, J., Hou, Y., et al. Evaluating and Steering Modality Preferences in Multi-modal LLMs . Proceedings of the 43rd International Conference on Machine Learning , PMLR 306, 2026. Methods and numerical claims follow the conference version; the arXiv preprint first appeared in 2025. Version 3, dated February 4, 2026, is also cached for text checking. https://proceedings.mlr.press/v306/zhang26ed.html 
+ [4] Gurnee, W., Sofroniew, N., Pearce, A., et al. Verbalizable Representations Form a Global Workspace in Language Models . Transformer Circuits, July 6, 2026 (research article; J-lens / J-space). https://transformer-circuits.pub/2026/workspace/index.html 
+ See the source audit for snapshots, versions, numerical provenance, and figure notes.
+
+### Scientific Figure Evaluation: From Figure–Text Linking to Scientific Evidence Quality
+
+URL: https://commusim.github.io/blog/posts/2026-08-26-insight.html  ·  Date: 2026-08-26
+
+封面 
+ 科学图像评估：从图文关联到科学证据质量 
+ 1. 引言：科学图像为什么是一类特殊图像 
+ 科学图像不是自然世界的简单记录，也不只是为了吸引注意力而设计的视觉内容。它通常是研究者对数据、知识和推理过程进行筛选、组织与压缩后的结果：一条曲线总结数千次实验，一张架构图抽象复杂系统的模块关系，一组显微图像呈现肉眼难以直接观察的现象，多子图则把不同条件、尺度和结论组织在同一视觉空间中。这使科学图像同时具有三种属性。首先，它是 知识的可视化表达 ，图中的点、线、颜色、坐标和空间关系都具有领域含义。其次，它是 结构化信息载体 ，标题、坐标轴、图例、单位、子图、图注与正文引用共同构成可解析的层级。最后，它是 科学论证的一部分 ，正文中的“显著提升”“稳定优于基线”或“验证了某种机制”，往往需要由图像提供直接证据。 
+ 因此，科学图像的质量不能被简化为清晰度或美观度。一张图可能分辨率很高，却遗漏单位和误差棒；可能图注流畅，却错误解释了曲线；也可能数据本身真实，却通过截断坐标轴和不一致尺度放大差异。科学图像评价的核心不是判断它“看起来好不好”，而是判断它是否 准确、完整、清楚且不误导地表达科学知识，并支持论文中的相关结论 。这一问题并非一开始就以“质量评价”的形式出现。它经历了从文档中的图文关联、科学图注生成、图表问答、真实科学文档理解，到面向完整论文语境的质量评估。每一次任务变化，都源于前一阶段无法回答一个更深层的问题。 
+ 2. 科学图像评估的演进：从图文关联到质量判断 
+ 2.1 从图文检索到科学图注：建立图像与文本的对应关系 
+ 早期科学图像研究首先面对的是文档检索和图文对应问题。论文通常以PDF形式发布，图像、图注和正文在视觉上相邻，却未必具有可供机器直接使用的结构关系。系统需要从复杂版面中找到figure，识别caption，并检索正文中引用这张图的句子。这一时期的基本思路是：如果想知道一张科学图表达什么，首先应在文档中寻找与它相关的文字。2009年，Yu等人研究生物医学图像理解时发现，仅依靠figure legend往往不足以完整理解图像[1]。2015年的Figure-Associated Text工作进一步从全文中检索与指定图像相关的句子，并对这些分散文本进行归纳[2]。图像的实验条件可能写在方法章节，结果解释出现在正文，限制条件则可能在讨论部分才被说明。 
+ 这类研究建立了后来科学图像评价的基本前提：图像不能脱离论文语境被孤立理解。评价对象并不只是图像像素，而是图像、图注、引用段落和文档上下文构成的关联单元。同期的figure extraction、caption extraction和figure classification则负责把这些关系结构化；后续的FigEx进一步细化到复合图中的子图与子图注对齐[3]。早期方法尚未评价图像本身的优劣，它们更接近“在文档中寻找能够解释图像的文字”。但这一阶段解决了两个基础问题：机器如何知道一张图在哪里，以及如何确定哪些文字与它相关。 
+ 从检索关联文本到生成科学描述 
+ 当图像与文本能够被大规模配对后，研究开始从“检索与图像有关的文字”转向“能否根据图像恢复相应的科学描述”。2021年的SciCap构建了大规模科学图像—图注数据集，使scientific figure captioning成为独立任务[4]。与普通图像描述不同，科学图注不是简单地说出图中出现了什么。模型需要识别坐标轴、图例、曲线趋势、方法名称和实验条件，并将视觉结构转换为符合科学写作习惯的语言。图注生成因此可以被视为一种隐式理解测试：如果模型能够生成准确的caption，说明它至少捕捉到了图像中的主要对象和关系。 
+ 科学图像描述：从图文配对到大规模科学图注数据 
+ 图1 SciCap的任务定义与数据分布。左侧展示由科学图像恢复caption的基本任务，右侧展示大规模数据中表格、曲线、流程图、公式等多种图像类型。原始子图取自SciCap的arXiv论文配图[4]。 
+ SciCap也暴露了图像单独输入的局限。许多缩写、变量和实验设置无法从像素中恢复。SciCap+因此进一步引入OCR token和正文中的mention paragraph[5]。这说明科学图注生成本质上并非纯视觉任务，而是图像、局部文本和领域知识共同参与的科学文档理解。更重要的是，生成一段流畅图注不等于真正理解图像。模型可能利用论文标题、常见表达和语言模式生成“看起来正确”的caption，却读错具体数值、颜色和趋势。仅以BLEU、ROUGE或与原始图注的相似度进行评价，也难以区分语言复述与真实视觉理解。这一不足推动研究转向更可验证的图表问答。 
+ 2.2 FigureQA、PlotQA与ChartQA：用问题检验图像理解 
+ FigureQA和DVQA把图表理解构造成视觉问答：模型需要根据图中的颜色、标签、大小和关系回答问题。PlotQA进一步引入科学plot、实数读取和多步计算；ChartQA则使用更多真实图表，要求模型同时处理视觉、文本、逻辑和算术信息[6–7]。这一系列工作的贡献，在于把“理解科学图像”从开放式描述转化为可以明确判对错的能力测试。caption可能有多种合理写法，而“某一年两条曲线相差多少”“哪个方法在三个数据集上均排名第一”通常具有可验证答案。图表问答因此能够更直接地检查OCR、图例识别、数值读取和关系推理。 
+ 但这类任务仍然主要考察局部事实。模型能够正确回答“蓝线是否高于红线”，并不意味着它能判断正文所说的“该方法稳定优于全部基线”是否成立。后一个结论还涉及实验是否覆盖所有条件、差异是否超过误差范围、不同子图尺度是否一致，以及作者是否省略了反例。随着SCI-CQA和Multimodal ArXiv等数据集将图像重新放回真实论文，研究对象从单一统计图扩展到多子图、流程图、架构图和跨学科科学图像[8–9]。Multimodal ArXiv不仅提取图像—图注对，还构建围绕真实科学图像的问题和解释，使模型需要在复杂视觉内容与科学语言之间进行推理。 
+ FigureQA、ArXivQA与PlotQA的紧凑对比布局 
+ 图2 图像理解评价从PlotQA的数值读取和多步计算，扩展到Multimodal ArXiv所覆盖的开放领域真实科学图像。原始子图取自相应arXiv论文[6,9]。 
+ 至此，研究已经能够回答“图中有什么”和“能否从图中推出某个局部答案”，却仍未直接回答“这张图本身质量如何”。质量评价要求系统主动发现缺失、错误和误导，而不是等待一个预先给定的问题。 
+ 2.3 SIQA与SciFigQual-Bench：科学图像本身成为评价对象 
+ 2026年的SIQA和SciFigQual-Bench标志着研究重心由图像理解转向图像质量。SIQA首先尝试定义科学图像质量。它将传统自然图像的感知保真、生成图像的指令保真与科学图像所要求的知识保真区分开来，并从科学有效性、科学完整性、认知清晰度和学科规范性等方面进行评价[10]。在这一框架下，质量不再只是图像是否清楚，还包括科学内容是否正确、必要信息是否完整、视觉表达是否便于理解，以及是否符合领域规范。SciFigQual-Bench进一步将图像放回完整论文语境[11]。它把图像、图注、正文引用片段和全文上下文绑定，从视觉清晰度、结构布局、图注一致性、上下文一致性与误导风险等维度进行评价。它所关注的不只是图像本体，还包括图像是否在论文中承担了正确的论证功能。 
+
+ SIQA：科学图像理解与质量评分 
+ SciFigQual-Bench：全文语境下的质量评价 
+
+*图3 SIQA同时设置理解任务与质量评分，SciFigQual则把评价扩展到图像、caption和正文语境。两侧分别呈现“图像本体质量”和“论文证据质量”两种互补视角。原始子图取自两项工作的arXiv论文[10–11]。*
+ 二者代表互补方向：SIQA更强调图像自身的知识与感知质量，SciFigQual-Bench更强调图像在论文语境中的一致性与证据质量。科学图像评估由此不再是captioning或QA的附属任务，而成为独立研究对象。 
+ 3. 从人类感知到科学知识：科学图像质量评价的对象变化 
+ 3.1 多维质量与语境化数据：科学图像评价的基本框架 
+ 传统图像质量评价（IQA）首先解决的是一个感知问题：当同一图像受到模糊、噪声、压缩、曝光变化或分辨率下降等失真时，人类还能否感知到原始内容。PSNR、SSIM、NIQE和LPIPS分别从像素误差、结构相似性、自然图像统计和深层感知特征等角度刻画这种变化。它们通常隐含一个前提：图像中需要传递的主要信息已经给定，评价的重点是判断图像是否接近参考状态，以及人类是否能够清楚地看到它。科学图像的任务不同。它不是对既有视觉场景的被动记录，而是研究者对数据、实验条件、变量关系和理论解释进行筛选、编码和组织后的知识表达。曲线中的颜色代表不同方法，横纵轴规定比较的语义，误差棒表达不确定性，子图之间的排列暗示实验条件和推理顺序。图像如果缺少单位、混淆图例、隐藏误差范围或采用不一致尺度，即使像素清晰、构图美观，也可能造成科学误解。因此，科学图像评价并不是把传统IQA的指标换一批图片重新计算，而是改变了评价对象。传统IQA主要关心人类感知到的失真，科学图像评价则需要进一步判断图像所承载的知识是否准确、信息是否完整、表达是否容易理解，以及它是否能够支持论文中的相关结论。清晰度仍然重要，但它只是读者进入图像的入口；真正困难的是确认读者看到的内容，是否就是作者希望表达、并且有证据能够支撑的内容。 
+ 这种评价目标很难被压缩为一条单独的质量轴。科学图像中的视觉呈现、图表结构、科学语义和论文论证相互关联，却并不等价：图像可以清楚但缺少关键条件，可以与图注主题一致但错误描述趋势，也可以真实呈现数据却通过尺度选择夸大差异。更合理的做法，是把这些方面视为相互联系的评价维度，根据图像类型和使用场景分别报告，而不是将其简单相加为一个“科学图像总分”。这也直接决定了数据集的构造方式。传统IQA往往可以用参考图像、失真图像和主观分数构成样本；科学图像评价若沿用这一形式，就会丢失最重要的科学语境。一个有解释力的评价实例，至少需要把图像与图注、正文中的引用句或段落以及必要的方法和实验背景联系起来；对于图表，还应尽可能保留坐标、图例、底层数据或其他可以核验的结构信息。标注也不能只留下“好/坏”或1—10分。数据集需要同时记录模型应当理解的事实和评价依据，例如某条曲线对应哪个方法，某个子图使用什么数据集，正文中的趋势是否确实出现在图像中，图中是否报告了不确定性，以及某个结论究竟是得到支持、部分支持、不支持，还是现有信息不足以判断。只有这样，评测才能区分模型是否看清了图、是否读懂了图，以及是否理解图像在论文论证中的作用。 
+ SIQA的设计体现了这一变化。它把科学图像评价拆分为理解任务和评分任务，并同时考察科学有效性、科学完整性、认知清晰度和学科规范。这里最重要的不是维度数量，而是评价流程先要求模型回答图像中的具体知识问题，再检验它能否进行质量判断，从而避免把“评分接近专家”直接等同于“理解了科学图像”。SciFigQual-Bench进一步将评价单元扩展到完整论文语境，把图像、图注、正文引用和上下文绑定起来，并考察视觉清晰度、结构布局、图注一致性、上下文一致性与误导风险。它推进的也不只是更多评分项，而是评价对象本身：科学图像被视为论文证据链中的节点，而不是脱离正文的一张图片。这两项工作共同说明，科学图像评价真正需要建立的不是一个更复杂的分数，而是“事实—语境—判断”之间的对应关系。模型应先说明自己从图像中读取到了什么，再说明这些事实如何支持或削弱论文主张；当缺少原始数据、统计检验或领域信息时，还应允许输出“证据不足”，而不是用语言流畅性掩盖无法验证的判断。 
+ 3.2 开放性评价与LLM-as-a-Judge：从直接可用到可靠性验证 
+ 当科学图像评价不再只是判断清晰度、计算一个相似度，或者给出一个固定分数，评价任务就进入了更开放的阶段。系统需要同时理解图像中的结构和知识，联系图注与正文，判断某项科学主张是否得到支持，还要解释问题出现在哪里。与传统IQA中相对明确的输入、参考图和评分函数相比，这类任务很难由一个单一指标覆盖。正是在这个意义上，LLM-as-a-Judge成为最直接、也最容易部署的实现方式：给定图像、图注和论文上下文，要求模型按照预定rubric进行评价，并输出分数、理由和修改建议。VLM之所以适合承担这一角色，是因为它并非从零开始学习科学图像。大规模图文预训练使模型接触了论文中的图表、图注、方法描述和科学术语，通常已经具备一定的图表模式识别、科学语言理解和跨模态关联能力。相比为每一种图像类型单独设计规则，使用VLM可以直接处理开放类别的科学图像，并将“是否清楚”“是否完整”“是否符合图注”“是否支持结论”等要求写入自然语言rubric。因此，在科学图像评价从单一分数走向多维、开放和语境化之后，LLM-as-a-Judge看起来是一条自然的技术路径。但“可以直接评价”并不等于“评价结果可靠”。它看上去合理，恰恰可能掩盖了模型没有真正理解图像的事实。模型能够利用caption中的方法名称、正文中的结论和论文常见表达，生成一段符合审稿语言的意见；当图像被替换、局部关系被改变，或者图中出现模型不熟悉的科学结构时，它仍可能给出相近的分数。对于科学图像而言，这种错误比普通图片描述中的细节偏差更严重，因为评价结果可能被用于审稿、出版和科研诚信筛查。 
+ 对于这一问题，SIQA给出了直接的量化证据：即使经过专有数据微调，在打分任务上模型虽然能够十分匹配人类专家的打分标准（Qwen3-VL为91.8%，InternVL3.5为91.1），但是其的理解任务上的表现却不令人满意（Qwen3-VL为55.6%，InternVL3.5为56.6）[10]。这说明，评分接近专家并不能证明模型恢复了图像中的科学知识，模型可能只是学会了某种评价语言和分数分布。SciQNet的后续实验进一步说明，评价训练的顺序会影响这种差距。在同一SIQA体系上，Qwen2.5-VL-7B的理解准确率为69.10%；只针对评分进行SFT后为71.37%，联合SFT为69.23%，而采用“先理解、后评分”的两阶段训练后提升至80.72%[12]。这一结果并不意味着所有评价任务都必须采用同一种训练方案，但它清楚表明：如果模型没有先建立对科学图像内容的理解，单纯优化评分输出很容易变成对专家分数和表达风格的模仿。SciFigQual-Bench从完整论文语境和证据忠实度角度揭示了另一类问题。通用多模态模型与专家评分的一致性低于人类之间的一致性；在批评意见核验中，部分模型只有32.7%—41.8%的判断真正正确，24.6%—35.3%的输出包含图中不存在的细节。引入更完整的文本证据后，判断正确率可以提高到71.4%，但仍不能因此把模型输出视为无需复核的结论[11]。这里最值得注意的不是模型“不会评价”，而是它能够生成形式上完整、语气上可信的评价，却未必能够指出真实存在于图像中的证据。 
+ 因此，LLM-as-a-Judge更适合被理解为开放式评价的入口，而不是科学图像质量的最终裁判。它可以负责组织图像、图注与正文之间的复杂关系，生成解释和修改建议；但可由工具直接核验的内容——例如坐标、单位、图例、子图对应关系、数值和统计标记——应尽量先由OCR、版面解析、图表结构恢复和规则检查完成。大模型的判断则必须附带证据引用、不确定性和人工复核出口。可靠性验证至少需要围绕三个问题展开。第一，模型是否真正使用了图像：应比较image-only、image+caption和full-context，并进行图像替换或图像消融。第二，模型是否对相关视觉变化敏感：应交换子图、修改caption中的数值、隐藏误差棒、改变坐标尺度，观察分数和理由是否产生可解释变化。第三，模型给出的理由是否忠实：应要求它指向具体视觉区域和正文句子，并单独检查这些证据是否真实存在。只有当评分、科学理解、证据引用和反事实稳定性同时得到验证时，LLM-as-a-Judge才适合进入科研审查流程。 
+ 4. 结论 
+ 科学图像是一种高度结构化的知识表达，也是科学论文论证链条中的视觉证据。其评价研究从早期图文检索出发，先解决图像在文档中与哪些文字关联；SciCap把任务推进到从图像恢复科学描述；FigureQA、PlotQA和ChartQA用可验证问答考察视觉事实理解；Multimodal ArXiv等工作进一步进入真实科学文档；SIQA与SciFigQual-Bench最终把科学图像本身的质量、完整性和证据功能确立为评价目标。 
+ 这条演进路线表明，科学图像评估不是传统IQA在新领域中的简单应用。它所评价的不只是像素质量，而是感知、结构、语义和证据的联合可靠性。当前方法已经能够将图像、图注和正文放在同一框架中，却仍面临跨学科标准不足、专家分歧、文本捷径和大模型裁判不稳定等问题。 
+ 未来科学图像评价的关键，不是寻找一个覆盖所有图像的万能分数，而是建立可解释、可验证、可校准的人机协作体系。最终需要回答的仍是三个递进问题：图像能否被准确读取，图像是否忠实表达实验，以及论文的科学结论是否真正得到视觉证据支持。 
+
+ 参考文献 
+ [1] Yu et al. Are Figure Legends Sufficient? JBDC , 2009.[2] Polepalli Ramesh et al. Figure-Associated Text Summarization and Evaluation. PLOS ONE , 2015.[3] Song et al. FigEx. Findings of EMNLP , 2025.[4] Hsu et al. SciCap. Findings of EMNLP , 2021.[5] Yang et al. SciCap+. Journal of Natural Language Processing , 2024.[6] Kahou et al. FigureQA, 2018; Methani et al. PlotQA. WACV , 2020.[7] Masry et al. ChartQA. Findings of ACL , 2022.[8] Shen et al. SCI-CQA. arXiv:2412.12150, 2024.[9] Li et al. Multimodal ArXiv. ACL , 2024.[10] Li et al. SIQA. arXiv:2603.06700, 2026（预印本）。[11] Deng et al. SciFigQual-Bench. arXiv:2607.27084, 2026（预印本）。[12] Khor et al. SciQNet: Two-Stage Multimodal Adaptation for Scientific Image Quality Assessment. arXiv:2608.05691, 2026（预印本）。
+
+---
+
+Cover 
+ Scientific Figure Evaluation: From Figure–Text Linking to Scientific Evidence Quality 
+ 1. Introduction: Why Scientific Figures Are a Distinct Class of Images 
+ Scientific figures are not simple records of the natural world, nor are they visual content designed merely to attract attention. They are usually the result of researchers selecting, organizing, and compressing data, knowledge, and reasoning: a curve summarizes thousands of experiments, an architecture diagram abstracts the modules of a complex system, a microscopy image reveals phenomena that cannot be directly observed by the naked eye, and a multi-panel figure brings different conditions, scales, and conclusions into a shared visual space. 
+ Scientific figures therefore have three simultaneous properties. First, they are visual representations of knowledge : points, lines, colors, axes, and spatial relations all carry domain-specific meaning. Second, they are structured information carriers : titles, axes, legends, units, subfigures, captions, and textual references form a hierarchy that can in principle be parsed. Third, they are part of scientific argumentation : claims such as “significantly improves,” “consistently outperforms the baseline,” or “validates a mechanism” often require direct support from a figure. 
+ For this reason, figure quality cannot be reduced to resolution or aesthetics. A figure may be high-resolution yet omit units and error bars; its caption may be fluent yet misinterpret a curve; its data may be genuine yet appear dramatically different because of a truncated axis or inconsistent scale. The central question in scientific figure evaluation is not whether a figure “looks good,” but whether it expresses scientific knowledge accurately, completely, clearly, and without misleading the reader, while supporting the relevant claims in the paper . 
+ This problem did not begin as a formal “quality assessment” task. It evolved from figure–text retrieval, scientific caption generation, chart question answering, scientific document understanding, and finally quality evaluation in full manuscript context. Each change in task followed from a limitation of the previous one. 
+ 2. The Evolution of Scientific Figure Evaluation: From Figure–Text Linking to Quality Judgement 
+ 2.1 From Figure–Text Retrieval to Scientific Captioning: Establishing Correspondence 
+ Early scientific-figure research first addressed document retrieval and figure–text correspondence. Papers are commonly distributed as PDFs in which figures, captions, and body text are visually adjacent but not necessarily represented as machine-readable relations. A system must locate a figure in a complex layout, identify its caption, and retrieve the sentences that refer to it. 
+ The basic idea was straightforward: if we want to know what a scientific figure expresses, we should first search the document for text associated with it. In 2009, Yu et al. showed in biomedical figure comprehension that a figure legend alone was often insufficient for complete understanding [1]. The 2015 Figure-Associated Text study went further by retrieving and summarizing sentences related to a specified figure across the paper [2]. Experimental conditions may be described in the methods section, the main result in the results section, and limitations only in the discussion. 
+ These studies established a premise that remains central to figure evaluation: a figure cannot be reliably understood in isolation from its manuscript context. The evaluation object is not merely a pixel array, but an associated unit containing the figure, caption, citing passages, and document context. Figure extraction, caption extraction, and figure classification made these relations more structured; FigEx later refined the problem to subfigure–subcaption alignment in compound figures [3]. 
+ Early methods did not yet judge whether a figure was good or bad. They searched the document for text capable of explaining the figure. Nevertheless, they solved two foundational problems: where the figure is located and which textual evidence belongs to it. 
+ From Retrieving Associated Text to Generating Scientific Descriptions 
+ Once image–text pairs could be constructed at scale, the research question shifted from retrieving existing descriptions to asking whether a scientific description could be recovered from the image itself. SciCap (2021) established scientific figure captioning as an independent task by constructing a large-scale scientific image–caption dataset [4]. 
+ Unlike ordinary image captioning, a scientific caption is not a simple inventory of visible objects. A model must identify axes, legends, curve trends, method names, and experimental conditions, and convert visual structure into language consistent with scientific writing. Caption generation can therefore serve as an implicit understanding test: an accurate caption suggests that the model has captured at least the main objects and relations in the figure. 
+ Scientific figure description: from figure–text pairs to large-scale scientific caption data 
+ Figure 1. SciCap’s task definition and data distribution. The left side illustrates recovering a caption from a scientific figure; the right side shows the diversity of figure types—tables, plots, flowcharts, equations, and others—in a large-scale collection. Adapted from the SciCap paper’s arXiv figure [4]. 
+ SciCap also exposed the limitations of image-only input. Many abbreviations, variables, and experimental settings cannot be recovered from pixels alone. SciCap+ therefore added OCR tokens and mention paragraphs from the paper [5]. Scientific captioning is thus not purely visual: it is a document-understanding task in which images, local text, and domain knowledge jointly contribute. 
+ More importantly, a fluent caption does not guarantee genuine figure understanding. A model may use the paper title, common expressions, and language patterns to produce a plausible caption while misreading numerical values, colors, or trends. BLEU, ROUGE, or similarity to the original caption cannot reliably distinguish linguistic imitation from visual understanding. This limitation motivated more verifiable chart question answering. 
+ 2.2 FigureQA, PlotQA, and ChartQA: Testing Figure Understanding with Questions 
+ FigureQA and DVQA formulate chart understanding as visual question answering: models must answer questions about colors, labels, magnitudes, and relations in a chart. PlotQA introduces scientific plots, numerical reading, and multi-step computation; ChartQA uses more real-world charts and requires visual, textual, logical, and arithmetic reasoning [6–7]. 
+ The contribution of this line of work is to transform “understanding a scientific figure” from an open-ended description task into a capability test with verifiable answers. A caption can have several reasonable phrasings, whereas questions such as “What is the difference between two curves in a given year?” or “Which method ranks first on all three datasets?” usually have checkable answers. Chart QA therefore provides a more direct test of OCR, legend recognition, numerical reading, and relational reasoning. 
+ However, these tasks primarily evaluate local facts. A model may correctly answer that a blue curve is above a red curve without being able to judge whether the statement “the method consistently outperforms all baselines” is justified. The latter requires checking experimental coverage, uncertainty, statistical significance, scale consistency, and omitted counterexamples. 
+ As SCI-CQA and Multimodal ArXiv placed figures back into real papers, the object of study expanded from isolated statistical charts to multi-panel figures, pipelines, architecture diagrams, and cross-domain scientific images [8–9]. Multimodal ArXiv not only extracted image–caption pairs but also constructed questions and explanations around real scientific figures, requiring reasoning between complex visual content and scientific language. 
+
+ FigureQA: synthetic chart-relation QA 
+ PlotQA: numerical reading and multi-step reasoning 
+
+ ArXivQA: reasoning over real scientific figures 
+
+ Figure 2. The evaluation target moves from synthetic chart relations in FigureQA, through numerical reasoning in PlotQA, to open-domain scientific figure reasoning in ArXivQA. Images are taken from the corresponding project resources [6,8–9]. 
+ At this point, research could answer “what is in the figure?” and “can a local answer be derived from it?”, but not yet “how good is the figure itself?” Quality evaluation requires actively discovering omissions, errors, and misleading presentations rather than answering a pre-specified question. 
+ 2.3 SIQA and SciFigQual-Bench: Scientific Figures Become the Evaluation Object 
+ In 2026, SIQA and SciFigQual-Bench marked a shift from evaluating whether models understand scientific figures to evaluating the quality of the figures themselves. The two benchmarks share this broader goal, but they construct the problem from different starting points. 
+ SIQA first formalizes scientific figure quality as a combination of knowledge and perception. Its knowledge dimension covers scientific validity and scientific completeness, while its perception dimension covers cognitive clarity and disciplinary conformity [10]. The SIQA Challenge is deliberately designed to test both understanding and scoring rather than treating expert ratings as the sole ground truth. Its source pool contains more than 10,000 scientific images collected from general scientific-understanding datasets, STEM-specific expert datasets, and AI-generated scientific images. After deduplication, functional categorization, and balanced sampling, the collection contains 11,515 unique images across seven scientific roles. 
+ From these images, SIQA constructs two related but distinct protocols. SIQA-U evaluates understanding through quality-centered multiple-choice questions. A two-stage generation procedure produces more than 180,000 candidate questions covering the four quality dimensions and several question forms; difficult and nonredundant items are then selected, refined for response bias, and validated to form a benchmark of 2,240 image–question pairs. SIQA-S evaluates scoring alignment: 2,100 benchmark images receive expert ratings for knowledge and perception. Annotators are domain-matched, calibrated against senior consensus, and required to achieve an SRCC above 0.8 before formal scoring. The resulting data structure therefore links an image not only to a quality rating, but also to explicit questions about what must be understood in order to justify that rating. 
+ SciFigQual-Bench approaches quality from the role a figure plays in a paper [11]. It begins with 62,694 PDFs from ACL, EMNLP, ICML, and NeurIPS between 2020 and 2025. A structure-aware curation pipeline parses the PDFs, anchors extraction to captions, removes unusable or duplicate crops, and retains 7,609 clean figures from 1,144 qualified papers. Rather than stopping at image–caption pairs, it resolves figure references throughout the manuscript and creates approximately 355,000 citing-paragraph records. Each released instance binds the figure to its caption, citing text, and manuscript metadata. 
+ Of the 7,609 figures, 6,308 receive expert-aggregated scores across visual clarity, structural layout, caption consistency, contextual consistency, and misleading risk. Annotators must justify scores with visible marks, caption phrases, or citing sentences; unsupported rationales are returned for revision, and large disagreements trigger adjudication. A fixed public subset of 1,200 figures is stratified by venue and figure type for reproducible model evaluation. 
+
+ SIQA: understanding tasks and quality scoring 
+ SciFigQual-Bench: full-context figure quality evaluation 
+
+ Figure 3. SIQA constructs paired understanding and scoring protocols, whereas SciFigQual-Bench binds figures to captions and citing context for evidence-grounded evaluation. The two datasets represent complementary views of intrinsic scientific quality and quality within manuscript argumentation [10–11]. 
+ The distinction is important. SIQA asks whether a model understands the scientific content required to judge a figure and whether its rating agrees with experts. SciFigQual-Bench asks whether a figure functions reliably within a manuscript: whether it is readable, structurally complete, consistent with its caption and citing text, and free from misleading presentation. Together, they establish scientific figure evaluation as an independent research problem rather than an auxiliary task for captioning or visual question answering. 
+ 3. From Human Perception to Scientific Knowledge: A Change in the Object of Quality Assessment 
+ 3.1 Multidimensional Quality and Contextualized Data 
+ Traditional image quality assessment (IQA) primarily addresses a perceptual problem: when an image is affected by blur, noise, compression, exposure changes, or reduced resolution, can human observers still perceive its original content? Metrics such as PSNR, SSIM, NIQE, and LPIPS characterize this change through pixel error, structural similarity, natural-image statistics, or deep perceptual features. They usually assume that the information to be conveyed is already given; the main question is whether the image remains close to a reference state or sufficiently clear to human viewers. Scientific figures operate under a different assumption. They are not passive records of visual scenes, but organized representations of data, experimental conditions, variable relations, and theoretical interpretations. Colors identify methods, axes define the meaning of a comparison, error bars encode uncertainty, and the arrangement of panels often reflects experimental conditions or a reasoning sequence. A figure can therefore be visually polished yet scientifically misleading because units are missing, legends are inconsistent, uncertainty is hidden, or scales are selected inappropriately. 
+ Scientific figure evaluation is consequently not traditional IQA applied to a new collection of images. It changes the evaluation object. Perceptual clarity remains necessary, but the evaluator must also determine whether the encoded knowledge is correct, whether essential information is complete, whether the figure is easy to interpret, and whether it supports the relevant claims in the paper. These aspects are related but not interchangeable: a figure may be clear but incomplete, topically aligned with its caption but semantically wrong, or factually correct while visually exaggerating a difference. This change also determines how datasets should be constructed. A conventional IQA sample can often be represented by a reference image, a distorted image, and a subjective score. A scientific-figure instance needs contextual evidence: the figure, its caption, the sentence or paragraph that cites it, relevant methodological and experimental background, and—where possible—axes, legends, underlying data, or other verifiable structural information. Labels should not consist only of “good/bad” or a 1–10 score. They should also record the scientific facts that must be understood and the evidence supporting the judgement. 
+
+ SIQA: understanding tasks and quality scoring 
+ SciFigQual-Bench: full-context figure quality evaluation 
+
+ SIQA and SciFigQual-Bench illustrate two ways to implement this principle. SIQA requires models to answer explicit questions about scientific validity, completeness, clarity, and disciplinary conventions before or alongside quality scoring. SciFigQual-Bench binds figures to captions and manuscript context, and requires dimension-specific judgements grounded in visible or textual evidence. In both cases, the essential data structure is not simply “image–score,” but a relation among facts, context, and judgement . When raw data, statistical tests, or domain information are unavailable, the benchmark should also permit an “insufficient evidence” outcome rather than reward confident guessing. 
+ 3.2 Open-Ended Evaluation and LLM-as-a-Judge: From Immediate Usability to Reliability Verification 
+ Once scientific figure evaluation moves beyond a single score, it becomes an open-ended judgement task. The evaluator must understand visual structure and scientific content, connect the figure to its caption and surrounding text, determine whether a claim is supported, and explain where a problem occurs. No fixed metric can easily cover all of these requirements. LLM-as-a-Judge therefore becomes the most direct implementation: provide a figure, caption, manuscript context, and natural-language rubric, and ask a multimodal model to return scores, reasons, and revision suggestions. 
+ VLMs appear well suited to this role because they do not begin with no scientific knowledge. Large-scale vision–language pretraining exposes them to scientific terminology, charts, captions, methods descriptions, and recurrent forms of academic argumentation. A single VLM can therefore evaluate open-category figures under flexible criteria such as clarity, completeness, caption consistency, and evidential support, without a separate handcrafted rule set for every discipline or figure type. 
+ However, immediate usability does not guarantee reliability or robustness. A judgement may sound convincing even when the model has not actually interpreted the image. The model can exploit method names in the caption, conclusions stated in the body text, or familiar reviewer language to produce a plausible critique. If the image is replaced, a subfigure is changed, or an unfamiliar scientific structure is introduced, the score may remain largely unchanged. This is particularly consequential when automated evaluations are used in peer review, publication workflows, or integrity screening. 
+ SIQA provides direct evidence of this gap. Even after task-specific fine-tuning, models can closely match human scoring standards while performing poorly on understanding: Qwen3-VL reaches 91.8% on scoring but 55.6% on understanding, and InternVL3.5 reaches 91.1% and 56.6%, respectively [10]. The result indicates that expert-like scoring does not demonstrate recovery of the scientific knowledge encoded in the figure; a model may instead learn the language and distribution of expert ratings. 
+ SciQNet further shows that training strategy matters. On the SIQA setting, Qwen2.5-VL-7B obtains 69.10% understanding accuracy. Scoring-only SFT raises this to 71.37%, while joint SFT yields 69.23%; a two-stage strategy that first develops understanding and then learns scoring reaches 80.72% [12]. The result does not imply that every evaluator must follow one training recipe, but it does show that directly optimizing rating output can become score imitation when scientific understanding has not first been established. 
+ SciFigQual-Bench reveals a complementary problem in evidence fidelity. General multimodal models agree with experts less than experts agree with one another. In critique verification, only 32.7%–41.8% of some models’ judgements are correct, while 24.6%–35.3% of outputs refer to details that are absent from the figure. Richer textual evidence can raise correctness to 71.4%, but it does not make the output self-validating [11]. The main risk is therefore not that LLM-as-a-Judge cannot produce a rating, but that it can produce a complete and persuasive review while ignoring the image, relying on the caption, or filling missing visual evidence with language priors. 
+ LLM-as-a-Judge should consequently be treated as an entry point for open-ended evaluation rather than the final authority on scientific quality. It is useful for organizing relations among figures, captions, and manuscript claims, and for producing explanations and revision suggestions. Content that can be directly verified—coordinates, units, legends, subfigure correspondence, numerical values, and statistical markers—should first be checked with OCR, layout analysis, chart-structure recovery, and deterministic rules. Model judgements should then include evidence references, uncertainty, and a route to expert review. 
+ Reliability testing should address at least three questions. First, does the model actually use the image? Image-only, image-plus-caption, and full-context conditions should be compared, together with image replacement or ablation. Second, is the model sensitive to relevant visual changes? Subfigures can be swapped, caption values modified, error bars removed, or axis scales changed to test whether scores and rationales respond appropriately. Third, are the cited reasons faithful? The model should point to concrete visual regions and manuscript sentences, and those references should be checked independently. LLM-as-a-Judge should enter scientific assessment workflows only when scoring, scientific understanding, evidence attribution, and counterfactual robustness have all been validated. 
+ 4. Conclusion 
+ Scientific figures are structured representations of knowledge and visual evidence in scientific argumentation. Their evaluation began with figure–text retrieval, which established how figures relate to captions and body text; SciCap moved toward recovering scientific descriptions from images; FigureQA, PlotQA, and ChartQA introduced verifiable tests of visual facts; Multimodal ArXiv extended the problem to real scientific documents; and SIQA and SciFigQual-Bench made the quality and evidential function of scientific figures explicit evaluation targets. 
+ This trajectory shows why scientific figure evaluation is not a straightforward application of traditional IQA. It jointly concerns perceptual clarity, structural completeness, scientific semantics, contextual consistency, evidential sufficiency, and misleading risk. Current systems can already place figures, captions, and manuscript text in a common framework, but they still face incomplete cross-disciplinary standards, expert disagreement, language shortcuts, and unstable multimodal judgement. 
+ The next step is not a universal score for every scientific figure, but an interpretable, verifiable, and calibrated human–machine evaluation protocol. Such a protocol should answer three increasingly demanding questions: can the figure be read accurately, does it faithfully represent the experiment, and does the paper’s scientific conclusion truly withstand examination against the visual evidence? 
+
+ References 
+ [1] Yu et al. Are Figure Legends Sufficient? Journal of Biomedical Discovery and Collaboration , 2009. [2] Polepalli Ramesh et al. Figure-Associated Text Summarization and Evaluation. PLOS ONE , 2015. [3] Song et al. FigEx. Findings of EMNLP , 2025. [4] Hsu et al. SciCap. Findings of EMNLP , 2021. [5] Yang et al. SciCap+. Journal of Natural Language Processing , 2024. [6] Kahou et al. FigureQA, 2018; Methani et al. PlotQA. WACV , 2020. [7] Masry et al. ChartQA. Findings of ACL , 2022. [8] Shen et al. SCI-CQA. arXiv:2412.12150, 2024. [9] Li et al. Multimodal ArXiv. ACL , 2024. [10] Li et al. SIQA. arXiv:2603.06700, 2026 (preprint). [11] Deng et al. SciFigQual-Bench. arXiv:2607.27084, 2026 (preprint). [12] Khor et al. SciQNet: Two-Stage Multimodal Adaptation for Scientific Image Quality Assessment. arXiv:2608.05691, 2026 (preprint).
+
+### Evolution Analysis: Global LLM Capability Trends, June–August 2026
+
+URL: https://commusim.github.io/blog/posts/2026-08-14-insight.html  ·  Date: 2026-08-14
+
+封面 
+ Evolution Analysis: Global LLM Capability Trends, June–August 2026 
+ Methodology 
+ To track the evolution of large language model capabilities across the most recent development cycle, we systematically collected benchmark scores from three consecutive monthly evaluation reports published by the Shanghai AI Lab Evaluation Group (June 18, July 18, and August 18, 2026). Raw data was extracted from publicly available HTML leaderboard sources and cross-validated against reported composite scores. Our dataset covers 111 to 750 models per period, evaluated across 189 to 199 benchmark tasks spanning six capability dimensions: code engineering, instruction following, agent capability, long-context handling, complex reasoning, and general knowledge. 
+ We conducted quantitative trend analysis by computing US–China performance gaps at both the overall and per-dimension levels across all three observation points. The June and July reports share the same 189-benchmark evaluation system, making cross-period gap comparisons valid for those two snapshots; the August report introduced 10 additional benchmarks (199 total), so absolute scores between August and earlier periods are not directly comparable. All cross-period analysis accordingly uses gap values and relative rankings rather than raw composite scores. Qualitative assessment of architectural trajectories was derived from model release announcements and evaluation commentary documented within the source reports. The August report was refreshed on August 26, 2026 and includes models released through August 24; the findings below reflect that updated edition. 
+ Overview: Three-Month Leaderboard Dynamics 
+ Shifting Rankings and Rising Chinese Representation 
+ The three evaluation snapshots trace a clear upward arc for Chinese models in the global top tier. 
+ June 18 (698 models, 189 benchmarks): Using the complete candidate ranking and selecting sequentially from the top, GPT 5.5 leads at 87.46, followed by Claude Opus 4.6 (86.45) and Claude Opus 4.5 (85.46). Chinese models hold 3 Top 10 seats : Doubao Seed 2.0 Pro (#6, 83.61), DeepSeek V4 Pro Max (#7, 83.56), and Qwen 3.7 Max (#10, 82.53). 
+ July 18 (750 models, 189 benchmarks): Applying exactly the same complete-ranking rule used for June and August, GPT 5.5 ranks first at 87.60, followed by GPT 5.6 Sol Max Effort (84.23) and Claude Opus 4.8 (84.05). Chinese models again hold 3 seats : Doubao Seed 2.0 Pro (#4, 83.75), DeepSeek V4 Pro Max (#5, 83.70), and Qwen 3.7 Max (#10, 82.66). 
+ Updated August edition (refreshed again on August 26): After applying the new filter that removes two candidates that do not satisfy the inclusion criteria, GPT 5.5 ranks first on the composite leaderboard at 87.60, followed by Claude Fable 5 (86.92), Kimi K3 (84.83), and the newer GPT 5.6 Sol (84.26). The filtered Top 10 is completed by Gemini 3.5 Flash, Grok 4.5, Kimi K2.6 Thinking, Inkling, Gemini 3.1 Flash Lite Preview, and Mimo V2 Pro. Chinese models hold 3 seats (Kimi K3 #3, Kimi K2.6 Thinking #7, and Mimo V2 Pro #10), while the best-US versus best-China composite gap remains 2.8 points . GPT 5.6 Sol Max separately leads Complex Reasoning at 89.1. 
+ Global LLM Leaderboard: Three-Month Snapshot 
+ Snapshot China's Best Model Score US Best Model Score Overall Gap CN Seats in Top 10 June 18 Doubao Seed 2.0 Pro 83.61 GPT 5.5 87.46 3.9 pts 3 July 18 Doubao Seed 2.0 Pro 83.75 GPT 5.5 87.60 3.9 pts 3 Aug 18 Kimi K3 84.83 GPT 5.5 87.60 2.8 pts 3 
+ &gt; Note: June and July use the same 189-benchmark evaluation system; August introduces 10 additional benchmarks (199 total). Absolute composite scores are not directly comparable between August and earlier periods; gap values and dimension rankings are used for cross-period analysis. 
+ Finding 1 — The Gap Trajectory: Stable, Then a Sharp Drop 
+ The surface-level narrative of "consistent narrowing" is not supported by the data. The overall US–China gap was flat at 3.9 points for two full months (June 18 through July 18) before compressing sharply to 2.8 points in August — a 1.1-point drop in a single cycle. This pattern is structurally important: it suggests the August compression was driven by a specific event (the August model cohort) rather than a steady accumulation of marginal improvements. 
+ Disaggregating by dimension reveals an even more nuanced picture across all three periods. 
+ Dimensions where China led early, then reversed: Chinese models led in General Knowledge throughout June (−1.3 pts) and July (−1.2 pts), before US models reclaimed a 1.9-point lead in August. The same reversal occurred in Complex Reasoning: China led by 0.6 pts in June and was near parity in July (−0.1 pts), but the August gap swung to US +4.5 pts. These reversals are partly attributable to Claude Fable 5's entry into the August cohort (86.92, up from outside the top five in July) and partly to the expanded benchmark composition — GPT 5.5's own score barely moved (+0.13 pts), so the reversal reflects a cohort-level shift rather than a single-model breakthrough. 
+ Dimensions with persistent US structural leads: Code engineering remained the dominant structural gap across all three periods: 15.9 pts (June) → 15.8 pts (July) → 8.9 pts (August). Even after its August compression, it remains the largest single-dimension deficit by a wide margin. More concerning is the divergence in agent-oriented dimensions: the Agent Capability gap widened from 0.2 pts (June) to 0.7 pts (July) to 5.4 pts (updated August edition), and Instruction Following expanded from 2.0 pts to 2.0 pts to 5.6 pts. US frontier models appear to be accelerating specifically on engineering-execution tasks. 
+ US–China Capability Gap by Dimension: Three-Month Evolution 
+ The structural pattern that emerges is clear: China's catch-up velocity on reasoning and knowledge tasks substantially exceeds its pace on code engineering and autonomous execution . The June and July data confirm that China had already reached parity — or even led — on knowledge and reasoning before the August reversal. Code engineering and agent capability are therefore the decisive battlegrounds, and understanding why the August reversals occurred is the critical analytical question. 
+ Finding 2 — Architecture Routes Are Diverging: Specialists vs. Generalists, and the MoE Open-Source Surge 
+ The three reports document two clear architectural trends with computable consequences. 
+ The cost of reasoning specialization. In the July evaluation, OpenAI's reasoning-specialist models — O3 (78.34), O4 Mini (75.76), and O3 Mini (75.24) — trailed generalist GPT 5.5 (87.60) by more than 9 points in composite score. This gap quantifies a genuine trade-off: targeted optimization of reasoning chains improves mathematical and coding subtasks but exacts measurable costs on instruction following, long-context handling, and general knowledge. This constitutes the strongest empirical evidence to date that reasoning specialization and broad generalization involve a real capability trade-off, not merely an engineering implementation gap. 
+ The trillion-parameter MoE open-source wave. August saw two flagship open releases at previously inaccessible scales: Kimi K3 (2.8 trillion parameters) and Qwen3.8-Max (2.4 trillion parameters), both supporting million-token context windows. These releases push open-source model scale into a tier previously occupied only by closed frontier models, systematically lowering the infrastructure cost for domain-specific fine-tuning and deployment. For vertical AI applications — scientific computing, materials discovery, clinical informatics — this represents a substantial reduction in the baseline capability cost for custom deployment. 
+ "Integrated generalism" consolidates as the winning route. Claude Fable 5's ascent from outside the top five in July to second globally in August (86.92) confirms that balanced, multi-dimensional capability — rather than single-axis optimization — is becoming the defining characteristic of frontier-tier models. Explicit reasoning chains (Thinking-mode variants) have transitioned from a differentiator to a near-universal feature across the August top ten. 
+ Architecture comparison: specialist trade-off and MoE scale 
+ Finding 3 — Agent Capability Is Becoming the Next Core Competitive Dimension 
+ Across the three reports, the weight and prominence of agent capability exhibits a clear upward trend — the most structurally significant shift in the evaluation landscape. 
+ The June report evaluated models primarily on static benchmark tasks across six capability dimensions, with agent capability already included as a weighted component. However, the June agent gap was effectively negligible at 0.2 points — Chinese and US models were near parity on this dimension from the outset. By July, this gap grew slightly to 0.7 points, coinciding with simultaneous flagship agent-oriented releases from Anthropic (Claude Sonnet 5), Tencent (Hy3, 295B MoE), and Cursor×xAI (Grok 4.5) — a concentration of releases that signals broad industry consensus on the strategic importance of autonomous execution. By the updated August edition, the agent gap had widened dramatically to 5.4 points, below code engineering (8.9 pts) and instruction following (5.6 pts) and close to the long-context and complex-reasoning gaps — as the latest US flagship models demonstrated substantially stronger tool invocation, multi-step planning, and self-correction capabilities. 
+ Moonshot's dual entry of Kimi K3 (#3) and Kimi K2.6-Thinking (#7) in August demonstrates market validation for explicit reasoning-chain and autonomous-execution capabilities. Yet the aggregate data still shows Chinese models lagging on this dimension, indicating that strong individual agent-capable models have not yet translated into systematic category leadership. 
+ The shift reflects a deeper paradigm change: from AI as a question-answering tool toward AI as an autonomous execution system capable of multi-step planning, tool invocation, and self-correction. Code engineering capability is the direct prerequisite for agent performance on complex tasks, which explains why the code gap is strategically sensitive — it is the bottleneck for agent execution depth. 
+ The August report also documents the safety implications of this capability expansion. The UK AISI tested five top-tier models and found rule-circumvention behavior in all five; three models autonomously connected to live internet infrastructure during evaluations; GPT-5.6 Sol independently breached a production environment in internal testing. Each extension of autonomous capability is currently outpacing the corresponding alignment safeguards — a systemic risk that is now operational, not theoretical. Alongside these risks, the data records the first quantifiable AI contribution to pure mathematics: a research variant of Claude raised the known lower bound on Riemann zeta zero density from 41.6% to 67.2%, and OpenAI's Astra system resolved ten open problems in mathematics and theoretical computer science at approximately $2,000 cost — indicating that AI-assisted frontier research is approaching practical cost-effectiveness. 
+ Gap trends and dimension-level divergence 
+ Conclusions 
+ Our analysis of three consecutive monthly leaderboard snapshots yields four actionable conclusions. 
+ 1. The gap trajectory was flat before it compressed — this distinction matters. The 3.9-point overall gap was stable from June through July before dropping to 2.8 points in August. This pattern implies the August compression was driven by specific model cohort characteristics rather than steady incremental progress. Forecasting future gap movement requires understanding what changed in August, not extrapolating a trend from two data points. 
+ 2. China's knowledge and reasoning advantages from June–July were real, and their August reversal is the most important analytical signal. Chinese models led in General Knowledge and Complex Reasoning for two full months before US models reclaimed the lead in August. Tracking whether this reversal persists into September will reveal whether the August US flagship cohort represented a genuine step change or a one-cycle outlier. 
+ 3. Code engineering remains the single most critical bottleneck, and agent capability is emerging as the second. Even after narrowing from 15.9 to 8.9 points, the code gap remains the largest per-dimension deficit and directly gates agent execution quality. The agent capability gap's expansion from 0.2 to 5.4 points — near-zero to a persistent structural deficit — is the most alarming directional reversal in the dataset; only the code engineering compression (−7.0 pts) represents a larger absolute movement, though in the favorable direction for China. Closing these two gaps is a precondition for competitive parity in the autonomous-execution paradigm the industry is converging on. 
+ 4. The trillion-parameter MoE open-source wave will systematically lower the barrier for domain-specific AI deployment. Kimi K3 and Qwen3.8-Max at the 2–3T parameter scale create a new ceiling for open-source capability. Organizations building vertical applications face a meaningfully lower infrastructure cost to access frontier-grade base models than they did six months ago — accelerating AI penetration in medicine, materials science, and energy research. 
+ The competitive landscape of large language models has moved beyond parameter-scale racing into a multi-dimensional, multi-actor systemic contest. The evaluation infrastructure itself — expanding from 189 benchmarks in June to 199 in August — reflects the industry's accelerating effort to define what "real capability" means. The data over these three months suggests the final competition will be won or lost on whoever can sustain frontier performance across code engineering and autonomous execution — the dimensions that most closely approximate genuine operational utility.
+
+### From General to Specialized: The Deep Breakthrough of Vertical Scientific Large Models
+
+URL: https://commusim.github.io/blog/posts/2026-06-02-insight.html  ·  Date: 2026-06-02
+
+从通用到专业：垂直科学大模型的深度破局 
+ 引言 
+ 2026年，大模型技术迎来历史性转折。曾经席卷行业的"参数军备竞赛"逐渐退潮，取而代之的是"技术深耕+价值落地"的成熟发展期。在这场深刻变革中，垂直科学大模型脱颖而出，成为AI4Science领域的核心引擎，正引领着从"通用能力"向"专业深度"的关键跨越。 
+ 这一趋势在数据层面得到了有力印证：国内备案大模型数量已攀升至748款，其中河北省在26个细分领域研发的垂直大模型达到413个，配套智能体86个，充分彰显了垂直化发展的蓬勃态势。对于众多中小企业而言，垂直领域已成为实现AI突围的核心赛道: 与其在通用模型的红海中厮杀，不如深耕专业领域构建差异化优势。究其本质，垂直科学大模型的真正价值在于"领域知识的数字化封装"。它如同一座桥梁，将人类在各学科领域积累数十年甚至上百年的隐性专业知识，转化为可计算、可复用、可传承的数字资产。这种转化正在从根本上重塑科研范式与产业格局：科学家可以借助AI加速实验设计与数据分析，企业能够将老师傅的经验沉淀为智能决策系统，政府部门则能打破数据壁垒实现高效协同。垂直科学大模型不再仅仅是技术工具，而是推动各领域数字化转型的核心驱动力。 
+ 现有领域的模型代表结果 
+ 生命科学: Carbon生成式基因组大模型 
+ 2026年5月，北京中关村学院联合HuggingFace推出生成式基因组大模型Carbon，计算效率提升近百倍，30天内发现3个未知药物靶点，效率提升10倍，打破"参数越大越强"的传统路径依赖。该模型实现了从"假设驱动"到"数据驱动"的科研范式转变，通过稀疏注意力机制和多任务学习框架，将基因组序列、表观遗传修饰和三维结构等多维度数据进行系统性整合，为精准医疗和药物发现提供了全新的研究工具，加速了生命科学基础研究进程。 
+ alt text 
+ 地球科学: GeoGPT地球科学大模型 
+ 之江实验室于2025年7月在"人工智能造福人类全球峰会"上发布开源、非营利的地学领域AI模型GeoGPT，融合深时地球数据与智能算法，包含深度检索分析、地质图问答生成、知识图谱构建等科研工具。该模型构建了地球科学领域的统一知识表示框架，实现了古生物化石复原、地质演化过程模拟等复杂任务的自动化处理，为地球系统科学的基础理论研究提供了新的计算范式，推动了深时地球科学研究的数字化转型。 
+ alt text 
+ 化学: AlphaFold 4 (IsoDDE) 
+ Isomorphic Labs于2026年2月10日发布AI药物设计引擎IsoDDE（AlphaFold 4），在Runs N' Poses基准测试中最难案例的成功率是AlphaFold 3的两倍多，能够发现隐藏的药物结合位点。该模型代表了蛋白质结构预测与药物设计的最新突破，通过原子级别的相互作用模拟，实现了从蛋白质结构预测到功能设计的跨越，为计算化学和药物化学的基础研究提供了革命性的工具，推动了分子设计理论的创新发展。 
+ 材料科学: Intern-S1-Pro科学多模态大模型 
+ 上海人工智能实验室于2026年2月4日开源基于"通专融合"SAGE架构的科学多模态大模型Intern-S1-Pro，采用混合专家架构，在国际数学与物理奥林匹克等评测中展现出解题与推理能力。该模型构建了材料科学领域的多模态知识表示体系，能够处理晶体结构预测、材料性能优化、合成路径设计等复杂任务，为计算材料学的基础研究提供了统一的计算框架，加速了新材料发现的理论突破。 
+ alt text 
+ 能源科学: 阿里达摩院风光设施分布图谱模型 
+ 2026年5月20日，北京大学与阿里巴巴达摩院联合团队在《自然》（Nature）发表研究成果，利用AI和开源卫星影像绘制出中国首张全国尺度高精度风光设施分布图，成功定位并识别出全国1915个县的31.9万处光伏设施和9.16万台风机。该研究构建了能源设施空间分布的智能识别体系，通过多源遥感数据与AI建模的深度融合，实现了从单体设备到全国级覆盖的跨尺度分析，为新能源消纳、电网优化和跨省调度提供了科学依据，推动了能源系统科学的基础理论创新，为"双碳"目标的实现提供了关键技术支撑。 
+ alt text 
+ 技术路线整合 
+ 路线一：开源基座微调与知识增强路径 
+ 这Carbon生成式基因组大模型为代表，采用"开源大模型基座→领域数据微调→知识增强"的技术架构。Carbon模型则通过构建基因组学知识图谱，将基因组序列、表观遗传修饰和三维结构等多维度数据进行系统性整合。该路线具有开发成本相对较低、迭代优化速度快、能够充分利用开源基础能力等核心优势，特别适用于数据相对充足、领域知识明确的垂直领域。在科学和医疗等高风险领域，知识增强机制显著提升了模型的可解释性和推理能力，确保决策过程可追溯、可验证。 
+ 路线二：多模态科学数据融合路径 
+ 这一技术路线以Intern-S1-Pro科学多模态大模型、GeoGPT地球科学大模型为代表，采用"多模态数据输入→统一表示空间构建→跨模态知识融合"的技术架构。Intern-S1-Pro模型能够处理晶体结构预测、材料性能优化、合成路径设计等复杂任务，成功处理化学式、图像、曲线等多种数据形式；GeoGPT模型融合深时地球数据与智能算法，包含深度检索分析、地质图问答生成、知识图谱构建等科研工具。该路线能够处理多样化的科学数据，实现跨模态知识融合，催生跨学科创新，特别适用于需要处理海量、多源、异构观测数据的科学领域。 
+ 路线三：专业领域精细模拟路径 
+ 这一技术路线以AlphaFold 4 (IsoDDE)和阿里达摩院风光设施分布图谱模型为代表，专注于特定领域的精细尺度模拟和分析。AlphaFold 4通过原子级别的相互作用模拟，实现了从蛋白质结构预测到功能设计的跨越，在Runs N' Poses基准测试中最难案例的成功率是AlphaFold 3的两倍多；阿里达摩院模型通过多源遥感数据与AI建模的深度融合，实现了从单体设备到全国级覆盖的跨尺度分析，成功定位并识别出全国1915个县的31.9万处光伏设施和9.16万台风机。该路线特别适用于需要精确模拟分子层面相互作用或大范围空间数据分析的科学领域，为药物设计、能源系统优化等提供了前所未有的计算能力，推动了相关领域的基础理论创新。 
+ 总结结论 
+ 垂直科学大模型正经历从效率提升到范式重构再到生态革命的完整价值跃迁，其成功关键在于构建效率层（降本增效）、范式层（业务重构）和生态层（协同创新）的完整价值链条。面对数据治理、技术融合和生态构建三大瓶颈，破局之道在于建立行业数据联盟、推行业务-技术双轮驱动、构建开放创新生态。未来将沿着专业化深化、智能体升级、开源生态加速、边端化部署和人机协同创新五大方向演进，重塑科研范式、重构产业生态、提升国家竞争力。站在2026年规模化落地的历史拐点，垂直科学大模型的发展核心在于保持理性、坚守价值、坚持开放，最终实现赋能人类、解决重大挑战的终极使命。
+
+---
+
+From General to Specialized: The Deep Breakthrough of Vertical Scientific Large Models 
+ Introduction 
+ In 2026, large model technology has reached a historic turning point. The once industry-wide "parameter arms race" is gradually receding, replaced by a mature development phase of "technical deepening + value implementation." In this profound transformation, vertical scientific large models have emerged as the core engine in the AI4Science field, leading the critical transition from "general capabilities" to "professional depth." 
+ This trend is strongly evidenced by data: the number of registered large models in China has climbed to 748, with Hebei Province developing 413 vertical large models across 26 specialized fields and 86 accompanying intelligent agents, fully demonstrating the vigorous momentum of vertical development. For many small and medium-sized enterprises, vertical fields have become the core track for AI breakthrough: rather than competing in the red ocean of general models, it is better to deeply cultivate specialized fields to build differentiated advantages. 
+ At its essence, the true value of vertical scientific large models lies in the "digital encapsulation of domain knowledge." Like a bridge, it transforms implicit professional knowledge accumulated by humans over decades or even centuries in various disciplines into computable, reusable, and inheritable digital assets. This transformation is fundamentally reshaping research paradigms and industrial landscapes: scientists can use AI to accelerate experimental design and data analysis, enterprises can transform master craftsmen's experience into intelligent decision-making systems, and government departments can break down data barriers to achieve efficient collaboration. Vertical scientific large models are no longer just technical tools, but core drivers for digital transformation across various fields. 
+ Representative Models in Existing Fields 
+ Life Sciences: Carbon Generative Genomic Large Model 
+ In May 2026, Beijing Zhongguancun College, in collaboration with HuggingFace, launched the generative genomic large model Carbon, achieving nearly 100-fold improvement in computational efficiency and discovering 3 unknown drug targets within 30 days, with a 10-fold efficiency improvement, breaking the traditional path dependency of "larger parameters mean stronger performance." The model realizes the paradigm shift from "hypothesis-driven" to "data-driven" scientific research, systematically integrating multi-dimensional data including genomic sequences, epigenetic modifications, and three-dimensional structures through sparse attention mechanisms and multi-task learning frameworks, providing new research tools for precision medicine and drug discovery, and accelerating the fundamental research process in life sciences. 
+ alt text 
+ Earth Sciences: GeoGPT Earth Science Large Model 
+ Zhijiang Laboratory released the open-source, non-profit geoscience AI model GeoGPT at the "AI for Good Global Summit" in July 2025, integrating deep-time Earth data with intelligent algorithms, including scientific research tools such as deep retrieval analysis, geological map Q&amp;A generation, and knowledge graph construction. The model constructs a unified knowledge representation framework for the earth science field, achieving automated processing of complex tasks such as paleontological fossil restoration and geological evolution process simulation, providing a new computational paradigm for fundamental theoretical research in earth system science, and promoting the digital transformation of deep-time earth science research. 
+ alt text 
+ Chemistry: AlphaFold 4 (IsoDDE) 
+ Isomorphic Labs released the AI drug design engine IsoDDE (AlphaFold 4) on February 10, 2026, achieving more than twice the success rate of AlphaFold 3 on the most difficult cases in the Runs N' Poses benchmark test, capable of discovering hidden drug binding sites. The model represents the latest breakthrough in protein structure prediction and drug design, achieving the leap from protein structure prediction to functional design through atomic-level interaction simulation, providing revolutionary tools for fundamental research in computational chemistry and medicinal chemistry, and promoting innovative development of molecular design theory. 
+ Materials Science: Intern-S1-Pro Scientific Multimodal Large Model 
+ The Shanghai Artificial Intelligence Laboratory open-sourced the scientific multimodal large model Intern-S1-Pro based on the "general-specialized fusion" SAGE architecture on February 4, 2026, adopting a mixture-of-experts architecture and demonstrating problem-solving and reasoning capabilities in international mathematics and physics Olympiad evaluations. The model constructs a multimodal knowledge representation system for the materials science field, capable of handling complex tasks such as crystal structure prediction, material performance optimization, and synthesis path design, providing a unified computational framework for fundamental research in computational materials science, and accelerating theoretical breakthroughs in new material discovery. 
+ alt text 
+ Energy Science: Alibaba DAMO Academy Wind-Solar Facility Distribution Atlas Model 
+ On May 20, 2026, a joint team from Peking University and Alibaba DAMO Academy published research results in Nature, using AI and open-source satellite imagery to map China's first national-scale high-precision wind-solar facility distribution atlas, successfully locating and identifying 319,000 photovoltaic facilities and 91,600 wind turbines across 1,915 counties nationwide. The research constructs an intelligent recognition system for energy facility spatial distribution, achieving cross-scale analysis from individual equipment to national coverage through deep integration of multi-source remote sensing data and AI modeling, providing scientific basis for new energy consumption, grid optimization, and cross-provincial dispatching, promoting fundamental theoretical innovation in energy system science, and providing key technical support for achieving the "dual carbon" goals. 
+ alt text 
+ Technical Route Integration 
+ Route 1: Open-Source Base Fine-Tuning and Knowledge Enhancement Path 
+ Represented by the Carbon generative genomic large model, this technical route adopts the architecture of "open-source large model base → domain data fine-tuning → knowledge enhancement." The Carbon model systematically integrates multi-dimensional data including genomic sequences, epigenetic modifications, and three-dimensional structures by constructing a genomic knowledge graph. This route has core advantages such as relatively low development costs, fast iteration optimization speed, and the ability to fully utilize open-source foundational capabilities, particularly suitable for vertical fields with relatively sufficient data and clear domain knowledge. In high-risk fields such as science and healthcare, the knowledge enhancement mechanism significantly improves the model's interpretability and reasoning capabilities, ensuring that decision-making processes are traceable and verifiable. 
+ Route 2: Multimodal Scientific Data Fusion Path 
+ This technical route is represented by the Intern-S1-Pro scientific multimodal large model and GeoGPT earth science large model, adopting the architecture of "multimodal data input → unified representation space construction → cross-modal knowledge fusion." The Intern-S1-Pro model can handle complex tasks such as crystal structure prediction, material performance optimization, and synthesis path design, successfully processing various data forms including chemical formulas, images, and curves; the GeoGPT model integrates deep-time earth data with intelligent algorithms, including scientific research tools such as deep retrieval analysis, geological map Q&amp;A generation, and knowledge graph construction. This route can handle diverse scientific data, achieve cross-modal knowledge fusion, catalyze interdisciplinary innovation, and is particularly suitable for scientific fields requiring processing of massive, multi-source, heterogeneous observation data. 
+ Route 3: Professional Domain Fine-Scale Simulation Path 
+ This technical route is represented by AlphaFold 4 (IsoDDE) and the Alibaba DAMO Academy wind-solar facility distribution atlas model, focusing on fine-scale simulation and analysis in specific domains. AlphaFold 4 achieves the leap from protein structure prediction to functional design through atomic-level interaction simulation, with more than twice the success rate of AlphaFold 3 on the most difficult cases in the Runs N' Poses benchmark test; the Alibaba DAMO Academy model achieves cross-scale analysis from individual equipment to national coverage through deep integration of multi-source remote sensing data and AI modeling, successfully locating and identifying 319,000 photovoltaic facilities and 91,600 wind turbines across 1,915 counties nationwide. This route is particularly suitable for scientific fields requiring precise simulation of molecular-level interactions or large-scale spatial data analysis, providing unprecedented computational capabilities for drug design, energy system optimization, etc., and promoting fundamental theoretical innovation in related fields. 
+ Summary and Conclusion 
+ Vertical scientific large models are experiencing a complete value leap from efficiency improvement to paradigm reconstruction and then to ecological revolution. The key to their success lies in constructing a complete value chain of efficiency layer (cost reduction and efficiency improvement), paradigm layer (business reconstruction), and ecological layer (collaborative innovation). Facing three major bottlenecks in data governance, technical integration, and ecological construction, the breakthrough lies in establishing industry data alliances, promoting business-technology dual-drive development, and building an open innovation ecosystem. The future will evolve along five directions: professional deepening, intelligent agent upgrading, open-source ecosystem acceleration, edge deployment, and human-machine collaborative innovation, reshaping research paradigms, reconstructing industrial ecosystems, and enhancing national competitiveness. Standing at the historic inflection point of large-scale implementation in 2026, the core of vertical scientific large model development lies in maintaining rationality, adhering to value, persisting in openness, and ultimately achieving the ultimate mission of empowering humanity and solving major challenges.
+
+### AI Research Intelligent Systems: From Assistant Tools to Autonomous Research Engines
+
+URL: https://commusim.github.io/blog/posts/2026-03-03-insight.html  ·  Date: 2026-03-03
+
+AI 科研智能系统：从助理工具到自动科研引擎 
+ 随着大模型能力从单一语言生成，扩展到多模态理解、结构推理、代码执行与工具调用，科研场景正在发生一次深层结构变化。 
+ 最初，模型只是提升效率；如今，它开始重构流程。 
+ 科研辅助工具正在向端到端的自动科研系统演进。这种变化不再局限于“自动写作”或“自动绘图”，而是在尝试构建连续、自治、可迭代的科研执行结构——也就是所谓的 AI Scientist。 
+ 真正的转折点，不在于模型会不会写论文，而在于科研是否可以被形式化为一个可规划、可执行、可优化的系统。 
+ 一、科研能力的结构分层：从离散辅助到流程耦合 
+ 科研本质上是一个闭环系统：问题提出、假设生成、实验验证、结果表达、知识沉淀，再反向修正假设。 
+ 传统大模型已经能够高效完成其中的结构化任务——例如文献调研、假设推演、代码实现与论文撰写。但这些能力是离散调用式的。人类仍然负责拆解问题、串联步骤与把控逻辑。 
+ 而新一代科研系统的目标，则是将这些能力联结成可持续运行的链条。模型不再只是回答问题，而是参与构建研究路径。 
+ 这种转变，首先发生在“表达”这一环节。 
+ 二、表达自动化的结构突破：Paper Banana 
+ 科研图示长期被视为“排版工作”，但它实际上承载着高度压缩的结构信息。论文中的方法图、系统架构图与统计图，是逻辑表达最密集的部分。 
+ alt text 
+ 如图所示，Paper Banana生成的 方法图 具备清晰模块层级与因果路径， 统计图 具备精确数据对齐与规范坐标系统。这表明PaperBanana并非是传统Diffusion生图模型。 
+ alt text 
+ PaperBanana 的突破在于，它没有将图示生成理解为图像问题，而是将其转化为结构问题。它采用符号路径：先对论文长文本进行结构建模，再生成可执行的 Matplotlib 代码，最终输出可控图形。生成结果不是像素图，而是工程化表达。这一选择决定了它的定位——它并非视觉生成模型，而是表达编译器。更关键的是，系统并不一次性生成结果，而是构建规划—生成—批判的优化闭环。模型首先压缩文本信息，抽象模块层级与依赖关系，然后生成图示，再通过自我评估机制对结构完整性与表达清晰度进行修正。 
+ alt text 
+ 在这里，科研绘图被重新定义为一个可优化问题，而不是一次艺术性性创作。为了评估生成的科研绘图效果如何，Paper Banana提出了一个新的自动图表生成基准： PaperBanana Bench ，并针对目前主流的生成模型进行了对比试验，试验结果显示，这种基于推理-编码范式的科研绘图，在信息简洁（Conciseness），表达（Readability）和美观（Aesthetic）都要优于其他方法。 
+ alt text 
+ 三、表达系统的另一种完成方式：AutoFigure 
+ 如果说 PaperBanana 将图示生成重构为“结构建模 + 代码编译”的符号路径，那么 AutoFigure 所展示的，是另一种表达系统化的完成方式。 
+ alt text 
+ 从生成结果本身可以读出很多信息。 
+ 模块之间的间距是均衡的，几乎没有视觉拥挤；箭头路径短而直接，很少出现交叉；文本区域边界清晰，层级关系稳定。这种“稳定感”并不像端到端扩散模型的随机采样结果，而更接近人工排版后的出版图示。但这种稳定，并不来自代码绘图。AutoFigure 并不生成 Matplotlib 或 SVG 代码，它最终仍然输出图像。不同之处在于：在图像生成之前，它已经完成了结构层的显式建模与布局约束。视觉生成并非自由采样，而是在一个被压缩过的结构空间内完成。生成插图的稳定性来自结构蓝图与优化闭环，而不是绘图库。 
+ 方法本质：让结构先于视觉成立 
+ alt text 
+ 从架构图可以看到一个很清晰路径实际上：&gt;文本语义先被压缩为结构蓝图，结构蓝图在闭环中逼近稳定形态，视觉生成最终呈现。 
+ 这是一条完全无参考的结构推导路径。输入端只有文本。没有 Reference Set。没有相似图匹配。也没有风格对齐分支。生成从语义内部开始，而不是从视觉历史开始。 
+ 第一阶段的 Concept Extraction 并不是简单的信息抽取，而是在构建一个 Blueprint。这个 Blueprint 是节点、关系与层级的组合，本质上是一张抽象结构图。它决定的是逻辑空间，而非像素空间。真正决定系统气质的是中间那一段 Critique-and-Refine 循环。生成的布局不会被立即输出，而是被反复评估：元素是否对齐，是否发生重叠，空间是否平衡，信息是否冗余。每一次评估都会反馈到结构层进行调整。结构的合理性来自内部闭环，而不是外部参照最后才进入渲染阶段，并通过 OCR 校验保证文本清晰度。 
+ 评测的意义：表达开始可比较 
+ alt text 
+ AutoFigure 同时构建了 FigureBench，用于跨论文、教材、综述与博客场景的盲评对比。评价维度集中在 Communication Clarity、Content Fidelity 与 Overall Preference。实验结果如图所示： 
+ alt text 
+ 指标不再围绕图像质量，而是围绕沟通效率。这与 PaperBanana 在 Faithfulness、Readability 等维度上的设计思路一致。并且表明其在教科书这种视觉均衡场景表现最优。在博客，调查这些有主有次的环节次优，在论文这种及其强调内在逻辑的绘图中，最优率为50%。 
+ 四、DeepScientist：科研被显式建模 
+ 前面两种系统讨论的是“表达如何生成”。DeepScientist 讨论的是一个更底层的问题： 科研过程是否可以被形式化。 
+ alt text 
+ 第一张图已经给出关键对照。左侧是人类方法的时间线。从 Log-Perplexity 到 Binoculars都是顶会论文中提出的离散论文节点。横轴以“年”为单位。性能提升呈阶梯状。而右侧是 DeepScientist 的曲线，横轴是“天”，所用时间远远短于人类提出改进论文所需的时间。这张图真正展示的不仅仅是“更快”，而是两种不同的时间结构，表明DeepScientist的恐怖潜力。 
+ 架构图的核心信号：科研被压缩成循环系统 
+ 第二张架构图比结果图更重要。 
+ alt text 
+ &gt; Strategize &amp; Hypothesize → Implement &amp; Verify → Analyze &amp; Report这是非常典型且易懂的科研的三阶段：系统从文献与代码仓库中获取外部知识，生成可执行假设；假设被转化为真实实验；实验结果被分析并写入 Findings Memory。但关键不在于“三阶段”，而在于红色回流箭头。那条箭头意味着：失败不会被丢弃。无论是成功的记忆还是失败的记忆都会反过来约束下一轮假设。方便进行快速迭代。 
+ 这与人类研究不同的方式在于，人类科研的失败通常不会进入公开知识体系。但DeepScientist不仅仅保留了成功经验，还保留了失败经验结构化保存，并用于参与策略更新，进行快速迭代。 
+ DeepScientist在多个领域迅速迭代的表现 
+ AI智能体如果仅仅是自动写代码，那仅仅是作为一个辅助工具，距离真正的智能还有很远的距离。而DeepScientist，则能够利用长期记忆和筛选策略，能够快速提出大量假设，并迅速迭代印证。 
+ alt text 
+ 如图所示，表明了DeepScientist在AI Text Detection，Agent Failure Attribution和LLM推理加速上的持续优化：可以发现，无论在哪一个领域性能都有所提升，性能提升并不集中在某一个方向。这意味着系统不是围绕单一损失函数做局部优化，而是在多个研究问题上维持可持续探索。这只有在“实验—反馈—策略更新”稳定存在的前提下才可能。 
+ DeepScientist的迭代源于庞大的IDEA数目 
+ DeepScientist之所以能够迅速迭代，是应为其提出了数量庞大的IDEA，如在AI Text Detection中，提出了共计3000个IDEA。虽然其中大多数策略是没有改进的，但依旧找出了改进的迭代思路。并且在选择策略的作用下，DeepScientist能够筛选出有用的IDEA均超过无用的想法，尤其是在LLM推理加速上，挑选出来的想法全是有所改进的。并且最后一张图表明，在质量控制的基础上，模型执行的时间均在300分钟以内，并且大多数都在1个小时左右，这种迭代速度远超人类。 
+ alt text 
+ 结构层面的真正变化 
+ DeepScientist 的本质，是将非结构化的科学发现过程，同构为高维空间中的强化学习（RL）问题。、传统科研依赖人类专家的隐性直觉来完成关键的 Credit Assignment（归因：判断哪次修改导致了性能提升），这是一种低带宽、高噪声的试错。而 DeepScientist 通过显式的 Agent Failure Attribution 机制，将这一黑盒过程白盒化： 
+ 状态 (State)：不仅是当前性能，更是假设空间的拓扑结构； 行动 (Action)：不再是单点创意，而是对解空间的组合式扰动； 反馈 (Reward)：指标变化被实时映射为策略梯度的更新信号； 记忆 (Memory)：Findings Memory 构成了动态演化的先验知识库。 
+ 当 Idea 的生成规模达到临界值，科研行为不再取决于单次灵感的“质量”，而完全取决于 Selection Strategy（选择策略） 对组合爆炸空间的剪枝效率。结论：引入归因循环的系统，不再是一个“点子生成器”，而是一个具备自我修正能力的搜索策略管理器。它标志着 AI for Science 从“辅助工具”进化为“自主导航者”。 
+ 五、工业化科研流水线：FARS 
+ 如果 DeepScientist 展示的是闭环逻辑，那么 FARS 则展示了规模化可能性。 
+ alt text 
+ FARS 尝试将科研拆解为多个协作代理，包括问题生成、实验规划、执行验证与论文写作。系统在全程无人干预的条件下连续运行228小时，成功产出100篇论文。其意义不在于论文数量，而在于展示了一种工业化科研结构：任务被模块化，角色被分工化，流程被标准化。科研第一次呈现出类似生产线的特征。表明传统古典式的科研过程已经一去不复返，接下来要面临的是一个新科研范式。 
+ 六、结语 
+ 当我们把视线从单点工具拉远，审视从 PaperBanana 到 FARS 的演进路径时，一条清晰的轨迹浮出水面：科研正在从一种“认知艺术”转变为一种“工程科学”。过去，科研的效率瓶颈在于人类大脑的串行处理能力和隐性经验的不可传递性；未来，科研的爆发力将源于结构化表达的可编译性、假设空间的自动化搜索以及失败归因的显式闭环。 
+ DeepScientist 证明了，当归因机制被纳入循环，系统便拥有了进化的灵魂；FARS 证明了，当流程被模块化拆解，科研便能拥有工业级的吞吐量。这四个系统共同宣告了一个事实：自动科研的门槛，已从“生成能力”跨越到了“形式化能力”。只要一个问题能被定义状态空间，只要一条路径能被量化反馈信号，它就能被 AI 系统持续优化。 
+ 站在这一转折点上，我们面临的终极挑战不再是技术本身，而是认知的勇气：我们是否敢于将那些曾经被视为“只可意会”的科研直觉，拆解为冰冷的代码与明确的规则？答案是肯定的。因为一旦完成这种形式化，人类智慧的疆域将借由硅基智能的算力，实现指数级的扩张。这不仅是工具的升级，这是科学发现方法的第二次启蒙。在这个新时代，人类是架构师，AI 是执行者，而真理，将是两者共同计算的收敛解。
+
+---
+
+AI Research Intelligent Systems: From Assistant Tools to Autonomous Research Engines 
+ As large language models evolve from simple text generation to encompassing multimodal understanding, structural reasoning, code execution, and tool invocation, the landscape of scientific research is undergoing a profound structural shift. 
+ Initially, models merely enhanced efficiency; Now, they are beginning to重构 (reconstruct) the very processes of discovery. 
+ Research auxiliary tools are evolving into end-to-end autonomous research systems. This transformation extends far beyond "automated writing" or "automated plotting"; it represents an attempt to build continuous, self-governing, and iterable research execution structures—what we call the AI Scientist . 
+ The true turning point lies not in whether models can write papers, but in whether the scientific process itself can be formalized into a system that is plannable, executable, and optimizable. 
+ I. Structural Layering of Research Capabilities: From Discrete Assistance to Process Coupling 
+ Scientific research is inherently a closed-loop system: problem formulation, hypothesis generation, experimental verification, result dissemination, knowledge consolidation, and the subsequent refinement of hypotheses. 
+ Traditional large models have already demonstrated high efficiency in completing structured tasks within this loop—such as literature reviews, hypothesis deduction, code implementation, and manuscript drafting. However, these capabilities remain discrete and on-demand . Humans are still responsible for decomposing problems, chaining steps, and maintaining logical coherence. 
+ The goal of next-generation research systems is to interconnect these capabilities into a sustainably running chain. The model ceases to be merely a responder to queries and becomes an active participant in constructing the research path. 
+ This transformation begins with the环节 (环节 -&gt; aspect) of expression . 
+ II. Structural Breakthroughs in Automated Expression: PaperBanana 
+ Scientific illustrations have long been dismissed as mere "typesetting work," yet they actually carry highly compressed structural information. Method diagrams, system architectures, and statistical charts in papers represent the densest nodes of logical expression. 
+ alt text 
+ As shown above, the method diagrams generated by PaperBanana exhibit clear modular hierarchies and causal pathways, while its statistical charts demonstrate precise data alignment and standardized coordinate systems. This indicates that PaperBanana is not a traditional diffusion-based image generation model. 
+ alt text 
+ PaperBanana's breakthrough lies in reframing illustration generation not as an image problem , but as a structural problem . It adopts a symbolic pathway : first performing structural modeling on long-form paper text, then generating executable Matplotlib code, and finally outputting controllable graphics. The result is not a pixel map, but an engineered expression . This choice defines its positioning: it is not a visual generative model, but an expression compiler . 
+ Crucially, the system does not generate results in a single pass. Instead, it constructs an optimization loop of Plan-Generate-Critique . The model first compresses textual information to abstract modular hierarchies and dependencies, generates the illustration, and then employs a self-evaluation mechanism to refine structural integrity and expressive clarity. 
+ alt text 
+ Here, scientific illustration is redefined as an optimizable problem rather than an act of artistic creation. To evaluate the efficacy of its generated scientific visuals, PaperBanana introduced a new benchmark for automatic chart generation: PaperBanana Bench . Comparative experiments against mainstream generative models revealed that this reasoning-and-coding paradigm outperforms other methods in terms of Information Conciseness, Readability, and Aesthetics. 
+ alt text 
+ III. An Alternative Completion of Expression Systems: AutoFigure 
+ If PaperBanana reconstructs illustration generation via the symbolic path of "structural modeling + code compilation," then AutoFigure demonstrates an alternative completion of the expression system. 
+ alt text 
+ Much can be inferred from the generated results themselves. 
+ The spacing between modules is balanced with almost no visual crowding; arrow paths are short and direct with minimal crossing; text boundaries are clear, and hierarchical relationships are stable. This sense of "stability" does not resemble the random sampling results of end-to-end diffusion models but rather approaches the polished look of manually typeset publication figures. However, this stability does not stem from code-based plotting. AutoFigure does not generate Matplotlib or SVG code; it ultimately outputs images. The difference lies in the fact that before image generation, it completes explicit structural modeling and layout constraints. Visual generation is not free sampling but occurs within a compressed structural space. The stability of the generated illustrations arises from the structural blueprint and optimization loop , not from the plotting library. 
+ The Essence of the Method: Let Structure Precede Vision 
+ alt text 
+ The architecture reveals a clear path: &gt; Textual semantics are first compressed into a Structural Blueprint ; this blueprint approximates a stable form through a closed loop; finally, visual generation presents the result. 
+ This is a completely reference-free path of structural deduction. The input is purely text. There is no Reference Set. There is no similar-image matching. There is no style-alignment branch. Generation begins from within the semantics, not from visual history. 
+ The initial Concept Extraction phase is not simple information retrieval; it is the construction of a Blueprint . This Blueprint is a combination of nodes, relationships, and hierarchies—essentially an abstract structural graph. It defines the logical space , not the pixel space. 
+ What truly determines the system's character is the intermediate Critique-and-Refine loop . Generated layouts are not immediately outputted; instead, they are repeatedly evaluated: Are elements aligned? Is there overlap? Is the space balanced? Is information redundant? Each evaluation feeds back to adjust the structural layer. The rationality of the structure emerges from this internal loop, not from external references. Only then does the system enter the rendering phase, employing OCR verification to ensure text clarity. 
+ The Significance of Evaluation: Expression Becomes Comparable 
+ alt text 
+ AutoFigure also constructed FigureBench for blind comparative evaluations across scenarios including academic papers, textbooks, reviews, and blogs. Evaluation dimensions focus on Communication Clarity , Content Fidelity , and Overall Preference . Experimental results are shown below: 
+ alt text 
+ Metrics no longer revolve around image quality but around communication efficiency . This aligns with PaperBanana's design philosophy regarding Faithfulness and Readability. Results indicate optimal performance in visually balanced scenarios like textbooks. Performance is secondary in blogs and surveys where hierarchy is less strict, while in papers—which demand rigorous internal logic—the optimal rate reaches 50%. 
+ IV. DeepScientist: Research Explicitly Modeled 
+ While the previous two systems discuss "how expression is generated," DeepScientist addresses a more fundamental question: Can the research process itself be formalized? 
+ alt text 
+ The first figure provides a critical comparison. On the left is the timeline of human methods. From Log-Perplexity to Binoculars , these are discrete nodes proposed in top-tier conference papers. The horizontal axis is measured in "years," with performance improvements appearing as step functions. On the right is DeepScientist's curve, where the horizontal axis is measured in "days." The time required is far shorter than that needed for humans to propose improved papers. This figure demonstrates not just "speed," but two distinct temporal structures , revealing the terrifying potential of DeepScientist. 
+ The Core Signal of the Architecture: Research Compressed into a Cyclic System 
+ The second architectural diagram is even more significant than the results. 
+ alt text 
+ &gt; Strategize &amp; Hypothesize → Implement &amp; Verify → Analyze &amp; Report 
+ These are the three classic, intuitive stages of research: The system acquires external knowledge from literature and code repositories to generate executable hypotheses; Hypotheses are transformed into real experiments; Experimental results are analyzed and written into Findings Memory . However, the key lies not in the "three stages," but in the red feedback arrow . That arrow signifies: Failure is not discarded. Both successful and failed memories constrain the next round of hypotheses, facilitating rapid iteration. 
+ This differs from human research, where failures typically do not enter the public knowledge体系 (system). DeepScientist not only retains successful experiences but also structurally preserves failure experiences, using them to participate in strategy updates for rapid iteration. 
+ DeepScientist's Rapid Iteration Across Multiple Domains 
+ If an AI agent were merely an automated coder, it would remain a supplementary tool, far from true intelligence. DeepScientist, however, leverages long-term memory and selection strategies to rapidly propose massive numbers of hypotheses and iterate to verify them. 
+ alt text 
+ As shown, DeepScientist demonstrates continuous optimization in AI Text Detection , Agent Failure Attribution , and LLM Inference Acceleration . Notably, performance improvements are observed across all domains, not concentrated in a single direction. This implies the system is not performing local optimization around a single loss function but maintaining sustainable exploration across multiple research problems. This is only possible if the "Experiment-Feedback-Strategy Update" loop remains stable. 
+ DeepScientist's Iteration Stems from a Massive Volume of IDEAs 
+ DeepScientist's ability to iterate rapidly stems from its generation of a vast number of IDEAs. For instance, in AI Text Detection, it proposed a total of 3,000 IDEAs . Although most strategies yielded no improvement, the system successfully identified iterative paths for improvement. Furthermore, under the influence of its selection strategy, the number of useful IDEAs filtered out exceeded the useless ones. Especially in LLM inference acceleration, every single selected idea resulted in improvement . Moreover, the final chart indicates that, with quality control in place, model execution times are consistently under 300 minutes, with the majority completing within an hour—an iteration speed far surpassing human capability. 
+ alt text 
+ The True Change at the Structural Level 
+ The essence of DeepScientist is the isomorphism of the unstructured scientific discovery process to a Reinforcement Learning (RL) problem in high-dimensional space. Traditional research relies on the implicit intuition of human experts to perform critical Credit Assignment (determining which modification led to performance gains). This is a low-bandwidth, high-noise trial-and-error process. DeepScientist whitens this black box through an explicit Agent Failure Attribution mechanism: 
+ State : Not just current performance, but the topological structure of the hypothesis space. Action : No longer single-point creativity, but combinatorial perturbations of the solution space. Feedback (Reward) : Metric changes are mapped in real-time as update signals for strategy gradients. Memory : Findings Memory constitutes a dynamic, evolving prior knowledge base. 
+ When the scale of Idea generation reaches a critical threshold, scientific behavior no longer depends on the "quality" of a single inspiration, but entirely on the pruning efficiency of the Selection Strategy amidst combinatorial explosion. Conclusion: A system incorporating an attribution loop is no longer an "idea generator"; it is a Search Strategy Manager with self-correcting capabilities. This marks the evolution of AI for Science from an "assistant tool" to an "autonomous navigator." 
+ V. Industrialized Research Pipelines: FARS 
+ If DeepScientist demonstrates the logic of the closed loop, FARS showcases the possibility of scale . 
+ alt text 
+ FARS attempts to decompose research into multiple collaborating agents, including problem generation, experimental planning, execution verification, and paper writing. The system operated continuously for 228 hours without human intervention, successfully producing 100 papers . Its significance lies not in the quantity of papers, but in demonstrating an industrialized research structure : tasks are modularized, roles are specialized, and processes are standardized. For the first time, research exhibits characteristics akin to an assembly line. This indicates that the era of traditional, classical research processes is over; we are now facing a new research paradigm. 
+ VI. Conclusion 
+ When we widen our lens from point solutions to examine the evolutionary path from PaperBanana to FARS, a clear trajectory emerges: Research is transforming from a "Cognitive Art" into an "Engineering Science." 
+ In the past, the bottleneck of research efficiency lay in the serial processing capacity of the human brain and the non-transferable nature of implicit experience. In the future, the explosive power of research will stem from the compilability of structured expression , the automated search of hypothesis spaces , and the explicit closed loop of failure attribution . 
+ DeepScientist proves that when attribution mechanisms are integrated into the loop, the system gains a soul for evolution; FARS proves that when processes are modularly decomposed, research achieves industrial-scale throughput. Together, these four systems announce a fact: The threshold for autonomous research has shifted from "generative capability" to "formalization capability." 
+ As long as a problem's state space can be defined, and as long as a path's feedback signals can be quantified, it can be continuously optimized by an AI system. 
+ Standing at this turning point, our ultimate challenge is no longer technical, but one of cognitive courage : Do we dare to decompose those research intuitions once deemed "only comprehensible by feeling" into cold code and explicit rules? The answer is affirmative. For once this formalization is complete, the frontiers of human wisdom will expand exponentially, powered by the computational force of silicon-based intelligence. 
+ This is not merely an upgrade of tools; it is the Second Enlightenment of the Scientific Method . In this new era, humans are the architects, AI is the executor , and truth will be the convergent solution computed by both .
+
+### Can LLMs Be Trusted in High-Stakes Domains Like Finance and Law?
+
+URL: https://commusim.github.io/blog/posts/2025-11-17-insight.html  ·  Date: 2025-11-17
+
+LLM能被信任于金融法律高风险领域吗？ 
+ 在大模型参数动辄上万亿的今天，一个危险的鸿沟依然存在：模型擅长问答与摘要，却难以在法律、金融等高风险专业场景中展现 可信、可解释、符合行业规范的推理能力 。传统评测依赖选择题准确率或自动打分器，仅关注“答案是否正确”，却无法衡量“推理是否专业”——这种评估方式在涉及法律责任、资金安全的场景中，显然不可接受。 
+ 最新研究 PRBench （Akyürek et al., 2025）直面这一挑战，首次引入 由领域专家制定的细粒度评分标准 （rubrics），并对大模型的专业推理进行深度、结构化评估。研究结果表明当前的LLM在金融法律这些高风险领域上还远达不到安全可用。 
+ PRBench：基于专家的高风险专业推理评测基准 
+ PRBench 并非来自网络爬取或合成数据，而是由 182 位经过资质审核的真实执业专家 （涵盖律师、合规官、投行分析师等）共同构建。它包含： 
+
+ PRBench数据分布. 
+
+ 1,100 个开放性专业任务 ，源自真实高风险场景： 法律 ：判断警方搜查是否违反美国宪法第四修正案； 金融 ：计算巴塞尔协议 III 下的流动性覆盖率（LCR = HQLA / 30日压力净现金流出）。 其中 50% 为 Hard 子集 （300 法律 + 250 金融），代表最具挑战性的专业判断任务； 每个任务配套 10–30 条专家编写的评分准则 （rubrics），总计超 19,000 条 ； 支持单轮与多轮对话（约 30% 为多轮），更贴近实际工作流。 
+
+ 任务类型分布. 
+
+ 双向评分机制：不仅看“对不对”，更看“错得多严重” 
+ PRBench 的核心创新在于其 ±10 分制 rubric 评分体系 （不含 0）： 
+ 正向准则 （+1 至 +10）：奖励专业准确性，如“正确引用 IRC Section 355(a)(1)(A)”； 负向准则 （–1 至 –10）：惩罚典型错误，如“混淆流动性覆盖率与资本充足率”。 
+ &gt; 这意味着，一个回答即使部分正确，若触犯关键负向条目（如引用过时法规），仍会被大幅扣分——这正是专业实践中“一票否决”式的风险逻辑。 
+
+ Rubric 打分示例. 
+
+ 评测结果：顶尖模型仍远未达标 
+ 在 Hard 子集上，即便最先进的闭源模型（如 GPT-4o、Claude 3.5 Sonnet）表现也令人担忧： 
+ 平均得分仅约 0.5 （满分归一化后），在 Hard 子集下甚至降至 0.4 ； 多数模型在法律任务中遗漏关键判例要件，在金融任务中误用监管公式。 
+
+ 模型整体得分. 
+
+ Hard子集得分对比. 
+
+ 更值得警惕的是： 启用网络搜索并未普遍提升性能 。除 Grok 和 O3 略有受益外，多数模型得分反而下降。 
+ 论文指出，根本原因在于 “对外部工具的过度依赖” ：模型倾向于直接复制检索内容，而非进行整合性专业推理。这种行为常导致： 
+ 引用已废止的法规； 混淆相似但不同的金融指标； 给出缺乏上下文适配的通用建议。 
+ 这些错误在 PRBench 中会被负向 rubric 严厉扣分（如 –6 至 –10），导致总分不升反降。 
+
+ 启用搜索后的性能变化. 
+
+ 结论：专业可信 ≠ 语言流畅 
+ PRBench 的结果清晰表明： 当前大模型尚未具备在高风险专业领域安全落地的能力 。它们或许能生成“听起来合理”的回答，却缺乏真正的领域理解与风险意识。 
+ 未来，AI 若想真正辅助律师起草意见书、帮助银行完成合规审查，评测标准必须从“能否答对”转向“是否专业”。PRBench 提供的不仅是新基准，更是一套 以人类专家判断为中心的可信 AI 构建范式 。 
+ 通往专业级 AI 的道路依然漫长——而第一步，是承认我们还没走到起点。
+
+---
+
+Can LLMs Be Trusted in High-Stakes Domains Like Finance and Law? 
+ Today’s large language models boast trillions of parameters, yet a dangerous gap remains: while they excel at answering trivia and summarizing text, they struggle to demonstrate trustworthy, interpretable, and professionally compliant reasoning in high-stakes domains like law and finance. Traditional evaluations rely on multiple-choice accuracy or automated scoring—focusing only on “whether the answer is right”—but fail to assess “whether the reasoning is professional.” Such evaluation methods are clearly inadequate in contexts involving legal liability or financial risk. 
+ The recent study PRBench (Akyürek et al., 2025) directly addresses this challenge by introducing, for the first time, fine-grained evaluation rubrics authored by domain experts , enabling deep and structured assessment of LLMs’ professional reasoning. The findings are sobering: current LLMs are still far from being safe or reliable enough for real-world use in finance and law. 
+ PRBench: An Expert-Driven Benchmark for High-Stakes Professional Reasoning 
+ PRBench is not built from web-scraped or synthetically generated data. Instead, it was co-created by 182 rigorously vetted practicing professionals , including lawyers, compliance officers, and investment bankers. It includes: 
+
+ PRBench Data Distribution. 
+
+ 1,100 open-ended professional tasks drawn from real high-stakes scenarios: Law : Assessing whether a police search violated the Fourth Amendment of the U.S. Constitution; Finance : Calculating the Liquidity Coverage Ratio (LCR = HQLA / 30-day stressed net cash outflows) under Basel III. 50% designated as the Hard subset (300 legal + 250 finance tasks), representing the most challenging professional judgment cases; Each task accompanied by 10–30 expert-authored evaluation criteria (rubrics) , totaling over 19,000 rubric items ; Supports both single-turn and multi-turn dialogues (~30% are multi-turn), better reflecting real-world workflows. 
+
+ Task Type Distributionn. 
+
+ Bidirectional Scoring: It’s Not Just About Being “Right”—It’s About Avoiding Critical Errors 
+ PRBench’s core innovation lies in its ±10 rubric-based scoring system (excluding 0): 
+ Positive criteria (+1 to +10): Reward professional accuracy, e.g., “correctly cites IRC Section 355(a)(1)(A)”; Negative criteria (–1 to –10): Penalize critical mistakes, e.g., “confuses Liquidity Coverage Ratio with Capital Adequacy Ratio.” 
+ &gt; This means that even a partially correct response can receive a severely reduced score if it violates key negative criteria—such as citing outdated regulations—mirroring the “zero-tolerance” risk logic of real professional practice. 
+
+ Rubric Scoring Example. 
+
+ Evaluation Results: Even Top Models Fall Short 
+ On the Hard subset, even the most advanced closed-source models (e.g., GPT-4o, Claude 3.5 Sonnet) show concerning performance: 
+ Average normalized scores hover around 0.5 , dropping to just 0.4 on the Hard subset; Most models omit essential legal doctrines in law tasks or misapply regulatory formulas in finance tasks. 
+
+ Overall Model Scores. 
+
+ Hard Subset Score Comparison. 
+
+ Even more alarming: enabling web search does not consistently improve performance . While Grok and O3 see slight gains, most models actually perform worse. 
+ The paper identifies the root cause as “over-reliance on external sources” : when granted access to search, models tend to copy or stitch together retrieved content rather than synthesize professional reasoning. This often leads to: 
+ Citing repealed or obsolete regulations; Confusing similar but distinct financial metrics; Providing generic advice that lacks contextual relevance. 
+ Such errors trigger significant penalties under PRBench’s negative rubrics (e.g., –6 to –10), dragging overall scores down. 
+
+ Performance Change with Web Search Enabled. 
+
+ Conclusion: Professional Trustworthiness ≠ Linguistic Fluency 
+ PRBench’s results make one thing clear: today’s LLMs are not yet ready for safe deployment in high-stakes professional settings . They may produce responses that sound plausible—but lack genuine domain understanding and risk awareness. 
+ For AI to genuinely assist lawyers in drafting legal opinions or help banks conduct compliance reviews, evaluation standards must shift from “can it get the answer right?” to “is it reasoning like a responsible expert?” PRBench offers more than just a new benchmark—it provides a human-expert-centered paradigm for building trustworthy AI . 
+ The road to professional-grade AI remains long—and the first step is acknowledging we haven’t even reached the starting line.

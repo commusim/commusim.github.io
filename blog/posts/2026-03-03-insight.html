@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 科研智能系统：从助理工具到自动科研引擎</title>
+<meta name="description" content=" AI 科研智能系统：从助理工具到自动科研引擎 随着大模型能力从单一语言生成，扩展到多模态理解、结构推理、代码执行与工具调用，科研场景正在发生一次深层结构变化。 最初，模型只是提升效率； 如今，它开始重构流程。 科研辅助工具正在向端到端的自动科研系统演进。这种变化不再局限于“自动写作”或“自动绘图”，而是在尝试构建连续、自治、可迭代的科研">
+<link rel="canonical" href="https://commusim.github.io/blog/posts/2026-03-03-insight.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://commusim.github.io/blog/posts/2026-03-03-insight.html">
+<meta property="og:title" content="AI 科研智能系统：从助理工具到自动科研引擎">
+<meta property="og:description" content=" AI 科研智能系统：从助理工具到自动科研引擎 随着大模型能力从单一语言生成，扩展到多模态理解、结构推理、代码执行与工具调用，科研场景正在发生一次深层结构变化。 最初，模型只是提升效率； 如今，它开始重构流程。 科研辅助工具正在向端到端的自动科研系统演进。这种变化不再局限于“自动写作”或“自动绘图”，而是在尝试构建连续、自治、可迭代的科研">
+<meta property="og:image" content="https://commusim.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://commusim.github.io/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "AI 科研智能系统：从助理工具到自动科研引擎", "name": "AI 科研智能系统：从助理工具到自动科研引擎", "datePublished": "2026-03-03", "inLanguage": ["zh-CN", "en"], "author": {"@type": "Person", "name": "Wenzhe Li", "url": "https://commusim.github.io/"}, "url": "https://commusim.github.io/blog/posts/2026-03-03-insight.html", "mainEntityOfPage": "https://commusim.github.io/blog/posts/2026-03-03-insight.html", "image": "https://commusim.github.io/og-image.png"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script>
+(function(){try{var q=new URLSearchParams(location.search).get('lang');
+var s=localStorage.getItem('hp-lang');var l=q||s||'en';
+document.documentElement.dataset.lang=(l==='zh')?'zh':'en';}catch(e){}})();
+</script>
+<style>
+
+:root{--bg:#0b0f1a;--bg2:#0f1526;--card:rgba(255,255,255,.045);--border:rgba(255,255,255,.09);
+  --text:#e6e9f2;--muted:#9aa3b8;--dim:#7f8aa3;--cyan:#22d3ee;--violet:#a78bfa;
+  --grad:linear-gradient(120deg,#22d3ee,#a78bfa);
+  --mono:'JetBrains Mono','Noto Sans SC',monospace;--sans:'Inter','Noto Sans SC',sans-serif}
+html[data-lang="zh"]{--bg:#ffffff;--bg2:#f6f7f9;--card:rgba(15,23,42,.035);
+  --border:rgba(15,23,42,.12);--text:#14181f;--muted:#5b6474;--dim:#8a93a3;
+  --cyan:#b45309;--violet:#be123c;--grad:linear-gradient(120deg,#d97706,#e11d48)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.7;overflow-x:hidden;
+  transition:background-color .5s ease,color .5s ease}
+#net{position:fixed;inset:0;z-index:0;opacity:.5;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(11,15,26,.72);
+  border-bottom:1px solid var(--border);transition:background-color .5s ease,border-color .5s ease}
+html[data-lang="zh"] nav{background:rgba(255,255,255,.82)}
+html[data-lang="zh"] .rcard::before{background:linear-gradient(140deg,rgba(217,119,6,.07),transparent 55%)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{font-weight:700;font-size:1.05rem;letter-spacing:.02em}
+.brand span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav ul{display:flex;gap:22px;list-style:none;align-items:center}
+nav a{color:var(--muted);text-decoration:none;font-size:.9rem;transition:color .2s}
+nav a:hover{color:var(--cyan)}
+.lang-toggle{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;
+  border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;
+  font-family:var(--mono);font-size:.78rem;transition:border-color .3s,color .3s,background-color .3s}
+.lang-toggle:hover{border-color:var(--cyan)}
+html[data-lang="en"] .lt-en,html[data-lang="zh"] .lt-zh{color:var(--cyan);font-weight:600}
+.lang-toggle .sep{opacity:.4}
+section{padding:88px 0}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.on{opacity:1;transform:none}
+h2.sec{font-size:1.9rem;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:14px}
+h2.sec::before{content:"";width:34px;height:3px;background:var(--grad);border-radius:2px}
+.sub{color:var(--muted);font-size:.95rem;margin-bottom:34px}
+.sub a{color:var(--cyan);text-decoration:none}
+#hero{min-height:92vh;display:flex;align-items:center}
+.hero-grid{display:block;width:100%;max-width:860px}
+.kicker{font-family:var(--mono);font-size:.82rem;color:var(--cyan);letter-spacing:.14em;
+  text-transform:uppercase;margin-bottom:14px;transition:color .5s ease}
+h1{font-size:3rem;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+h1 .cn{color:var(--muted);font-weight:500;font-size:2rem;margin-left:10px}
+.role{margin-top:12px;font-size:1.05rem;color:var(--muted)}
+.role b{color:var(--text);font-weight:600}
+.tagline{margin-top:16px;font-size:1.02rem;color:var(--muted);max-width:760px}
+.tagline b{color:var(--text);font-weight:600}
+.type-line{margin-top:10px;font-family:var(--mono);font-size:.95rem;color:var(--violet);
+  transition:color .5s ease}
+.type-line .cursor{display:inline-block;width:9px;height:1.05em;background:var(--violet);
+  vertical-align:-.18em;margin-left:3px;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-links{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid var(--border);
+  border-radius:999px;font-size:.88rem;color:var(--muted);text-decoration:none;background:var(--card);
+  transition:border-color .25s,color .25s,transform .25s,background-color .5s}
+.chip:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--muted);
+  font-family:var(--mono);font-size:.75rem;letter-spacing:.2em;animation:float 2.4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid1{display:grid;grid-template-columns:1fr;gap:22px}
+.cite-total{display:inline-block;vertical-align:middle;margin-left:18px;font-family:var(--mono);
+  font-size:.76rem;font-weight:500;color:var(--cyan);border:1px solid var(--border);
+  border-radius:999px;padding:4px 13px;background:var(--card);letter-spacing:.02em;
+  transition:color .5s,border-color .5s,background-color .5s}
+.cite-n{display:inline-block;vertical-align:middle;margin-left:10px;font-family:var(--mono);
+  font-size:.7rem;font-weight:500;color:var(--muted);border:1px solid var(--border);
+  border-radius:999px;padding:2px 9px;transition:color .5s,border-color .5s}
+.dir{margin-bottom:48px}
+.dir:last-child{margin-bottom:0}
+.dir-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin-bottom:18px;
+  padding-bottom:10px;border-bottom:1px solid var(--border)}
+.dir-num{font-family:var(--mono);font-size:.78rem;color:var(--cyan);letter-spacing:.1em}
+.dir-head h3{font-size:1.15rem;font-weight:600}
+.dir-desc{color:var(--muted);font-size:.88rem;flex-basis:100%}
+.rcard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px 28px;
+  position:relative;overflow:hidden;transition:transform .3s,border-color .3s,background-color .5s}
+.rcard::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(140deg,rgba(255,255,255,.06),transparent 55%);opacity:0;transition:.3s}
+.rcard:hover{transform:translateY(-4px);border-color:var(--cyan)}
+.rcard:hover::before{opacity:1}
+.rcard .tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;color:var(--cyan);
+  text-transform:uppercase;transition:color .5s ease}
+.rcard h3{font-size:1.12rem;margin:8px 0 10px;font-weight:600}
+.rcard p{color:var(--muted);font-size:.9rem}
+.rcard p b{color:var(--text);font-weight:600}
+.pub{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--violet);
+  border-radius:12px;padding:22px 26px;margin-bottom:18px;
+  transition:border-color .3s,background-color .5s}
+.pub:hover{border-color:var(--violet)}
+.pub .venue{display:inline-block;font-family:var(--mono);font-size:.72rem;padding:3px 10px;
+  border-radius:999px;background:rgba(167,139,250,.12);color:var(--violet);margin-right:8px;
+  margin-bottom:8px;transition:color .5s ease,background-color .5s ease}
+html[data-lang="zh"] .pub .venue{background:rgba(190,18,60,.10)}
+.pub .venue.cyan{background:rgba(34,211,238,.12);color:var(--cyan)}
+html[data-lang="zh"] .pub .venue.cyan{background:rgba(180,83,9,.10)}
+html[data-lang="zh"] .internal-banner{background:rgba(190,18,60,.08);
+  border-bottom-color:rgba(190,18,60,.25);color:#9f1239}
+html[data-lang="zh"] .internal-banner a{color:#9f1239}
+.pub .pos{font-family:var(--mono);font-size:.7rem;color:var(--muted);border:1px solid var(--border);
+  border-radius:999px;padding:2px 9px;margin-left:8px}
+.pub h3{font-size:1.05rem;font-weight:600;margin-bottom:6px}
+.pub .auth{color:var(--muted);font-size:.88rem}
+.pub .auth b{color:var(--cyan);font-weight:600;transition:color .5s ease}
+.pub .note{color:var(--dim);font-size:.84rem;margin-top:8px}
+.pub .links{margin-top:10px;display:flex;gap:16px;flex-wrap:wrap}
+.pub .links a{font-size:.82rem;color:var(--muted);text-decoration:none;
+  border-bottom:1px dashed var(--border);transition:.2s}
+.pub .links a:hover{color:var(--cyan);border-color:var(--cyan)}
+#opensource{position:relative;padding-bottom:36px;--os-accent:#62dcf1;
+  --os-tint:#141e31;--os-copy:#b4bfd2;font-family:Inter,"Segoe UI","PingFang SC","Microsoft YaHei UI","Noto Sans SC",sans-serif}
+html[data-lang="zh"] #opensource{--os-accent:#994011;--os-tint:#f5f6f8;--os-copy:#4c576a}
+#datasets{position:absolute;top:0}
+.os-project,#siqa-sft{scroll-margin-top:100px}
+.os-project{margin-top:26px}
+.os-project+.os-project{margin-top:40px}
+.os-head,.os-head h3,.os-links,.os-note,.os-source{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px}
+.os-head,.os-note{justify-content:space-between}
+.os-head{margin-bottom:13px}
+.os-head h3{gap:2px 12px;font-size:1.42rem;letter-spacing:-.025em;line-height:1.4}
+.os-head h3 span{font-size:1.06rem;font-weight:500;letter-spacing:normal;color:var(--os-copy)}
+.os-project a{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;color:var(--os-accent);
+  font-size:.89rem;text-decoration:none;font-weight:500;padding-block:3px}
+.os-project a:hover,.os-project a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.os-table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+.os-table tr{border-bottom:1px solid var(--border)}
+.os-table th,.os-table td{text-align:right;padding:14px 12px;line-height:1.5}
+.os-table th:first-child{width:46%;text-align:left;padding-left:16px}
+.os-table :is(th,td):last-child{width:19%;padding-right:16px}
+.os-table thead th{background:var(--os-tint);font-size:.85rem;color:var(--os-copy);font-weight:500;padding-block:8px}
+.os-table tbody th{font-weight:400}
+.os-table b,.os-note strong{font-weight:650}
+.os-task{margin-left:5px;font-weight:500}
+.os-table p,.os-note p{font-size:.93rem;line-height:1.65;color:var(--os-copy);text-wrap:pretty}
+.os-table p{margin-top:3px}
+.os-table td{white-space:nowrap;font-size:1rem}
+.os-total b{color:var(--os-accent);font-size:1.19rem;letter-spacing:-.015em}
+.os-total span{font-size:.83rem;color:var(--os-copy)}
+.os-label{display:none}
+.os-note{padding:11px 16px 0;align-items:center}
+.os-note p{flex:1 1 30rem}
+.os-note strong{color:var(--text);margin-right:6px;font-size:.96rem}
+.os-plan{display:flex;align-items:baseline;justify-content:space-between;gap:6px 18px;
+  padding:11px 16px 0}
+.os-plan p{flex:1 1 30rem}
+.os-plan strong{color:var(--text);font-weight:650;margin-right:6px;font-size:.96rem}
+.os-tag{flex:none;font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:var(--os-copy);
+  border:1px dashed var(--border);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.os-source{margin:6px 16px 0;gap:0 12px;color:var(--muted)}
+.os-source,.os-source a{font-size:.82rem}
+@media(max-width:940px){
+  .os-table th:first-child{width:40%}
+  .os-table :is(th,td):last-child{width:22%}
+  .os-table th,.os-table td{padding-inline:7px}
+}
+@media(max-width:760px){
+  #opensource{padding-top:108px}
+  .os-head{display:block;margin-bottom:4px}
+  .os-project a{padding-block:6px}
+  .os-links{margin-top:7px}
+  .os-head h3{display:block}
+  .os-head h3 span{letter-spacing:0}
+  .os-head h3 span{display:block;margin-top:3px;font-size:1rem}
+  .os-table,.os-table tbody{display:block}
+  .os-table thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+  .os-table tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:none}
+  .os-table.siua tr{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .os-table th:first-child{width:auto;grid-column:1/-1;padding:16px 0 11px}
+  .os-table td{text-align:center;font-size:.95rem;background:var(--os-tint);padding:7px 0}
+  .os-label{display:block;color:var(--os-copy);font-size:.78rem}
+  .os-total span{white-space:nowrap}
+  .os-table td.os-total{grid-column:1/-1;grid-row:2;background:none;text-align:left;padding:0 0 10px;width:auto}
+  .os-note,.os-plan{padding:13px 0 0}
+  .os-plan{display:block}
+  .os-tag{display:inline-block;margin-top:7px}
+  .os-source{margin:7px 0 0;display:block}
+  .os-source a{margin-right:8px}
+  html[data-lang="zh"] .os-note p{text-wrap:balance}
+}
+.edu-list{display:flex;flex-direction:column}
+.edu-row{display:grid;grid-template-columns:170px 1fr;gap:24px;padding:16px 0;
+  border-bottom:1px solid var(--border);transition:border-color .5s ease}
+.edu-row:last-child{border-bottom:none}
+.edu-when{font-family:var(--mono);font-size:.8rem;color:var(--cyan);padding-top:3px;
+  transition:color .5s ease}
+.edu-what h3{font-size:1rem;font-weight:600}
+.edu-what p{color:var(--muted);font-size:.88rem;margin-top:5px}
+.edu-what p b{color:var(--text);font-weight:600}
+.blog-list a.post{display:flex;justify-content:space-between;align-items:baseline;gap:18px;
+  padding:16px 4px;border-bottom:1px solid var(--border);text-decoration:none;
+  transition:padding-left .2s,color .2s}
+.blog-list a.post:hover{padding-left:12px;color:var(--cyan)}
+.post .t{font-size:.98rem;color:var(--text)}
+.post .d{font-family:var(--mono);font-size:.78rem;color:var(--muted);white-space:nowrap}
+.zh-tag,.en-tag{display:none;font-family:var(--mono);font-size:.68rem;color:var(--muted);
+  border:1px solid var(--border);border-radius:999px;padding:1px 7px;margin-left:8px}
+html[data-lang="en"] .zh-tag{display:inline-block}
+html[data-lang="zh"] .en-tag{display:inline-block}
+footer{border-top:1px solid var(--border);padding:40px 0;text-align:center;color:var(--muted);
+  font-size:.85rem;transition:border-color .5s ease}
+footer .mono{font-family:var(--mono);font-size:.78rem;margin-top:6px;color:var(--dim)}
+.internal-banner{background:rgba(248,113,113,.14);border-bottom:1px solid rgba(248,113,113,.35);
+  color:#fca5a5;font-size:.78rem;text-align:center;padding:9px 16px;font-family:var(--mono)}
+.internal-banner a{color:#fca5a5}
+.cite-sum{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:26px}
+.cite-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 24px;
+  transition:background-color .5s,border-color .5s}
+.cite-card .k{font-family:var(--mono);font-size:.75rem;color:var(--cyan);letter-spacing:.08em}
+.cite-card .v{font-size:1.35rem;font-weight:700;margin-top:6px}
+.cite-card .s{color:var(--muted);font-size:.8rem;margin-top:4px}
+table.cite{width:100%;border-collapse:collapse;font-size:.86rem;margin-bottom:18px}
+table.cite th,table.cite td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+table.cite th{font-family:var(--mono);font-size:.72rem;color:var(--cyan);letter-spacing:.08em;
+  text-transform:uppercase;font-weight:500}
+table.cite td.num{font-family:var(--mono);text-align:right;white-space:nowrap}
+table.cite tr.total td{border-top:1px solid var(--cyan);font-weight:600;color:var(--text)}
+table.cite td.grp-row{font-family:var(--mono);font-size:.72rem;color:var(--cyan);letter-spacing:.1em}
+table.cite td a{color:var(--cyan);text-decoration:none}
+table.cite .muted{color:var(--muted);font-size:.8rem}
+.excl{color:var(--muted);font-size:.85rem;margin-left:20px}
+.excl li{margin-bottom:6px}
+.excl b{color:var(--text);font-weight:600}
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;
+  border-radius:50%;opacity:0;will-change:transform}
+.cursor-dot{width:6px;height:6px;background:var(--cyan);margin:-3px 0 0 -3px;
+  transition:opacity .3s,background-color .5s}
+.cursor-ring{width:30px;height:30px;border:1.5px solid var(--cyan);margin:-15px 0 0 -15px;
+  transition:opacity .3s,width .25s,height .25s,margin .25s,border-color .5s,background-color .25s}
+.cursor-ring.hover{width:48px;height:48px;margin:-24px 0 0 -24px;background:var(--ring-hover)}
+:root{--ring-hover:rgba(34,211,238,.10)}
+html[data-lang="zh"]{--ring-hover:rgba(180,83,9,.10)}
+@media(hover:none),(prefers-reduced-motion:reduce){.cursor-dot,.cursor-ring{display:none}}
+.news-list{display:flex;flex-direction:column}
+.news-row{display:grid;grid-template-columns:170px 1fr;gap:24px;padding:12px 0;
+  border-bottom:1px solid var(--border);transition:border-color .5s ease}
+.news-row:last-child{border-bottom:none}
+.news-when{font-family:var(--mono);font-size:.8rem;color:var(--cyan);transition:color .5s ease}
+.news-text{font-size:.95rem}
+.news-text a{color:var(--cyan);text-decoration:none}
+.news-text a:hover{text-decoration:underline}
+.rcard .links{margin-top:12px;display:flex;gap:12px;flex-wrap:wrap}
+.rcard .links a{font-size:.8rem;color:var(--muted);text-decoration:none;
+  border-bottom:1px dashed var(--border);transition:.2s}
+.rcard .links a:hover{color:var(--cyan);border-color:var(--cyan)}
+.bib-toggle{cursor:pointer}
+.bib{margin-top:12px;padding:14px 16px;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;font-family:var(--mono);font-size:.76rem;line-height:1.6;color:var(--muted);
+  overflow-x:auto;white-space:pre}
+@media(max-width:860px){
+  h1{font-size:2.2rem}
+  .grid2,.cite-sum{grid-template-columns:1fr}
+  .edu-row,.news-row{grid-template-columns:1fr;gap:10px}
+  nav ul{gap:8px 12px;font-size:.8rem;flex-wrap:wrap;justify-content:flex-end}
+  nav .wrap{height:auto;min-height:60px;padding:8px 16px}
+  section{padding:64px 0}
+  .brand{display:none}
+}
+
+
+.wrap{max-width:780px}
+nav .wrap{max-width:1080px}
+.crumb{font-family:var(--mono);font-size:.8rem;color:var(--muted);padding:26px 0 4px}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--cyan)}
+article{padding:10px 0 40px}
+h1{font-size:1.95rem;line-height:1.35;font-weight:800;margin:18px 0 22px;letter-spacing:-.01em}
+h2{font-size:1.32rem;font-weight:700;margin:44px 0 14px;padding-top:6px}
+h3{font-size:1.08rem;font-weight:600;margin:30px 0 10px}
+h4{font-size:1rem;font-weight:600;margin:24px 0 8px}
+p{margin:0 0 18px;font-size:1rem}
+p.ref{font-size:.9rem;color:var(--muted);margin-bottom:12px}
+ul,ol{margin:0 0 18px 24px}
+li{margin-bottom:8px}
+code{font-family:var(--mono);font-size:.86em;background:rgba(127,138,163,.16);padding:2px 6px;border-radius:5px}
+hr{border:none;border-top:1px solid var(--border);margin:34px 0}
+figure{margin:26px 0}
+figure img{width:100%;border-radius:10px;border:1px solid var(--border);display:block}
+figcaption{color:var(--muted);font-size:.84rem;margin-top:8px;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:22px 0}
+th,td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{font-family:var(--mono);font-size:.76rem;color:var(--cyan);letter-spacing:.06em;font-weight:500}
+.math{overflow-x:auto;margin:22px 0;text-align:center}
+article code{overflow-wrap:anywhere}
+.table-scroll{max-width:100%;overflow-x:auto;margin:0 0 18px}
+.table-scroll table{margin:0}
+html[data-lang="en"] .lang-zh{display:none}
+html[data-lang="zh"] .lang-en{display:none}
+.lang-block.lang-only{display:block !important}
+
+</style>
+</head>
+<body>
+<canvas id="net"></canvas>
+<nav><div class="wrap">
+  <div class="brand">Wenzhe<span>·Li</span></div>
+  <ul>
+    <li><a href="../../index.html#opensource" data-en="Open Source" data-zh="开源">Open Source</a></li>
+    <li><a href="../../index.html#research" data-en="Research" data-zh="研究方向">Research</a></li>
+    <li><a href="../../index.html#pubs" data-en="Publications" data-zh="论文">Publications</a></li>
+    <li><a href="../../index.html#cv" data-en="Education" data-zh="教育">Education</a></li>
+    <li><a href="../index.html" data-en="Blog" data-zh="博客">Blog</a></li>
+    <li><a href="../../index.html#contact" data-en="Contact" data-zh="联系">Contact</a></li>
+    <li><button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language">
+      <span class="lt-en">EN</span><span class="sep">/</span><span class="lt-zh">中文</span>
+    </button></li>
+  </ul>
+</div></nav>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html" data-en="&larr; All posts" data-zh="&larr; 全部文章">&larr; All posts</a></div>
+<article class="lang-block lang-zh">
+<h1>AI 科研智能系统：从助理工具到自动科研引擎</h1>
+<p>随着大模型能力从单一语言生成，扩展到多模态理解、结构推理、代码执行与工具调用，科研场景正在发生一次深层结构变化。</p>
+<p>最初，模型只是提升效率；如今，它开始重构流程。</p>
+<p>科研辅助工具正在向端到端的自动科研系统演进。这种变化不再局限于“自动写作”或“自动绘图”，而是在尝试构建连续、自治、可迭代的科研执行结构——也就是所谓的 AI Scientist。</p>
+<p>真正的转折点，不在于模型会不会写论文，而在于科研是否可以被形式化为一个可规划、可执行、可优化的系统。</p>
+<h2>一、科研能力的结构分层：从离散辅助到流程耦合</h2>
+<p>科研本质上是一个闭环系统：问题提出、假设生成、实验验证、结果表达、知识沉淀，再反向修正假设。</p>
+<p>传统大模型已经能够高效完成其中的结构化任务——例如文献调研、假设推演、代码实现与论文撰写。但这些能力是离散调用式的。人类仍然负责拆解问题、串联步骤与把控逻辑。</p>
+<p>而新一代科研系统的目标，则是将这些能力联结成可持续运行的链条。模型不再只是回答问题，而是参与构建研究路径。</p>
+<p>这种转变，首先发生在“表达”这一环节。</p>
+<h2>二、表达自动化的结构突破：Paper Banana</h2>
+<p>科研图示长期被视为“排版工作”，但它实际上承载着高度压缩的结构信息。论文中的方法图、系统架构图与统计图，是逻辑表达最密集的部分。</p>
+<figure><img src="insight/2026-03-03/1.png" alt="alt text"><figcaption>alt text</figcaption></figure>
+<p>如图所示，Paper Banana生成的<strong>方法图</strong>具备清晰模块层级与因果路径，<strong>统计图</strong>具备精确数据对齐与规范坐标系统。这表明PaperBanana并非是传统Diffusion生图模型。</p>
+<figure><img src="insight/2026-03-03/2.png" alt="alt text"><figcaption>alt text</figcaption></figure>
+<p>PaperBanana 的突破在于，它没有将图示生成理解为图像问题，而是将其转化为结构问题。它采用符号路径：先对论文长文本进行结构建模，再生成可执行的 Matplotlib 代码，最终输出可控图形。生成结果不是像素图，而是工程化表达。这一选择决定了它的定位——它并非视觉生成模型，而是表达编译器。更关键的是，系统并不一次性生成结果，而是构建规划—生成—批判的优化闭环。模型首先压缩文本信息，抽象模块层级与依赖关系，然后生成图示，再通过自我评估机制对结构完整性与表达清晰度进行修正。</p>
+<figure><img src="insight/2026-03-03/3.png" alt="alt text"><figcaption>alt text</figcaption></figure>
+<p>在这里，科研绘图被重新定义为一个可优化问题，而不是一次艺术性性创作。为了评估生成的科研绘图效果如何，Paper Banana提出了一个新的自动图表生成基准：<strong>PaperBanana Bench</strong>，并针对目前主流的生成模型进行了对比试验，试验结果显示，这种基于推理-编码范式的科研绘图，在信息简洁（Conciseness），表达（Readability）和美观（Aesthetic）都要优于其他方法。</p>
+<figure><img src="insight/2026-03-03/4.png" alt="alt text"><figcaption>alt text</figcaption></figure>
+<h2>三、表达系统的另一种完成方式：AutoFigure</h2>
+<p>如果说 PaperBanana 将图示生成重构为“结构建模 + 代码编译”的符号路径，那么 AutoFigure 所展示的，是另一种表达系统化的完成方式。</p>
+<figure><img src="insight/2026-03-03/5.png" alt="alt text"><figcaption>alt text</figcaption></figure>
+<p>从生成结果本身可以读出很多信息。</p>
+<p>模块之间的间距是均衡的，几乎没有视觉拥挤；箭头路径短而直接，很少出现交叉；文本区域边界清晰，层级关系稳定。这种“稳定感”并不像端到端扩散模型的随机采样结果，而更接近人工排版后的出版图示。但这种稳定，并不来自代码绘图。AutoFigure 并不生成 Matplotlib 或 SVG 代码，它最终仍然输出图像。不同之处在于：在图像生成之前，它已经完成了结构层的显式建模与布局约束。视觉生成并非自由采样，而是在一个被压缩过的结构空间内完成。生成插图的稳定性来自结构蓝图与优化闭环，而不是绘图库。</p>
+<h3>方法本质：让结构先于视觉成立</h3>
+<figure><img src="insight/2026-03-03/6.png" alt="alt text"><figcaption>alt text</figcaption></figure>
+<p>从架构图可以看到一个很清晰路径实际上：&gt;文本语义先被压缩为结构蓝图，结构蓝图在闭环中逼近稳定形态，视觉生成最终呈现。</p>
+<p>这是一条完全无参考的结构推导路径。输入端只有文本。没有 Reference Set。没有相似图匹配。也没有风格对齐分支。生成从语义内部开始，而不是从视觉历史开始。</p>
+<p>第一阶段的 Concept Extraction 并不是简单的信息抽取，而是在构建一个 Blueprint。这个 Blueprint 是节点、关系与层级的组合，本质上是一张抽象结构图。它决定的是逻辑空间，而非像素空间。真正决定系统气质的是中间那一段 Critique-and-Refine 循环。生成的布局不会被立即输出，而是被反复评估：元素是否对齐，是否发生重叠，空间是否平衡，信息是否冗余。每一次评估都会反馈到结构层进行调整。结构的合理性来自内部闭环，而不是外部参照最后才进入渲染阶段，并通过 OCR 校验保证文本清晰度。</p>
+<h3>评测的意义：表达开始可比较</h3>
+<figure><img src="insight/2026-03-03/7.png" alt="alt text"><figcaption>alt text</figcaption></figure>
+<p>AutoFigure 同时构建了 FigureBench，用于跨论文、教材、综述与博客场景的盲评对比。评价维度集中在 Communication Clarity、Content Fidelity 与 Overall Preference。实验结果如图所示：</p>
+<figure><img src="insight/2026-03-03/8.png" alt="alt text"><figcaption>alt text</figcaption></figure>
+<p>指标不再围绕图像质量，而是围绕沟通效率。这与 PaperBanana 在 Faithfulness、Readability 等维度上的设计思路一致。并且表明其在教科书这种视觉均衡场景表现最优。在博客，调查这些有主有次的环节次优，在论文这种及其强调内在逻辑的绘图中，最优率为50%。</p>
+<h2>四、DeepScientist：科研被显式建模</h2>
+<p>前面两种系统讨论的是“表达如何生成”。DeepScientist 讨论的是一个更底层的问题：<strong>科研过程是否可以被形式化。</strong></p>
+<figure><img src="insight/2026-03-03/9.png" alt="alt text"><figcaption>alt text</figcaption></figure>
+<p>第一张图已经给出关键对照。左侧是人类方法的时间线。从 Log-Perplexity 到 Binoculars都是顶会论文中提出的离散论文节点。横轴以“年”为单位。性能提升呈阶梯状。而右侧是 DeepScientist 的曲线，横轴是“天”，所用时间远远短于人类提出改进论文所需的时间。这张图真正展示的不仅仅是“更快”，而是两种不同的时间结构，表明DeepScientist的恐怖潜力。</p>
+<h3>架构图的核心信号：科研被压缩成循环系统</h3>
+<p>第二张架构图比结果图更重要。</p>
+<figure><img src="insight/2026-03-03/10.png" alt="alt text"><figcaption>alt text</figcaption></figure>
+<p>&gt; Strategize &amp; Hypothesize → Implement &amp; Verify → Analyze &amp; Report这是非常典型且易懂的科研的三阶段：系统从文献与代码仓库中获取外部知识，生成可执行假设；假设被转化为真实实验；实验结果被分析并写入 Findings Memory。但关键不在于“三阶段”，而在于红色回流箭头。那条箭头意味着：失败不会被丢弃。无论是成功的记忆还是失败的记忆都会反过来约束下一轮假设。方便进行快速迭代。</p>
+<p>这与人类研究不同的方式在于，人类科研的失败通常不会进入公开知识体系。但DeepScientist不仅仅保留了成功经验，还保留了失败经验结构化保存，并用于参与策略更新，进行快速迭代。</p>
+<h3>DeepScientist在多个领域迅速迭代的表现</h3>
+<p>AI智能体如果仅仅是自动写代码，那仅仅是作为一个辅助工具，距离真正的智能还有很远的距离。而DeepScientist，则能够利用长期记忆和筛选策略，能够快速提出大量假设，并迅速迭代印证。</p>
+<figure><img src="insight/2026-03-03/11.png" alt="alt text"><figcaption>alt text</figcaption></figure>
+<p>如图所示，表明了DeepScientist在AI Text Detection，Agent Failure Attribution和LLM推理加速上的持续优化：可以发现，无论在哪一个领域性能都有所提升，性能提升并不集中在某一个方向。这意味着系统不是围绕单一损失函数做局部优化，而是在多个研究问题上维持可持续探索。这只有在“实验—反馈—策略更新”稳定存在的前提下才可能。</p>
+<h3>DeepScientist的迭代源于庞大的IDEA数目</h3>
+<p>DeepScientist之所以能够迅速迭代，是应为其提出了数量庞大的IDEA，如在AI Text Detection中，提出了共计3000个IDEA。虽然其中大多数策略是没有改进的，但依旧找出了改进的迭代思路。并且在选择策略的作用下，DeepScientist能够筛选出有用的IDEA均超过无用的想法，尤其是在LLM推理加速上，挑选出来的想法全是有所改进的。并且最后一张图表明，在质量控制的基础上，模型执行的时间均在300分钟以内，并且大多数都在1个小时左右，这种迭代速度远超人类。</p>
+<figure><img src="insight/2026-03-03/12.png" alt="alt text"><figcaption>alt text</figcaption></figure>
+<h3>结构层面的真正变化</h3>
+<p>DeepScientist 的本质，是将非结构化的科学发现过程，同构为高维空间中的强化学习（RL）问题。、传统科研依赖人类专家的隐性直觉来完成关键的 Credit Assignment（归因：判断哪次修改导致了性能提升），这是一种低带宽、高噪声的试错。而 DeepScientist 通过显式的 Agent Failure Attribution 机制，将这一黑盒过程白盒化：</p>
+<ul><li>状态 (State)：不仅是当前性能，更是假设空间的拓扑结构；</li><li>行动 (Action)：不再是单点创意，而是对解空间的组合式扰动；</li><li>反馈 (Reward)：指标变化被实时映射为策略梯度的更新信号；</li><li>记忆 (Memory)：Findings Memory 构成了动态演化的先验知识库。</li></ul>
+<p>当 Idea 的生成规模达到临界值，科研行为不再取决于单次灵感的“质量”，而完全取决于 Selection Strategy（选择策略） 对组合爆炸空间的剪枝效率。结论：引入归因循环的系统，不再是一个“点子生成器”，而是一个具备自我修正能力的搜索策略管理器。它标志着 AI for Science 从“辅助工具”进化为“自主导航者”。</p>
+<h2>五、工业化科研流水线：FARS</h2>
+<p>如果 DeepScientist 展示的是闭环逻辑，那么 FARS 则展示了规模化可能性。</p>
+<figure><img src="insight/2026-03-03/13.png" alt="alt text"><figcaption>alt text</figcaption></figure>
+<p>FARS 尝试将科研拆解为多个协作代理，包括问题生成、实验规划、执行验证与论文写作。系统在全程无人干预的条件下连续运行228小时，成功产出100篇论文。其意义不在于论文数量，而在于展示了一种工业化科研结构：任务被模块化，角色被分工化，流程被标准化。科研第一次呈现出类似生产线的特征。表明传统古典式的科研过程已经一去不复返，接下来要面临的是一个新科研范式。</p>
+<h2>六、结语</h2>
+<p>当我们把视线从单点工具拉远，审视从 PaperBanana 到 FARS 的演进路径时，一条清晰的轨迹浮出水面：科研正在从一种“认知艺术”转变为一种“工程科学”。过去，科研的效率瓶颈在于人类大脑的串行处理能力和隐性经验的不可传递性；未来，科研的爆发力将源于结构化表达的可编译性、假设空间的自动化搜索以及失败归因的显式闭环。</p>
+<p>DeepScientist 证明了，当归因机制被纳入循环，系统便拥有了进化的灵魂；FARS 证明了，当流程被模块化拆解，科研便能拥有工业级的吞吐量。这四个系统共同宣告了一个事实：自动科研的门槛，已从“生成能力”跨越到了“形式化能力”。只要一个问题能被定义状态空间，只要一条路径能被量化反馈信号，它就能被 AI 系统持续优化。</p>
+<p>站在这一转折点上，我们面临的终极挑战不再是技术本身，而是认知的勇气：我们是否敢于将那些曾经被视为“只可意会”的科研直觉，拆解为冰冷的代码与明确的规则？答案是肯定的。因为一旦完成这种形式化，人类智慧的疆域将借由硅基智能的算力，实现指数级的扩张。这不仅是工具的升级，这是科学发现方法的第二次启蒙。在这个新时代，人类是架构师，AI 是执行者，而真理，将是两者共同计算的收敛解。</p>
+</article>
+<article class="lang-block lang-en">
+<h1>AI Research Intelligent Systems: From Assistant Tools to Autonomous Research Engines</h1>
+<p>As large language models evolve from simple text generation to encompassing multimodal understanding, structural reasoning, code execution, and tool invocation, the landscape of scientific research is undergoing a profound structural shift.</p>
+<p>Initially, models merely enhanced efficiency; Now, they are beginning to重构 (reconstruct) the very processes of discovery.</p>
+<p>Research auxiliary tools are evolving into end-to-end autonomous research systems. This transformation extends far beyond "automated writing" or "automated plotting"; it represents an attempt to build continuous, self-governing, and iterable research execution structures—what we call the <strong>AI Scientist</strong>.</p>
+<p>The true turning point lies not in whether models can write papers, but in whether the scientific process itself can be <strong>formalized</strong> into a system that is plannable, executable, and optimizable.</p>
+<h2>I. Structural Layering of Research Capabilities: From Discrete Assistance to Process Coupling</h2>
+<p>Scientific research is inherently a closed-loop system: problem formulation, hypothesis generation, experimental verification, result dissemination, knowledge consolidation, and the subsequent refinement of hypotheses.</p>
+<p>Traditional large models have already demonstrated high efficiency in completing structured tasks within this loop—such as literature reviews, hypothesis deduction, code implementation, and manuscript drafting. However, these capabilities remain <strong>discrete and on-demand</strong>. Humans are still responsible for decomposing problems, chaining steps, and maintaining logical coherence.</p>
+<p>The goal of next-generation research systems is to interconnect these capabilities into a sustainably running chain. The model ceases to be merely a responder to queries and becomes an active participant in constructing the research path.</p>
+<p>This transformation begins with the环节 (环节 -&gt; aspect) of <strong>expression</strong>.</p>
+<h2>II. Structural Breakthroughs in Automated Expression: PaperBanana</h2>
+<p>Scientific illustrations have long been dismissed as mere "typesetting work," yet they actually carry highly compressed structural information. Method diagrams, system architectures, and statistical charts in papers represent the densest nodes of logical expression.</p>
+<figure><img src="insight/2026-03-03/1.png" alt="alt text"><figcaption>alt text</figcaption></figure>
+<p>As shown above, the <strong>method diagrams</strong> generated by <strong>PaperBanana</strong> exhibit clear modular hierarchies and causal pathways, while its <strong>statistical charts</strong> demonstrate precise data alignment and standardized coordinate systems. This indicates that PaperBanana is not a traditional diffusion-based image generation model.</p>
+<figure><img src="insight/2026-03-03/2.png" alt="alt text"><figcaption>alt text</figcaption></figure>
+<p>PaperBanana's breakthrough lies in reframing illustration generation not as an <em>image problem</em>, but as a <em>structural problem</em>. It adopts a <strong>symbolic pathway</strong>: first performing structural modeling on long-form paper text, then generating executable Matplotlib code, and finally outputting controllable graphics. The result is not a pixel map, but an <strong>engineered expression</strong>. This choice defines its positioning: it is not a visual generative model, but an <strong>expression compiler</strong>.</p>
+<p>Crucially, the system does not generate results in a single pass. Instead, it constructs an optimization loop of <strong>Plan-Generate-Critique</strong>. The model first compresses textual information to abstract modular hierarchies and dependencies, generates the illustration, and then employs a self-evaluation mechanism to refine structural integrity and expressive clarity.</p>
+<figure><img src="insight/2026-03-03/3.png" alt="alt text"><figcaption>alt text</figcaption></figure>
+<p>Here, scientific illustration is redefined as an <strong>optimizable problem</strong> rather than an act of artistic creation. To evaluate the efficacy of its generated scientific visuals, PaperBanana introduced a new benchmark for automatic chart generation: <strong>PaperBanana Bench</strong>. Comparative experiments against mainstream generative models revealed that this <strong>reasoning-and-coding paradigm</strong> outperforms other methods in terms of Information Conciseness, Readability, and Aesthetics.</p>
+<figure><img src="insight/2026-03-03/4.png" alt="alt text"><figcaption>alt text</figcaption></figure>
+<h2>III. An Alternative Completion of Expression Systems: AutoFigure</h2>
+<p>If PaperBanana reconstructs illustration generation via the symbolic path of "structural modeling + code compilation," then <strong>AutoFigure</strong> demonstrates an alternative completion of the expression system.</p>
+<figure><img src="insight/2026-03-03/5.png" alt="alt text"><figcaption>alt text</figcaption></figure>
+<p>Much can be inferred from the generated results themselves.</p>
+<p>The spacing between modules is balanced with almost no visual crowding; arrow paths are short and direct with minimal crossing; text boundaries are clear, and hierarchical relationships are stable. This sense of "stability" does not resemble the random sampling results of end-to-end diffusion models but rather approaches the polished look of manually typeset publication figures. However, this stability does not stem from code-based plotting. AutoFigure does not generate Matplotlib or SVG code; it ultimately outputs images. The difference lies in the fact that <strong>before</strong> image generation, it completes explicit structural modeling and layout constraints. Visual generation is not free sampling but occurs within a compressed structural space. The stability of the generated illustrations arises from the <strong>structural blueprint and optimization loop</strong>, not from the plotting library.</p>
+<h3>The Essence of the Method: Let Structure Precede Vision</h3>
+<figure><img src="insight/2026-03-03/6.png" alt="alt text"><figcaption>alt text</figcaption></figure>
+<p>The architecture reveals a clear path: &gt; Textual semantics are first compressed into a <strong>Structural Blueprint</strong>; this blueprint approximates a stable form through a closed loop; finally, visual generation presents the result.</p>
+<p>This is a completely reference-free path of structural deduction. The input is purely text. There is no Reference Set. There is no similar-image matching. There is no style-alignment branch. Generation begins from within the semantics, not from visual history.</p>
+<p>The initial <strong>Concept Extraction</strong> phase is not simple information retrieval; it is the construction of a <strong>Blueprint</strong>. This Blueprint is a combination of nodes, relationships, and hierarchies—essentially an abstract structural graph. It defines the <strong>logical space</strong>, not the pixel space.</p>
+<p>What truly determines the system's character is the intermediate <strong>Critique-and-Refine loop</strong>. Generated layouts are not immediately outputted; instead, they are repeatedly evaluated: Are elements aligned? Is there overlap? Is the space balanced? Is information redundant? Each evaluation feeds back to adjust the structural layer. The rationality of the structure emerges from this internal loop, not from external references. Only then does the system enter the rendering phase, employing OCR verification to ensure text clarity.</p>
+<h3>The Significance of Evaluation: Expression Becomes Comparable</h3>
+<figure><img src="insight/2026-03-03/7.png" alt="alt text"><figcaption>alt text</figcaption></figure>
+<p>AutoFigure also constructed <strong>FigureBench</strong> for blind comparative evaluations across scenarios including academic papers, textbooks, reviews, and blogs. Evaluation dimensions focus on <strong>Communication Clarity</strong>, <strong>Content Fidelity</strong>, and <strong>Overall Preference</strong>. Experimental results are shown below:</p>
+<figure><img src="insight/2026-03-03/8.png" alt="alt text"><figcaption>alt text</figcaption></figure>
+<p>Metrics no longer revolve around image quality but around <strong>communication efficiency</strong>. This aligns with PaperBanana's design philosophy regarding Faithfulness and Readability. Results indicate optimal performance in visually balanced scenarios like textbooks. Performance is secondary in blogs and surveys where hierarchy is less strict, while in papers—which demand rigorous internal logic—the optimal rate reaches 50%.</p>
+<h2>IV. DeepScientist: Research Explicitly Modeled</h2>
+<p>While the previous two systems discuss "how expression is generated," <strong>DeepScientist</strong> addresses a more fundamental question: <strong>Can the research process itself be formalized?</strong></p>
+<figure><img src="insight/2026-03-03/9.png" alt="alt text"><figcaption>alt text</figcaption></figure>
+<p>The first figure provides a critical comparison. On the left is the timeline of human methods. From <em>Log-Perplexity</em> to <em>Binoculars</em>, these are discrete nodes proposed in top-tier conference papers. The horizontal axis is measured in "years," with performance improvements appearing as step functions. On the right is DeepScientist's curve, where the horizontal axis is measured in "days." The time required is far shorter than that needed for humans to propose improved papers. This figure demonstrates not just "speed," but two distinct <strong>temporal structures</strong>, revealing the terrifying potential of DeepScientist.</p>
+<h3>The Core Signal of the Architecture: Research Compressed into a Cyclic System</h3>
+<p>The second architectural diagram is even more significant than the results.</p>
+<figure><img src="insight/2026-03-03/10.png" alt="alt text"><figcaption>alt text</figcaption></figure>
+<p>&gt; <strong>Strategize &amp; Hypothesize → Implement &amp; Verify → Analyze &amp; Report</strong></p>
+<p>These are the three classic, intuitive stages of research: The system acquires external knowledge from literature and code repositories to generate executable hypotheses; Hypotheses are transformed into real experiments; Experimental results are analyzed and written into <strong>Findings Memory</strong>. However, the key lies not in the "three stages," but in the <strong>red feedback arrow</strong>. That arrow signifies: <strong>Failure is not discarded.</strong> Both successful and failed memories constrain the next round of hypotheses, facilitating rapid iteration.</p>
+<p>This differs from human research, where failures typically do not enter the public knowledge体系 (system). DeepScientist not only retains successful experiences but also structurally preserves failure experiences, using them to participate in strategy updates for rapid iteration.</p>
+<h3>DeepScientist's Rapid Iteration Across Multiple Domains</h3>
+<p>If an AI agent were merely an automated coder, it would remain a supplementary tool, far from true intelligence. DeepScientist, however, leverages long-term memory and selection strategies to rapidly propose massive numbers of hypotheses and iterate to verify them.</p>
+<figure><img src="insight/2026-03-03/11.png" alt="alt text"><figcaption>alt text</figcaption></figure>
+<p>As shown, DeepScientist demonstrates continuous optimization in <strong>AI Text Detection</strong>, <strong>Agent Failure Attribution</strong>, and <strong>LLM Inference Acceleration</strong>. Notably, performance improvements are observed across all domains, not concentrated in a single direction. This implies the system is not performing local optimization around a single loss function but maintaining sustainable exploration across multiple research problems. This is only possible if the "Experiment-Feedback-Strategy Update" loop remains stable.</p>
+<h3>DeepScientist's Iteration Stems from a Massive Volume of IDEAs</h3>
+<p>DeepScientist's ability to iterate rapidly stems from its generation of a vast number of IDEAs. For instance, in AI Text Detection, it proposed a total of <strong>3,000 IDEAs</strong>. Although most strategies yielded no improvement, the system successfully identified iterative paths for improvement. Furthermore, under the influence of its selection strategy, the number of useful IDEAs filtered out exceeded the useless ones. Especially in LLM inference acceleration, <strong>every single selected idea resulted in improvement</strong>. Moreover, the final chart indicates that, with quality control in place, model execution times are consistently under 300 minutes, with the majority completing within an hour—an iteration speed far surpassing human capability.</p>
+<figure><img src="insight/2026-03-03/12.png" alt="alt text"><figcaption>alt text</figcaption></figure>
+<h3>The True Change at the Structural Level</h3>
+<p>The essence of DeepScientist is the <strong>isomorphism</strong> of the unstructured scientific discovery process to a <strong>Reinforcement Learning (RL)</strong> problem in high-dimensional space. Traditional research relies on the <strong>implicit intuition</strong> of human experts to perform critical <strong>Credit Assignment</strong> (determining which modification led to performance gains). This is a low-bandwidth, high-noise trial-and-error process. DeepScientist whitens this black box through an explicit <strong>Agent Failure Attribution</strong> mechanism:</p>
+<ul><li><strong>State</strong>: Not just current performance, but the topological structure of the hypothesis space.</li><li><strong>Action</strong>: No longer single-point creativity, but combinatorial perturbations of the solution space.</li><li><strong>Feedback (Reward)</strong>: Metric changes are mapped in real-time as update signals for strategy gradients.</li><li><strong>Memory</strong>: Findings Memory constitutes a dynamic, evolving prior knowledge base.</li></ul>
+<p>When the scale of Idea generation reaches a critical threshold, scientific behavior no longer depends on the "quality" of a single inspiration, but entirely on the pruning efficiency of the <strong>Selection Strategy</strong> amidst combinatorial explosion. <strong>Conclusion:</strong> A system incorporating an attribution loop is no longer an "idea generator"; it is a <strong>Search Strategy Manager</strong> with self-correcting capabilities. This marks the evolution of AI for Science from an "assistant tool" to an "autonomous navigator."</p>
+<h2>V. Industrialized Research Pipelines: FARS</h2>
+<p>If DeepScientist demonstrates the logic of the closed loop, <strong>FARS</strong> showcases the possibility of <strong>scale</strong>.</p>
+<figure><img src="insight/2026-03-03/13.png" alt="alt text"><figcaption>alt text</figcaption></figure>
+<p>FARS attempts to decompose research into multiple collaborating agents, including problem generation, experimental planning, execution verification, and paper writing. The system operated continuously for <strong>228 hours</strong> without human intervention, successfully producing <strong>100 papers</strong>. Its significance lies not in the quantity of papers, but in demonstrating an <strong>industrialized research structure</strong>: tasks are modularized, roles are specialized, and processes are standardized. For the first time, research exhibits characteristics akin to an assembly line. This indicates that the era of traditional, classical research processes is over; we are now facing a new research paradigm.</p>
+<h2>VI. Conclusion</h2>
+<p>When we widen our lens from point solutions to examine the evolutionary path from PaperBanana to FARS, a clear trajectory emerges: <strong>Research is transforming from a "Cognitive Art" into an "Engineering Science."</strong></p>
+<p>In the past, the bottleneck of research efficiency lay in the serial processing capacity of the human brain and the non-transferable nature of implicit experience. In the future, the explosive power of research will stem from the <strong>compilability of structured expression</strong>, the <strong>automated search of hypothesis spaces</strong>, and the <strong>explicit closed loop of failure attribution</strong>.</p>
+<p>DeepScientist proves that when attribution mechanisms are integrated into the loop, the system gains a soul for evolution; FARS proves that when processes are modularly decomposed, research achieves industrial-scale throughput. Together, these four systems announce a fact: <strong>The threshold for autonomous research has shifted from "generative capability" to "formalization capability."</strong></p>
+<p>As long as a problem's state space can be defined, and as long as a path's feedback signals can be quantified, it can be continuously optimized by an AI system.</p>
+<p>Standing at this turning point, our ultimate challenge is no longer technical, but one of <strong>cognitive courage</strong>: Do we dare to decompose those research intuitions once deemed "only comprehensible by feeling" into cold code and explicit rules? The answer is affirmative. For once this formalization is complete, the frontiers of human wisdom will expand exponentially, powered by the computational force of silicon-based intelligence.</p>
+<p>This is not merely an upgrade of tools; it is the <strong>Second Enlightenment of the Scientific Method</strong>. In this new era, <strong>humans are the architects, AI is the executor</strong>, and <strong>truth will be the convergent solution computed by both</strong>.</p>
+</article>
+</div>
+<footer><div class="wrap">&copy; 2026 Wenzhe Li (李文哲) &middot; <a href="../../index.html" data-en="Home" data-zh="首页">Home</a></div></footer>
+<script>window.PAGE_TITLES={"zh": "AI 科研智能系统：从助理工具到自动科研引擎", "en": "AI Research Intelligent Systems: From Assistant Tools to Autonomous Research Engines"};</script>
+<script>
+
+const TITLE=window.PAGE_TITLES||{en:'Wenzhe Li (李文哲) · Scientific Image Evaluation',
+             zh:'李文哲 (Wenzhe Li) · 科学图像评估'};
+const WORDS={en:['scientific image evaluation','MLLM reliability','performance boundaries','evaluation benchmarks'],
+             zh:['科学图像评估','MLLM 可靠性','性能边界','评测基准']};
+const PAL={en:{l:'120,140,200',d:'150,180,255'},zh:{l:'140,110,90',d:'190,120,60'}};
+let LANG='en';
+
+/* ---------- language switch ---------- */
+function applyLang(l,save){
+  LANG=(l==='zh')?'zh':'en';
+  const root=document.documentElement;
+  root.dataset.lang=LANG; root.lang=(LANG==='zh')?'zh-CN':'en';
+  document.querySelectorAll('[data-en]').forEach(function(el){el.innerHTML=el.dataset[LANG];});
+  document.querySelectorAll('[data-href-en]').forEach(function(el){
+    el.setAttribute('href', el.getAttribute(LANG==='zh'?'data-href-zh':'data-href-en'));});
+  document.title=TITLE[LANG];
+  if(save){try{localStorage.setItem('hp-lang',LANG)}catch(e){}}
+  startTyping();
+}
+document.getElementById('langToggle').addEventListener('click',function(){
+  applyLang(LANG==='en'?'zh':'en',true);
+});
+
+/* ---------- typing ---------- */
+const typedEl=document.getElementById('typed');
+let typeTimer=null,typeToken=0;
+function startTyping(){
+  if(!typedEl)return;
+  const token=++typeToken; clearTimeout(typeTimer);
+  const words=WORDS[LANG]; let wi=0,ci=0,del=false;
+  (function step(){
+    if(token!==typeToken)return;
+    const w=words[wi]; typedEl.textContent=w.slice(0,ci);
+    if(!del&&ci<w.length){ci++;typeTimer=setTimeout(step,70);}
+    else if(!del){del=true;typeTimer=setTimeout(step,1600);}
+    else if(ci>0){ci--;typeTimer=setTimeout(step,38);}
+    else{del=false;wi=(wi+1)%words.length;typeTimer=setTimeout(step,300);}
+  })();
+}
+
+/* ---------- citation-network particles ---------- */
+const cv=document.getElementById('net');
+let W,H,pts=[];
+function rs(){if(!cv)return;W=cv.width=innerWidth;H=cv.height=innerHeight;
+  const n=Math.min(90,Math.floor(W*H/16000));
+  pts=Array.from({length:n},function(){return {x:Math.random()*W,y:Math.random()*H,
+    vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.8+.6};});}
+if(cv){const cx=cv.getContext('2d');
+rs();addEventListener('resize',rs);
+(function loop(){cx.clearRect(0,0,W,H);const p=PAL[LANG];
+  for(const q of pts){q.x+=q.vx;q.y+=q.vy;
+    if(q.x<0||q.x>W)q.vx*=-1;if(q.y<0||q.y>H)q.vy*=-1;}
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+    const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+    if(d<130){cx.strokeStyle='rgba('+p.l+','+(.14*(1-d/130))+')';
+      cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();}}
+  for(const q of pts){cx.fillStyle='rgba('+p.d+',.55)';
+    cx.beginPath();cx.arc(q.x,q.y,q.r,0,7);cx.fill();}
+  requestAnimationFrame(loop);})();}
+
+/* ---------- scroll reveal ---------- */
+const io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(x){io.observe(x);});
+
+/* ---------- live citation counts (OpenAlex: CORS-friendly, no API key) ---------- */
+(function(){
+  var cfgEl=document.getElementById('cite-config'); if(!cfgEl)return;
+  var cfg; try{cfg=JSON.parse(cfgEl.textContent);}catch(e){return;}
+  if(!cfg||!cfg.ids||!cfg.ids.length)return;
+  var KEY='hp-cite-v2', TTL=cfg.ttl||86400000;
+
+  function label(n,lang){return lang==='zh'?('引用 '+n):(n+' citation'+(n===1?'':'s'));}
+
+  function apply(map,total){
+    var nodes=document.querySelectorAll('[data-arxiv]');
+    for(var i=0;i<nodes.length;i++){
+      var el=nodes[i], id=el.getAttribute('data-arxiv');
+      if(!(id in map))continue;
+      var n=map[id];
+      el.setAttribute('data-en', n+' citation'+(n===1?'':'s'));
+      el.setAttribute('data-zh', '引用 '+n);
+      el.textContent=label(n,LANG);
+    }
+    var pill=document.getElementById('cite-total');
+    if(pill&&total!=null){
+      var en='Citations '+total+' (OpenAlex)', zh='引用 '+total+'（OpenAlex）';
+      pill.setAttribute('data-en',en); pill.setAttribute('data-zh',zh);
+      pill.textContent=(LANG==='zh')?zh:en;
+    }
+  }
+
+  function readCache(){
+    try{var c=JSON.parse(localStorage.getItem(KEY)||'null');
+      if(c&&c.map&&(Date.now()-c.t)<TTL)return c;}catch(e){}
+    return null;
+  }
+  function writeCache(map,total){
+    try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),map:map,total:total}));}catch(e){}
+  }
+
+  function parseId(doi){var m=/arxiv\.([\d.]+)/i.exec(doi||'');return m?m[1]:null;}
+
+  function viaBatch(){
+    var f=cfg.ids.map(function(i){return '10.48550/arxiv.'+i;}).join('|');
+    var u='https://api.openalex.org/works?filter=doi:'+f+'&per-page=50&select=doi,cited_by_count';
+    return fetch(u).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+      .then(function(j){
+        var map={},n=0;
+        (j.results||[]).forEach(function(w){
+          var id=parseId(w.doi); if(!id)return;
+          map[id]=w.cited_by_count||0; n++;
+        });
+        if(n<cfg.ids.length)throw new Error('incomplete batch');
+        var total=0; cfg.ids.forEach(function(i){total+=(map[i]||0);});
+        return {map:map,total:total};
+      });
+  }
+
+  function viaEach(){
+    return Promise.all(cfg.ids.map(function(i){
+      return fetch('https://api.openalex.org/works/doi:10.48550/arXiv.'+i+'?select=doi,cited_by_count')
+        .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+        .then(function(j){return [parseId(j.doi)||i, j.cited_by_count||0];});
+    })).then(function(pairs){
+      var map={},total=0;
+      pairs.forEach(function(p){map[p[0]]=p[1];total+=p[1];});
+      return {map:map,total:total};
+    });
+  }
+
+  var c=readCache();
+  if(c){apply(c.map,c.total);return;}
+  viaBatch().catch(function(){return viaEach();})
+    .then(function(d){apply(d.map,d.total);writeCache(d.map,d.total);})
+    .catch(function(){/* keep the static snapshot */});
+})();
+
+/* ---------- custom cursor (desktop only, respects reduced motion) ---------- */
+(function(){
+  if(window.matchMedia('(hover:none)').matches)return;
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var dot=document.createElement('div'),ring=document.createElement('div');
+  dot.className='cursor-dot';ring.className='cursor-ring';
+  document.body.appendChild(dot);document.body.appendChild(ring);
+  var mx=0,my=0,rx=0,ry=0,on=false;
+  function tick(){
+    rx+=(mx-rx)*0.18;ry+=(my-ry)*0.18;
+    dot.style.transform='translate('+mx+'px,'+my+'px)';
+    ring.style.transform='translate('+rx+'px,'+ry+'px)';
+    requestAnimationFrame(tick);
+  }
+  window.addEventListener('mousemove',function(e){
+    mx=e.clientX;my=e.clientY;
+    if(!on){on=true;rx=mx;ry=my;dot.style.opacity=1;ring.style.opacity=.55;}
+  });
+  document.addEventListener('mouseover',function(e){
+    var t=e.target&&e.target.closest?e.target.closest('a,button,.rcard,.pub,.chip,.edu-row,.res-list li,.post'):null;
+    ring.classList.toggle('hover',!!t);
+  });
+  document.addEventListener('mouseleave',function(){on=false;dot.style.opacity=0;ring.style.opacity=0;});
+  requestAnimationFrame(tick);
+})();
+
+/* ---------- BibTeX toggles ---------- */
+document.querySelectorAll('[data-bib-toggle]').forEach(function(b){
+  b.addEventListener('click',function(e){
+    e.preventDefault();
+    var t=document.getElementById(b.getAttribute('data-bib-toggle'));
+    if(t)t.hidden=!t.hidden;
+  });
+});
+
+/* ---------- init ---------- */
+(function(){
+  let q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+  let saved=null;try{saved=localStorage.getItem('hp-lang')}catch(e){}
+  applyLang(q||saved||'en',false);
+})();
+
+</script>
+
+</body>
+</html>
