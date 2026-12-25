@@ -15,6 +15,10 @@
       "code": "https://github.com/commusim/SIQA-Eval",
       "challenge": "https://siqa-competition.github.io/",
       "paper": "https://arxiv.org/abs/2603.06700",
+      "lead": [
+        "SIQA defines scientific image quality along two dimensions, Knowledge (scientific validity and completeness) and Perception (cognitive clarity and disciplinary conformity). SIQA-U measures understanding with multiple-choice questions; SIQA-S measures how well model ratings agree with expert ratings. The release contains 106,261 questions, 10,500 expert-rated figures and nine fine-tuned models.",
+        "SIQA 用两个维度定义科学图像质量：Knowledge（科学有效性与完整性）与 Perception（认知清晰度与学科规范性）。SIQA-U 用选择题测理解，SIQA-S 衡量模型评分与专家评分的一致性。本次开源包含 106,261 道题、10,500 张专家评分图和 9 个微调模型。"
+      ],
       "tasks": [
         {
           "name": "SIQA-U",
@@ -96,6 +100,10 @@
       "dataset": "https://huggingface.co/datasets/commusim-hf/SIUA",
       "code": "https://github.com/commusim/SIUA-Eval",
       "paper": "https://arxiv.org/abs/2606.03401",
+      "lead": [
+        "SIU2A evaluates whether a model can detect a deliberate error in a scientific figure and repair it. The public evaluation set has 1,620 samples across four edit types (add, modify, remove, swap); the paper reports 1,600 experimental samples (1,200 simple and 400 advanced).",
+        "SIU2A 评估模型能否发现科学图像中人为植入的错误并修复它。公开评测集共 1,620 个样本，覆盖新增、修改、删除、互换四类编辑；论文实验共 1,600 个样本（基础 1,200，进阶 400）。"
+      ],
       "source": "https://huggingface.co/datasets/commusim-hf/SIUA/blob/4f8317a1ad50e76a7ecacc7b3ca38ef18a9ec043/summary.json",
       "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "description": [
@@ -139,6 +147,10 @@
       "title": [
         "Reliable reasoning under textual interference",
         "文本干扰下的可靠推理"
+      ],
+      "lead": [
+        "SIRA evaluates, at the instance level, the Recognition → Verification → Reasoning chain when a scientific figure and its text disagree. Evaluation data and results are not released yet.",
+        "SIRA 在图文不一致时，对识别 → 校验 → 推理这条能力链做实例级评测。评测数据与结果尚未开源。"
       ],
       "description": [
         "Instance-level evaluation of the Recognition → Verification → Reasoning chain when a scientific figure and its text disagree.",

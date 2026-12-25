@@ -174,6 +174,19 @@ html[data-lang="zh"] #opensource{--os-accent:#994011;--os-tint:#f5f6f8;--os-copy
   border:1px dashed var(--border);border-radius:999px;padding:2px 10px;white-space:nowrap}
 .os-source{margin:6px 16px 0;gap:0 12px;color:var(--muted)}
 .os-source,.os-source a{font-size:.82rem}
+.crumb{font-family:var(--mono);font-size:.8rem;color:var(--muted);padding:26px 0 4px}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--cyan)}
+.proj-title{font-size:2rem;font-weight:800;letter-spacing:-.02em;line-height:1.3;margin:6px 0 10px}
+.proj-title span{display:block;font-size:1.05rem;font-weight:500;color:var(--muted);
+  letter-spacing:normal;margin-top:4px}
+#project .os-links{margin:12px 0 2px}
+.faq-item{border-bottom:1px solid var(--border);padding:14px 4px}
+.faq-item summary{cursor:pointer;font-weight:600;font-size:.98rem;list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::before{content:"+";margin-right:10px;color:var(--cyan);font-family:var(--mono)}
+.faq-item[open] summary::before{content:"–"}
+.faq-item p{color:var(--muted);font-size:.93rem;line-height:1.7;margin-top:10px}
 @media(max-width:940px){
   .os-table th:first-child{width:40%}
   .os-table :is(th,td):last-child{width:22%}
@@ -451,9 +464,11 @@ function applyLang(l,save){
   if(save){try{localStorage.setItem('hp-lang',LANG)}catch(e){}}
   startTyping();
 }
-document.getElementById('langToggle').addEventListener('click',function(){
-  applyLang(LANG==='en'?'zh':'en',true);
-});
+(function(){
+  var tg=document.getElementById('langToggle');
+  if(!tg||window.STATIC_LANG)return;           /* 静态语言页：切换是链接，不走 JS */
+  tg.addEventListener('click',function(){applyLang(LANG==='en'?'zh':'en',true);});
+})();
 
 /* ---------- typing ---------- */
 const typedEl=document.getElementById('typed');
@@ -607,6 +622,7 @@ document.querySelectorAll('[data-bib-toggle]').forEach(function(b){
 
 /* ---------- init ---------- */
 (function(){
+  if(window.STATIC_LANG){LANG=window.STATIC_LANG;startTyping();return;}
   let q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
   let saved=null;try{saved=localStorage.getItem('hp-lang')}catch(e){}
   applyLang(q||saved||'en',false);

@@ -2,7 +2,7 @@
 
 > PhD student at Tongji University & Shanghai AI Laboratory. Research on the reliability and performance boundaries of multimodal LLMs under high information density, using scientific figures as the medium. Core work: evaluation benchmarks for scientific images.
 
-This site is bilingual (English / 中文). Every page has both versions; use `?lang=zh` or `?lang=en` to pick one.
+This site is bilingual: English at `/`, Chinese at `/zh/`. Every page has both versions, linked with `hreflang` (for example `/siqa/` and `/zh/siqa/`).
 
 ## 关键词 / Keywords
 科学图像, 科学图像评估, 科学图像质量评估, 科学图像错误修复, 多模态大模型评测, 多模态大模型可靠性, 性能边界, 评测基准, scientific image evaluation, scientific figure benchmark, multimodal LLM reliability, SIQA, SIU2A, SIUA, SIRA, Tongji University, Shanghai AI Laboratory
@@ -27,7 +27,7 @@ This site is bilingual (English / 中文). Every page has both versions; use `?l
 
 [Structured data](https://commusim.github.io/resources.json)
 
-### [SIQA · Scientific image quality assessment · 科学图像质量评估](https://commusim.github.io/#siqa)
+### [SIQA · Scientific image quality assessment · 科学图像质量评估](https://commusim.github.io/siqa/) · [中文](https://commusim.github.io/zh/siqa/)
 
 - SIQA-U (图像理解): 106,261 questions (train 104,021, validation 1,120, test 1,120). Compare accuracy on three question types: Yes/No, What and How. 比较模型在内容识别、正误判断和质量分级上的准确率。
 - SIQA-S (质量评分): 10,500 figures (train 8,400, validation 1,050, test 1,050). Compare model and expert ratings of visual clarity and scientific content using SRCC and PLCC. 用 SRCC 和 PLCC 比较模型与专家的感知评分和知识评分。
@@ -38,7 +38,7 @@ This site is bilingual (English / 中文). Every page has both versions; use `?l
 - [Challenge](https://siqa-competition.github.io/)
 - [Paper](https://arxiv.org/abs/2603.06700)
 
-### [SIU2A · Error detection and repair in scientific figures · 科学图像错误诊断与修复](https://commusim.github.io/#siua)
+### [SIU2A · Error detection and repair in scientific figures · 科学图像错误诊断与修复](https://commusim.github.io/siu2a/) · [中文](https://commusim.github.io/zh/siu2a/)
 
 - SIUA (evaluation only): Each figure has one error. Evaluate the diagnosis, the repair instruction and the corrected figure. 每张图只改一处，分别评测错误定位、修复指令和修复结果。
 - [Release summary](https://huggingface.co/datasets/commusim-hf/SIUA/blob/4f8317a1ad50e76a7ecacc7b3ca38ef18a9ec043/summary.json): 1,620 evaluation samples (ADD 420, MODIFY 419, REMOVE 390, SWAP 391).
@@ -49,9 +49,8 @@ This site is bilingual (English / 中文). Every page has both versions; use `?l
 - [Code](https://github.com/commusim/SIUA-Eval)
 - [Paper](https://arxiv.org/abs/2606.03401)
 
-### SIRA · Reliable reasoning under textual interference · 文本干扰下的可靠推理 (planned, nothing released yet)
+### [SIRA · Reliable reasoning under textual interference · 文本干扰下的可靠推理](https://commusim.github.io/sira/) · [中文](https://commusim.github.io/zh/sira/)
 
-- Instance-level evaluation of the Recognition → Verification → Reasoning chain when a scientific figure and its text disagree. 在图文不一致时，对识别 → 校验 → 推理这条能力链做实例级评测。
 - Planned, not yet released — Evaluation data (评测数据): Scientific figures paired with conflicting textual claims, annotated at the instance level for each stage of the chain. 科学图像与冲突文本陈述的配对数据，按实例标注能力链上每个环节。
 - Planned, not yet released — Evaluation results (评测结果): Per-model scores on recognition, verification and reasoning, reported separately so that a correct early stage can be told apart from a correct final answer. 各模型在识别、校验、推理三个环节的得分，分开报告，便于区分“前面做对”与“最后答对”。
 
@@ -66,5 +65,6 @@ This site is bilingual (English / 中文). Every page has both versions; use `?l
 
 ## Contact
 - Email: liwenzhe@pjlab.org.cn
+- ORCID: https://orcid.org/0009-0005-9282-7367
 - GitHub: https://github.com/commusim
 - HuggingFace: https://huggingface.co/commusim-hf

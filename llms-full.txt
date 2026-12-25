@@ -27,14 +27,6 @@ Wenzhe Li (李文哲), PhD student at Tongji University, jointly trained with Sh
 
 ## Homepage statement · 主页自述
 
-### 中文
-
-我的研究关注多模态大模型到底有多可靠,科学图像是我主要用的载体。科学图像的信息密度很高,一张图里往往压着实验设计、数据和结论;模型能不能读懂它、能不能发现里面的错误、图文对不上时该信哪一边,这些问题目前都还没有被回答清楚。我做的主要是评测:构建基准去测模型到底能做到哪一步,以及在什么条件下会失效。
-
-### English
-
-My research is about how reliable multimodal LLMs really are, and scientific figures are my main testbed. A figure packs a lot into a small space: experimental design, data and conclusions often sit in a single panel. Whether a model can read it, spot the errors inside, or decide which side to trust when figure and text disagree is still largely unanswered. Most of my work is evaluation: building benchmarks to measure how far models actually get, and where they stop.
-
 
 ## Education · 教育经历
 
@@ -52,7 +44,7 @@ My research is about how reliable multimodal LLMs really are, and scientific fig
 
 [Structured data](https://commusim.github.io/resources.json)
 
-### [SIQA · Scientific image quality assessment · 科学图像质量评估](https://commusim.github.io/#siqa)
+### [SIQA · Scientific image quality assessment · 科学图像质量评估](https://commusim.github.io/siqa/) · [中文](https://commusim.github.io/zh/siqa/)
 
 - SIQA-U (图像理解): 106,261 questions (train 104,021, validation 1,120, test 1,120). Compare accuracy on three question types: Yes/No, What and How. 比较模型在内容识别、正误判断和质量分级上的准确率。
 - SIQA-S (质量评分): 10,500 figures (train 8,400, validation 1,050, test 1,050). Compare model and expert ratings of visual clarity and scientific content using SRCC and PLCC. 用 SRCC 和 PLCC 比较模型与专家的感知评分和知识评分。
@@ -63,7 +55,7 @@ My research is about how reliable multimodal LLMs really are, and scientific fig
 - [Challenge](https://siqa-competition.github.io/)
 - [Paper](https://arxiv.org/abs/2603.06700)
 
-### [SIU2A · Error detection and repair in scientific figures · 科学图像错误诊断与修复](https://commusim.github.io/#siua)
+### [SIU2A · Error detection and repair in scientific figures · 科学图像错误诊断与修复](https://commusim.github.io/siu2a/) · [中文](https://commusim.github.io/zh/siu2a/)
 
 - SIUA (evaluation only): Each figure has one error. Evaluate the diagnosis, the repair instruction and the corrected figure. 每张图只改一处，分别评测错误定位、修复指令和修复结果。
 - [Release summary](https://huggingface.co/datasets/commusim-hf/SIUA/blob/4f8317a1ad50e76a7ecacc7b3ca38ef18a9ec043/summary.json): 1,620 evaluation samples (ADD 420, MODIFY 419, REMOVE 390, SWAP 391).
@@ -74,11 +66,42 @@ My research is about how reliable multimodal LLMs really are, and scientific fig
 - [Code](https://github.com/commusim/SIUA-Eval)
 - [Paper](https://arxiv.org/abs/2606.03401)
 
-### SIRA · Reliable reasoning under textual interference · 文本干扰下的可靠推理 (planned, nothing released yet)
+### [SIRA · Reliable reasoning under textual interference · 文本干扰下的可靠推理](https://commusim.github.io/sira/) · [中文](https://commusim.github.io/zh/sira/)
 
-- Instance-level evaluation of the Recognition → Verification → Reasoning chain when a scientific figure and its text disagree. 在图文不一致时，对识别 → 校验 → 推理这条能力链做实例级评测。
 - Planned, not yet released — Evaluation data (评测数据): Scientific figures paired with conflicting textual claims, annotated at the instance level for each stage of the chain. 科学图像与冲突文本陈述的配对数据，按实例标注能力链上每个环节。
 - Planned, not yet released — Evaluation results (评测结果): Per-model scores on recognition, verification and reasoning, reported separately so that a correct early stage can be told apart from a correct final answer. 各模型在识别、校验、推理三个环节的得分，分开报告，便于区分“前面做对”与“最后答对”。
+
+## FAQ · 常见问题
+
+### What datasets exist for evaluating scientific images? / 有哪些科学图像评估数据集？
+
+Three benchmarks: SIQA (scientific image quality assessment — 106,261 questions and 10,500 expert-rated figures), SIU2A / SIUA (error detection and repair in scientific figures — a 1,620-sample public evaluation set), and SIRA (reliable reasoning under figure–text conflict — data and results to be released).
+
+目前有三个：SIQA（科学图像质量评估，106,261 道题 + 10,500 张专家评分图）、SIU2A / SIUA（科学图像错误诊断与修复，公开评测集 1,620 个样本）、SIRA（图文冲突下的可靠推理，数据与结果待开源）。
+
+### What does SIQA measure? / SIQA 评测什么？
+
+SIQA defines scientific image quality along Knowledge (scientific validity and completeness) and Perception (cognitive clarity and disciplinary conformity). SIQA-U measures understanding through multiple-choice questions; SIQA-S measures agreement between model and expert ratings using SRCC and PLCC.
+
+SIQA 用 Knowledge（科学有效性与完整性）和 Perception（认知清晰度与学科规范性）两个维度定义科学图像质量。SIQA-U 通过选择题测理解，SIQA-S 用 SRCC 和 PLCC 衡量模型评分与专家评分的一致性。
+
+### What does SIU2A evaluate? / SIU2A 评测什么？
+
+SIU2A uses a two-stage protocol. The Utility stage evaluates error detection and repair-instruction generation; the Upgradability stage evaluates whether the corrected figure faithfully restores scientific validity. Each figure contains exactly one deliberate error.
+
+SIU2A 采用两阶段协议：可用性阶段评错误检测与修复指令生成，可升级性阶段评修复后的图像是否忠实恢复科学有效性。每张图只改一处。
+
+### Where can I download the data and code? / 数据和代码在哪里下载？
+
+SIQA data: huggingface.co/datasets/SIQA/TrainSet, code: github.com/commusim/SIQA-Eval, challenge page: siqa-competition.github.io. SIUA evaluation set: huggingface.co/datasets/commusim-hf/SIUA, code: github.com/commusim/SIUA-Eval. Nine fine-tuned models: huggingface.co/commusim-hf/SIQA-Finetune.
+
+SIQA 数据：huggingface.co/datasets/SIQA/TrainSet，代码：github.com/commusim/SIQA-Eval，竞赛主页：siqa-competition.github.io。SIUA 公开评测集：huggingface.co/datasets/commusim-hf/SIUA，代码：github.com/commusim/SIUA-Eval。9 个微调模型：huggingface.co/commusim-hf/SIQA-Finetune。
+
+### Who built these benchmarks? / 这些基准是谁做的？
+
+Wenzhe Li (李文哲), a PhD student at Tongji University jointly trained with Shanghai AI Laboratory, working on the reliability and performance boundaries of multimodal LLMs under high information density, using scientific figures as the medium.
+
+李文哲（Wenzhe Li），同济大学博士研究生，与上海人工智能实验室联合培养，研究方向是以科学图像为载体，评估多模态大模型在高信息密度场景下的可靠性与性能边界。
 
 ## Blog posts (full text)
 
