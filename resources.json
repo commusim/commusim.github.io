@@ -98,11 +98,12 @@
         "科学图像错误诊断与修复"
       ],
       "dataset": "https://huggingface.co/datasets/commusim-hf/SIUA",
+      "results": "https://huggingface.co/datasets/commusim-hf/SIUA-Results",
       "code": "https://github.com/commusim/SIUA-Eval",
       "paper": "https://arxiv.org/abs/2606.03401",
       "lead": [
-        "SIU2A evaluates whether a model can detect a deliberate error in a scientific figure and repair it. The public evaluation set has 1,620 samples across four edit types (add, modify, remove, swap); the paper reports 1,600 experimental samples (1,200 simple and 400 advanced).",
-        "SIU2A 评估模型能否发现科学图像中人为植入的错误并修复它。公开评测集共 1,620 个样本，覆盖新增、修改、删除、互换四类编辑；论文实验共 1,600 个样本（基础 1,200，进阶 400）。"
+        "SIU2A evaluates whether a model can detect a deliberate error in a scientific figure and repair it. The public evaluation set has 1,615 annotated samples built from 526 source figures across four edit types (add, modify, remove, swap); the paper reports 1,600 experimental samples (1,200 simple and 400 advanced). Per-sample outputs and judge scores of 11 diagnostic models and 9 image-editing models are released with the benchmark.",
+        "SIU2A 评估模型能否发现科学图像中人为植入的错误并修复它。公开评测集共 1,615 个标注样本，来自 526 张原图，覆盖新增、修改、删除、互换四类编辑；论文实验共 1,600 个样本（基础 1,200，进阶 400）。已随评测集一起开源 11 个诊断模型与 9 个图像编辑模型的逐样本输出与 judge 分数。"
       ],
       "source": "https://huggingface.co/datasets/commusim-hf/SIUA/blob/4f8317a1ad50e76a7ecacc7b3ca38ef18a9ec043/summary.json",
       "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
@@ -115,69 +116,42 @@
         "例如，两条曲线的颜色被调换后，模型能否让颜色重新对应图例，同时保持数据点不变？"
       ],
       "by_operation": {
-        "ADD": 420,
-        "MODIFY": 419,
-        "REMOVE": 390,
-        "SWAP": 391
+        "ADD": 418,
+        "MODIFY": 418,
+        "REMOVE": 391,
+        "SWAP": 388
       },
       "paper_samples": {
         "simple": 1200,
         "advanced": 400
       },
-      "planned": [
-        {
-          "name": [
-            "Evaluation results",
-            "评测结果"
-          ],
-          "description": [
-            "Per-model scores from the two-stage protocol: error detection and repair instruction generation in the Utility stage, and whether the correction faithfully restores scientific validity in the Upgradability stage.",
-            "两阶段协议下各模型的得分：可用性阶段评错误检测与修复指令生成，可升级性阶段评修复是否忠实恢复科学有效性。"
-          ]
-        }
-      ],
-      "release_total": 1620,
+      "release_total": 1615,
       "paper_total": 1600
-    }
-  ],
-  "planned_projects": [
+    },
     {
       "name": "SIRA",
-      "status": "planned",
       "title": [
         "Reliable reasoning under textual interference",
         "文本干扰下的可靠推理"
       ],
+      "dataset": "https://huggingface.co/datasets/commusim-hf/SIRA-Bench",
+      "results": "https://huggingface.co/datasets/commusim-hf/SIRA-Bench-Results",
       "lead": [
-        "SIRA evaluates, at the instance level, the Recognition → Verification → Reasoning chain when a scientific figure and its text disagree. Evaluation data and results are not released yet.",
-        "SIRA 在图文不一致时，对识别 → 校验 → 推理这条能力链做实例级评测。评测数据与结果尚未开源。"
+        "SIRA evaluates, at the instance level, the Recognition → Verification → Reasoning chain when a scientific figure and its text disagree. The benchmark has 720 samples (8 domains × 3 question forms), four text conditions and one image variant; the results of 11 models on 4,977 items each are released.",
+        "SIRA 在图文不一致时，对识别 → 校验 → 推理这条能力链做实例级评测。评测集共 720 个样本（8 个学科 × 3 种题型），包含四种文本条件与一种图像变体；已发布 11 个模型、每个模型 4,977 个评测项的结果。"
       ],
       "description": [
         "Instance-level evaluation of the Recognition → Verification → Reasoning chain when a scientific figure and its text disagree.",
         "在图文不一致时，对识别 → 校验 → 推理这条能力链做实例级评测。"
       ],
-      "planned": [
-        {
-          "name": [
-            "Evaluation data",
-            "评测数据"
-          ],
-          "description": [
-            "Scientific figures paired with conflicting textual claims, annotated at the instance level for each stage of the chain.",
-            "科学图像与冲突文本陈述的配对数据，按实例标注能力链上每个环节。"
-          ]
-        },
-        {
-          "name": [
-            "Evaluation results",
-            "评测结果"
-          ],
-          "description": [
-            "Per-model scores on recognition, verification and reasoning, reported separately so that a correct early stage can be told apart from a correct final answer.",
-            "各模型在识别、校验、推理三个环节的得分，分开报告，便于区分“前面做对”与“最后答对”。"
-          ]
-        }
-      ]
+      "by_form": {
+        "multiple_choice": 240,
+        "numeric": 240,
+        "short_answer": 240
+      },
+      "n_models": 11,
+      "items_per_model": 4977
     }
-  ]
+  ],
+  "planned_projects": []
 }

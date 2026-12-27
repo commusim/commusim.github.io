@@ -8,7 +8,7 @@ This site is bilingual: English at `/`, Chinese at `/zh/`. Every page has both v
 科学图像, 科学图像评估, 科学图像质量评估, 科学图像错误修复, 多模态大模型评测, 多模态大模型可靠性, 性能边界, 评测基准, scientific image evaluation, scientific figure benchmark, multimodal LLM reliability, SIQA, SIU2A, SIUA, SIRA, Tongji University, Shanghai AI Laboratory
 
 ## 中文摘要
-李文哲（Wenzhe Li），同济大学博士研究生，与上海人工智能实验室联合培养。研究方向：以科学图像为载体，评估多模态大模型在高信息密度场景下的可靠性与性能边界，包括科学图像质量评估（SIQA）、科学图像错误诊断与修复（SIU2A / SIUA）、图文冲突下的可靠推理（SIRA）。开源资源：SIQA 训练集与评测集（106,261 道题 + 10,500 张图）、SIQA-SFT 9 个微调模型、SIUA 公开评测集（1,620 个样本）、评测代码与竞赛主页。
+李文哲（Wenzhe Li），同济大学博士研究生，与上海人工智能实验室联合培养。研究方向：以科学图像为载体，评估多模态大模型在高信息密度场景下的可靠性与性能边界，包括科学图像质量评估（SIQA）、科学图像错误诊断与修复（SIU2A / SIUA）、图文冲突下的可靠推理（SIRA）。开源资源：SIQA 训练集与评测集（106,261 道题 + 10,500 张图）、SIQA-SFT 9 个微调模型、SIUA 公开评测集（1,615 个标注样本）与评测结果、评测代码与竞赛主页。
 
 ## Research directions · 研究方向
 - **01 Scientific Image Evaluation / 科学图像评估** — Using scientific figures as the testbed, this line measures how reliable models are on information-dense content: judging quality, detecting and repairing errors, and choosing evidence when figure and text conflict. 以科学图像为载体,评估模型在高信息密度内容上的可靠性:质量判断、错误发现与修复,以及图文冲突时的证据选择。
@@ -38,21 +38,21 @@ This site is bilingual: English at `/`, Chinese at `/zh/`. Every page has both v
 - [Challenge](https://siqa-competition.github.io/)
 - [Paper](https://arxiv.org/abs/2603.06700)
 
-### [SIU2A · Error detection and repair in scientific figures · 科学图像错误诊断与修复](https://commusim.github.io/siu2a/) · [中文](https://commusim.github.io/zh/siu2a/)
+### [SIU2A · Error detection and repair in scientific figures · 科学图像错误诊断与修复](https://commusim.github.io/SIUA/) · [中文](https://commusim.github.io/SIUA/zh/)
 
 - SIUA (evaluation only): Each figure has one error. Evaluate the diagnosis, the repair instruction and the corrected figure. 每张图只改一处，分别评测错误定位、修复指令和修复结果。
-- [Release summary](https://huggingface.co/datasets/commusim-hf/SIUA/blob/4f8317a1ad50e76a7ecacc7b3ca38ef18a9ec043/summary.json): 1,620 evaluation samples (ADD 420, MODIFY 419, REMOVE 390, SWAP 391).
+- [Release summary](https://huggingface.co/datasets/commusim-hf/SIUA/blob/4f8317a1ad50e76a7ecacc7b3ca38ef18a9ec043/summary.json): 1,615 evaluation samples (ADD 418, MODIFY 418, REMOVE 391, SWAP 388).
 - Paper: 1,600 samples (1,200 simple, 400 advanced).
 - [Dataset license: CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-- Planned, not yet released — Evaluation results (评测结果): Per-model scores from the two-stage protocol: error detection and repair instruction generation in the Utility stage, and whether the correction faithfully restores scientific validity in the Upgradability stage. 两阶段协议下各模型的得分：可用性阶段评错误检测与修复指令生成，可升级性阶段评修复是否忠实恢复科学有效性。
 - [Dataset](https://huggingface.co/datasets/commusim-hf/SIUA)
+- [Results](https://huggingface.co/datasets/commusim-hf/SIUA-Results)
 - [Code](https://github.com/commusim/SIUA-Eval)
 - [Paper](https://arxiv.org/abs/2606.03401)
 
-### [SIRA · Reliable reasoning under textual interference · 文本干扰下的可靠推理](https://commusim.github.io/sira/) · [中文](https://commusim.github.io/zh/sira/)
+### [SIRA · Reliable reasoning under textual interference · 文本干扰下的可靠推理](https://commusim.github.io/SIRA/) · [中文](https://commusim.github.io/SIRA/zh/)
 
-- Planned, not yet released — Evaluation data (评测数据): Scientific figures paired with conflicting textual claims, annotated at the instance level for each stage of the chain. 科学图像与冲突文本陈述的配对数据，按实例标注能力链上每个环节。
-- Planned, not yet released — Evaluation results (评测结果): Per-model scores on recognition, verification and reasoning, reported separately so that a correct early stage can be told apart from a correct final answer. 各模型在识别、校验、推理三个环节的得分，分开报告，便于区分“前面做对”与“最后答对”。
+- [Dataset](https://huggingface.co/datasets/commusim-hf/SIRA-Bench)
+- [Results](https://huggingface.co/datasets/commusim-hf/SIRA-Bench-Results)
 
 ## Blog (Insight series + experiment notes)
 - [All posts](https://commusim.github.io/blog/)

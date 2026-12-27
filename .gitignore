@@ -1,2 +1,5 @@
 # 内部版本与引用数据：不对外公开，切勿推送到 GitHub Pages
 internal/
+# 项目页生成器的本地输入（与 commusim/SIUA、commusim/SIRA 仓库内容重复，不入库）
+siu2a/
+sira/
