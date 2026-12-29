@@ -131,9 +131,11 @@
     {
       "name": "SIRA",
       "title": [
-        "Reliable reasoning under textual interference",
-        "文本干扰下的可靠推理"
+        "Scientific image reliable reasoning assessment",
+        "科学图像可靠推理评估"
       ],
+      "paper": "https://arxiv.org/abs/2612.42332",
+      "code": "https://github.com/commusim/SIRA-Eval",
       "dataset": "https://huggingface.co/datasets/commusim-hf/SIRA-Bench",
       "results": "https://huggingface.co/datasets/commusim-hf/SIRA-Bench-Results",
       "lead": [
@@ -141,8 +143,8 @@
         "SIRA 在图文不一致时，对识别 → 校验 → 推理这条能力链做实例级评测。评测集共 720 个样本（8 个学科 × 3 种题型），包含四种文本条件与一种图像变体；已发布 11 个模型、每个模型 4,977 个评测项的结果。"
       ],
       "description": [
-        "Instance-level evaluation of the Recognition → Verification → Reasoning chain when a scientific figure and its text disagree.",
-        "在图文不一致时，对识别 → 校验 → 推理这条能力链做实例级评测。"
+        "Instance-level evaluation of the Recognition → Verification → Reasoning chain when a scientific figure and its text disagree, with output-based failure diagnosis.",
+        "在图文不一致时，对识别 → 校验 → 推理这条能力链做实例级评测，并给出基于输出的失败诊断。"
       ],
       "by_form": {
         "multiple_choice": 240,
