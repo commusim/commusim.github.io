@@ -51,6 +51,7 @@ Wenzhe Li (李文哲), PhD student at Tongji University, jointly trained with Sh
 - SIQA-S (质量评分): 10,500 figures (train 8,400, validation 1,050, test 1,050). Compare model and expert ratings of visual clarity and scientific content using SRCC and PLCC. 用 SRCC 和 PLCC 比较模型与专家的感知评分和知识评分。
 - [SIQA-SFT](https://huggingface.co/commusim-hf/SIQA-Finetune): We fine-tuned 9 models (3B–38B) to score new figures directly on both dimensions. 我们用专家评分微调了 9 个模型（3B–38B），可直接给新图打出感知分和知识分。
 - InternVL3.5 4B/8B/38B, Qwen2.5-VL 3B/7B/32B, Qwen3-VL 4B/8B/32B
+- [SIQA-Judger](https://huggingface.co/commusim-hf/SIQA-Judger-Qwen3VL-4B-QToken): A Qwen3-VL-4B judge that scores both SIQA-S dimensions (1–5) and answers SIQA-U multiple-choice questions; loads with Transformers. 基于 Qwen3-VL-4B 的评判模型，直接输出 SIQA-S 两维度评分并回答 SIQA-U 选择题，可用 Transformers 加载。
 - [Dataset](https://huggingface.co/datasets/SIQA/TrainSet)
 - [Code](https://github.com/commusim/SIQA-Eval)
 - [Challenge](https://siqa-competition.github.io/)
@@ -102,9 +103,9 @@ SIRA 用共享的视觉事实把三个任务串起来做实例级比较：识别
 
 ### Where can I download the data and code? / 数据和代码在哪里下载？
 
-SIQA data: huggingface.co/datasets/SIQA/TrainSet, code: github.com/commusim/SIQA-Eval, challenge page: siqa-competition.github.io. SIUA evaluation set: huggingface.co/datasets/commusim-hf/SIUA, code: github.com/commusim/SIUA-Eval. SIRA benchmark: huggingface.co/datasets/commusim-hf/SIRA-Bench, results: huggingface.co/datasets/commusim-hf/SIRA-Bench-Results, code: github.com/commusim/SIRA-Eval, project page: commusim.github.io/SIRA/. Nine fine-tuned models: huggingface.co/commusim-hf/SIQA-Finetune.
+SIQA data: huggingface.co/datasets/SIQA/TrainSet, code: github.com/commusim/SIQA-Eval, challenge page: siqa-competition.github.io. SIUA evaluation set: huggingface.co/datasets/commusim-hf/SIUA, code: github.com/commusim/SIUA-Eval. SIRA benchmark: huggingface.co/datasets/commusim-hf/SIRA-Bench, results: huggingface.co/datasets/commusim-hf/SIRA-Bench-Results, code: github.com/commusim/SIRA-Eval, project page: commusim.github.io/SIRA/. Nine fine-tuned models: huggingface.co/commusim-hf/SIQA-Finetune. Judge model SIQA-Judger (Qwen3-VL-4B; scores both SIQA-S dimensions and answers SIQA-U questions): huggingface.co/commusim-hf/SIQA-Judger-Qwen3VL-4B-QToken.
 
-SIQA 数据：huggingface.co/datasets/SIQA/TrainSet，代码：github.com/commusim/SIQA-Eval，竞赛主页：siqa-competition.github.io。SIUA 公开评测集：huggingface.co/datasets/commusim-hf/SIUA，代码：github.com/commusim/SIUA-Eval。SIRA 评测集：huggingface.co/datasets/commusim-hf/SIRA-Bench，评测结果：huggingface.co/datasets/commusim-hf/SIRA-Bench-Results，代码：github.com/commusim/SIRA-Eval，项目主页：commusim.github.io/SIRA/。9 个微调模型：huggingface.co/commusim-hf/SIQA-Finetune。
+SIQA 数据：huggingface.co/datasets/SIQA/TrainSet，代码：github.com/commusim/SIQA-Eval，竞赛主页：siqa-competition.github.io。SIUA 公开评测集：huggingface.co/datasets/commusim-hf/SIUA，代码：github.com/commusim/SIUA-Eval。SIRA 评测集：huggingface.co/datasets/commusim-hf/SIRA-Bench，评测结果：huggingface.co/datasets/commusim-hf/SIRA-Bench-Results，代码：github.com/commusim/SIRA-Eval，项目主页：commusim.github.io/SIRA/。9 个微调模型：huggingface.co/commusim-hf/SIQA-Finetune。评判模型 SIQA-Judger（Qwen3-VL-4B，直接输出 SIQA-S 两维度评分并回答 SIQA-U 问题）：huggingface.co/commusim-hf/SIQA-Judger-Qwen3VL-4B-QToken。
 
 ### Who built these benchmarks? / 这些基准是谁做的？
 

@@ -88,6 +88,31 @@
           "我们用专家评分微调了 9 个模型（3B–38B），可直接给新图打出感知分和知识分。"
         ],
         "count": 9
+      },
+      "judge": {
+        "name": "SIQA-Judger",
+        "url": "https://huggingface.co/commusim-hf/SIQA-Judger-Qwen3VL-4B-QToken",
+        "base": "Qwen3-VL-4B-Instruct (full SFT, 3 epochs on SIQA-S + SIQA-U)",
+        "description": [
+          "A Qwen3-VL-4B judge that scores both SIQA-S dimensions (1–5) and answers SIQA-U multiple-choice questions; loads with Transformers (model.score / model.answer).",
+          "基于 Qwen3-VL-4B 的评判模型，直接给科学图像打出 SIQA-S 两个维度的 1–5 分，并回答 SIQA-U 选择题；可用 Transformers 加载（model.score / model.answer）。"
+        ],
+        "metrics": {
+          "SIQA-S": {
+            "samples": 4200,
+            "MAE": 0.295,
+            "MSE": 0.158,
+            "SRCC": 0.928,
+            "PLCC": 0.935,
+            "KRCC": 0.789
+          },
+          "SIQA-U": {
+            "samples": 2240,
+            "accuracy": 0.5299
+          }
+        },
+        "license": "Apache-2.0",
+        "released": "2026-12-30"
       }
     },
     {
